@@ -32,7 +32,14 @@ var you9 = ["Thank you, Your Honor. The prosecution calls the witness that was a
 # Either make a function for switching characters or do it manually!
 
 func _ready() -> void:
+	# Reset health to 5 for if they're playing again
+	Global.health = 5
+	Dialogic.VAR.health = Global.health
+	
+	# Initialize inventory
 	EvidenceInventory.begin_case()
+	# should contain briefing and autopsy as dummies
+	
 	# Randomize game mode between 1 and 3
 	Global.gameMode = randi_range(1, 3)
 	

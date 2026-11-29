@@ -6,4 +6,4 @@
 [node name="SuspectGame" type="Node2D" unique_id=2027870178]
 script = ExtResource("1_pydmd")
 
-[node name="CourtRecord" parent="." instance=ExtResource("record")]
+[node name="CourtRecord" parent="." unique_id=1420931549 instance=ExtResource("record")]

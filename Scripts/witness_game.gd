@@ -35,7 +35,12 @@ func _ready() -> void:
 	
 	# done
 	await Dialogic.timeline_ended
-	get_tree().change_scene_to_file("res://Scenes/middle_game.tscn")
+	
+	Global.health = Dialogic.VAR.health
+	if Global.health <= 0:
+		get_tree().change_scene_to_file("res://Scenes/end_lose.tscn")
+	else:
+		get_tree().change_scene_to_file("res://Scenes/middle_game.tscn")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -43,7 +43,10 @@ directories/dtl_directory={
 "sql_inj_wit": "res://Timelines/sql_inj_wit.dtl",
 "start": "res://Timelines/start.dtl"
 }
-layout/style_directory={}
+layout/style_directory={
+"": "res://addons/dialogic/styles/new_style.tres",
+"new_style": "res://addons/dialogic/styles/new_style.tres"
+}
 glossary/default_case_sensitive=true
 variables={
 "Access_Control": {},
@@ -61,10 +64,11 @@ variables={
 "q1": "",
 "q2": ""
 }
+},
+"health": 0
 }
-}
-layout/style_list=[]
-layout/default_style="Default"
+layout/style_list=["res://addons/dialogic/styles/new_style.tres"]
+layout/default_style="res://addons/dialogic/styles/new_style.tres"
 text/letter_speed=0.01
 text/initial_text_reveal_skippable=true
 text/text_reveal_skip_delay=0.1

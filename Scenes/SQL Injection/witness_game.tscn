@@ -6,4 +6,4 @@
 [node name="WitnessGame" type="Node2D" unique_id=1552608522]
 script = ExtResource("1_snrrh")
 
-[node name="CourtRecord" parent="." instance=ExtResource("record")]
+[node name="CourtRecord" parent="." unique_id=1938677742 instance=ExtResource("record")]

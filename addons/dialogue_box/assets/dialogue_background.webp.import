@@ -2,16 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bi73ciwkwukh5"
-path="res://.godot/imported/dialogue_background.webp-24456a00034092f2760991b8220d2a1a.ctex"
-metadata={
-"vram_texture": false
-}
+uid="uid://dsycc88dkdyvh"
+valid=false
 
 [deps]
 
 source_file="res://addons/dialogue_box/assets/dialogue_background.webp"
-dest_files=["res://.godot/imported/dialogue_background.webp-24456a00034092f2760991b8220d2a1a.ctex"]
 
 [params]
 
