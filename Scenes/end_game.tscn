@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dbbd26gpof1k2"]
 
-[ext_resource type="Script" uid="uid://beaaxx2djw03n" path="res://Scenes/end_game.gd" id="1_fln83"]
+[ext_resource type="Script" uid="uid://beaaxx2djw03n" path="res://Scripts/end_game.gd" id="1_fln83"]
 [ext_resource type="PackedScene" path="res://addons/dialogue_box/dialogue_box.tscn" id="2_tiqjd"]
 [ext_resource type="PackedScene" path="res://Scenes/Inventory/court_record.tscn" id="record"]
 

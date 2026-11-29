@@ -1,0 +1,20 @@
+you: (The emails state that the suspicious account was using strange keywords with random names. Why would a potential attacker use many different key names in inputs?)
+- The potential attacker does not know the names of the tables in specific databases.
+	you: (That’s right! Table names are up to database designers’ discretion, and even tables that do the same thing may not be named the same across different databases!)
+	you: (Looks like Mr. Database didn’t have misleading or obscure names for their tables. That could’ve been a good way to prevent the attacker from finding the table names.)
+- The attacker wants to remove all the data.
+	you: (Oof! No, that’s not it… But I think I was on the right track!)
+	set {health} -= 1.0
+	jump 
+- The attacker was not inputting anything suspicious.
+	you: (Oof! No, that’s not it… But I think I was on the right track!)
+	set {health} -= 1.0
+	jump 
+you: OBJECTION!
+you: I think you’re right, Mr. Attaquer; they’re gossipping about you...
+you: To warn companies that you’re trying to manipulate their databases!
+suspect1: What an outrageous accusation, Prosecutor!
+you: Witness Adam’s testimony clearly states that companies were warning others, proven in these emails!
+you: It’s clear that when you tested strange names, you were testing for record and table names!
+suspect1: Oof! Y-You..!
+you: (I’ve got you now, suspect! Or should I say culprit?)

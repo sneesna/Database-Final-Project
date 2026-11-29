@@ -29,7 +29,7 @@ func _ready() -> void:
 	Dialogic.VAR.Sql_Injection.Witness.a23 = quer2["Ans3"]
 	Dialogic.VAR.Sql_Injection.Witness.corr2 = quer2["CorrAns"]
 	
-	# Query for question 2
+	questions_db.close_db()
 	
 	Dialogic.start("sql_inj_wit")
 	
