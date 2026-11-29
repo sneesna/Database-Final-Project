@@ -1,10 +1,12 @@
 extends CanvasLayer
 
 signal item_selected(id: int)
+signal _pick_finished(id: int)
 
 @onready var _record_button: Button = %RecordButton
 @onready var _record_overlay: Control = %RecordOverlay
 @onready var _close_button: Button = %CloseButton
+@onready var _present_button: Button = %PresentButton
 @onready var _card: PanelContainer = %RecordCard
 @onready var _tray: EvidenceTray = %EvidenceTray
 @onready var _tab: Label = %EvidenceTab
@@ -15,7 +17,7 @@ signal item_selected(id: int)
 @onready var _record_theme: Theme = _record_overlay.theme
 
 var _items: Array[EvidenceItem] = []
-var _selected_id: int = -1
+var _selected_index := -1
 var _previous_focus: Control
 var _host: Node
 var _host_process_mode: ProcessMode
@@ -25,6 +27,7 @@ var _paused_dialogic := false
 func _ready() -> void:
 	_record_button.pressed.connect(open_record)
 	_close_button.pressed.connect(close_record)
+	_present_button.pressed.connect(_present_evidence)
 	_tray.item_selected.connect(_on_item_selected)
 	_description.draw.connect(_draw_rules)
 	EvidenceInventory.changed.connect(_refresh_items)
@@ -47,6 +50,7 @@ func _fit_card() -> void:
 	_size_text(_title, 39, scale_factor)
 	_size_text(_description, 31, scale_factor)
 	_size_text(_close_button, 21, scale_factor)
+	_size_text(_present_button, 21, scale_factor)
 	_size_text(_record_button, 18, clampf(scale_factor, 1.0, 1.4))
 	_record_button.reset_size()
 
@@ -87,9 +91,12 @@ func _draw_rules() -> void:
 
 
 func _refresh_items() -> void:
+	var previous_id := get_selected_id()
 	_items = EvidenceInventory.items()
+	_present_button.disabled = _items.is_empty()
+	_set_pick_mode(_present_button.visible)
 	if _items.is_empty():
-		_selected_id = -1
+		_selected_index = -1
 		_tray.set_items(_items, -1)
 		_picture.texture = null
 		_title.text = "No evidence yet"
@@ -99,7 +106,7 @@ func _refresh_items() -> void:
 	var selected_index := 0
 	for index in _items.size():
 		var item := _items[index]
-		if item.id == _selected_id:
+		if item.id == previous_id:
 			selected_index = index
 			break
 	_tray.set_items(_items, selected_index)
@@ -108,21 +115,46 @@ func _refresh_items() -> void:
 
 func _on_item_selected(index: int) -> void:
 	_show_details(index)
-	item_selected.emit(_selected_id)
+	item_selected.emit(get_selected_id())
 
 
 func _show_details(index: int) -> void:
 	var item := _items[index]
-	_selected_id = item.id
+	_selected_index = index
 	_picture.texture = item.picture
 	_title.text = item.title
 	_description.text = item.description
 	_detail_scroll.scroll_vertical = 0
 
 
-## Returns -1 when the record is empty.
+## The highlighted item's stable resource ID, or -1 when the record is empty.
 func get_selected_id() -> int:
-	return _selected_id
+	return _items[_selected_index].id if _selected_index >= 0 else -1
+
+
+## One-based position in acquisition order, or -1 when the record is empty.
+func get_selected_slot() -> int:
+	return _selected_index + 1 if _selected_index >= 0 else -1
+
+
+## Opens the record and waits for Present (evidence ID) or Back/Escape (-1).
+func pick_evidence() -> int:
+	_set_pick_mode(true)
+	open_record()
+	return await _pick_finished
+
+
+func _set_pick_mode(enabled: bool) -> void:
+	_present_button.visible = enabled
+	var can_present := enabled and not _present_button.disabled
+	_tray.focus_next = ^"%PresentButton" if can_present else ^"%CloseButton"
+	_tray.focus_neighbor_bottom = _tray.focus_next
+	_close_button.focus_previous = ^"%PresentButton" if can_present else ^"%EvidenceTray"
+
+
+func _present_evidence() -> void:
+	if _present_button.visible and get_selected_id() > 0:
+		_close_record(get_selected_id())
 
 
 func open_record() -> void:
@@ -145,6 +177,10 @@ func open_record() -> void:
 
 
 func close_record() -> void:
+	_close_record(-1)
+
+
+func _close_record(result: int) -> void:
 	if not _record_overlay.visible:
 		return
 	_record_overlay.hide()
@@ -153,6 +189,9 @@ func close_record() -> void:
 	if is_instance_valid(_previous_focus) and _previous_focus.is_visible_in_tree():
 		_previous_focus.grab_focus()
 	_previous_focus = null
+	if _present_button.visible:
+		_set_pick_mode(false)
+		_pick_finished.emit(result)
 
 
 func _resume_court() -> void:
@@ -164,10 +203,14 @@ func _resume_court() -> void:
 		_paused_dialogic = false
 
 
-func _unhandled_input(_event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if _record_overlay.visible:
 		get_viewport().set_input_as_handled()
+		if event.is_action_pressed("ui_cancel"):
+			close_record()
 
 
 func _exit_tree() -> void:
 	_resume_court()
+	if is_instance_valid(_present_button) and _present_button.visible:
+		_pick_finished.emit(-1)

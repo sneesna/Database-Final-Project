@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3]
 
-[ext_resource type="Texture2D" path="res://addons/dialogue_box/assets/dialogue_background.webp" id="1_background"]
+[ext_resource type="Texture2D" path="res://addons/dialogue_box/assets/dialogue_background.png" id="1_background"]
 [ext_resource type="AudioStream" path="res://addons/dialogue_box/blip.wav" id="2_blip"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBox_frame"]

@@ -14,6 +14,9 @@ class Dialogue:
 	var lines: Array[String] = []
 	var portrait: Texture2D
 	var result: Variant = null
+	var is_evidence_question := false
+	var evidence_id := -1
+	var open_picker: Node
 
 	func end(finished: bool) -> void:
 		result = finished
@@ -37,13 +40,14 @@ const FONT_SIZE_VARIANTS = ["normal_font_size", "bold_font_size", "italics_font_
 @export var bbcode_enabled = true
 
 @export_group("Appearance")
-@export var background_texture: Texture2D = preload("res://addons/dialogue_box/assets/dialogue_background.webp")
+@export var background_texture: Texture2D = preload("res://addons/dialogue_box/assets/dialogue_background.png")
 @export_range(12, 72) var text_font_size = 28
 @export_range(12, 72) var name_font_size = 30
 @export_range(12, 72) var button_font_size = 22
 @export var reveal_text = "Show all"
 @export var next_text = "Next"
 @export var close_text = "Close"
+@export var present_evidence_text = "Present evidence"
 
 @export_group("Talking animation")
 @export var animate_portrait = true
@@ -299,9 +303,20 @@ func _setting(settings: Node, property: StringName, fallback: Variant) -> Varian
 
 # wait your turn if another speaker is talking
 func start_dialogue(new_name: String, new_lines: Array, new_image: Texture2D = null) -> bool:
+	return await _queue_dialogue(Dialogue.new(), new_name, new_lines, new_image)
+
+
+## Shows a question and returns the presented exhibit ID, or -1 when cancelled.
+func ask_for_evidence(speaker: String, question: String, portrait: Texture2D = null) -> int:
+	var dialogue := Dialogue.new()
+	dialogue.is_evidence_question = true
+	await _queue_dialogue(dialogue, speaker, [question], portrait)
+	return dialogue.evidence_id
+
+
+func _queue_dialogue(dialogue: Dialogue, new_name: String, new_lines: Array, new_image: Texture2D) -> bool:
 	if _leaving_tree:
 		return false
-	var dialogue = Dialogue.new()
 	dialogue.speaker = new_name
 	for line in new_lines:
 		dialogue.lines.append(str(line))
@@ -390,8 +405,26 @@ func next_line() -> void:
 	elif current_line + 1 < dialogue_lines.size():
 		current_line += 1
 		show_current_line()
+	elif _current.is_evidence_question:
+		if _current.open_picker == null:
+			_pick_evidence(_current)
 	else:
 		finish_dialogue()
+
+
+func _pick_evidence(question: Dialogue) -> void:
+	var inventory := get_node_or_null("/root/EvidenceInventory")
+	if inventory == null:
+		push_warning("This dialogue question needs the EvidenceInventory autoload.")
+		_end_dialogue(true)
+		return
+	question.open_picker = inventory
+	var picked_id: int = await inventory.prompt_for_evidence()
+	if not is_active or _current != question:
+		return
+	question.open_picker = null
+	question.evidence_id = picked_id
+	_end_dialogue(picked_id < 0)
 
 
 func reveal_current_line() -> void:
@@ -426,6 +459,9 @@ func _end_dialogue(cancelled: bool) -> void:
 		return
 	_generation += 1
 	is_active = false
+	if is_instance_valid(_current.open_picker):
+		_current.open_picker.cancel_evidence_prompt()
+		_current.open_picker = null
 	_stop_typing()
 	if _pending.is_empty():
 		if _next_button.has_focus():
@@ -469,12 +505,16 @@ func _on_type_timer_timeout() -> void:
 
 func _update_prompt() -> void:
 	var last_line = current_line == dialogue_lines.size() - 1 and _pending.is_empty()
-	var prompt = reveal_text if is_typing else (close_text if last_line else next_text)
+	var prompt = close_text if last_line else next_text
+	if _current != null and _current.is_evidence_question:
+		prompt = present_evidence_text
+	if is_typing:
+		prompt = reveal_text
 	_next_button.text = tr(prompt)
 
 
 func _on_next_button_pressed() -> void:
-	if not is_active:
+	if not is_active or _current.open_picker != null:
 		return
 	update_settings()
 	var click_sound = get_node_or_null(click_sound_path) if not click_sound_path.is_empty() else null
@@ -484,7 +524,7 @@ func _on_next_button_pressed() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if Engine.is_editor_hint() or not is_active or not is_visible_in_tree():
+	if Engine.is_editor_hint() or not is_active or not is_visible_in_tree() or _current.open_picker != null:
 		return
 	# the button already handles accept when focused, so do not advance twice
 	if _next_button.has_focus() and event.is_action(&"ui_accept"):

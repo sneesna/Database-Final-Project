@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://b0rpqfg4fhebk" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Textbox/next.svg" id="6_uch03"]
 [ext_resource type="Script" uid="uid://bak74s0kcr0ao" path="res://addons/dialogic/Modules/Text/node_name_label.gd" id="7_bi7sh"]
 [ext_resource type="StyleBox" uid="uid://m7gyepkysu83" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Textbox/vn_textbox_name_label_panel.tres" id="9_yg8ig"]
+[ext_resource type="StyleBoxTexture" path="res://addons/dialogic/styles/VisualNovelTextbox/vn_textbox_default_panel.tres" id="10_frame"]
 
 [sub_resource type="Animation" id="Animation_au0a2"]
 length = 0.001
@@ -199,17 +200,6 @@ _data = {
 &"textbox_pop": SubResource("Animation_htbgc")
 }
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cr0b4"]
-content_margin_left = 15.0
-content_margin_top = 15.0
-content_margin_right = 15.0
-content_margin_bottom = 15.0
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-
 [sub_resource type="FontVariation" id="FontVariation_v8y64"]
 
 [node name="VN_TextboxLayer" type="Control" unique_id=1496280009]
@@ -221,10 +211,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_bpydr")
+text_use_global_color = false
+text_custom_color = Color(0.24, 0.17, 0.08, 1)
 box_panel = "res://addons/dialogic/styles/VisualNovelTextbox/vn_textbox_default_panel.tres"
-box_size = Vector2(550, 150)
+box_color_use_global = false
+box_color_custom = Color(1, 1, 1, 1)
+box_size = Vector2(616, 168)
 name_label_box_panel = "res://addons/dialogic/styles/VisualNovelTextbox/vn_textbox_name_label_panel.tres"
 name_label_box_modulate = Color(0, 0, 0, 1)
+next_indicator_size = Vector2(16, 16)
+next_indicator_position_offset = Vector2(3, -16)
 
 [node name="Animations" type="AnimationPlayer" parent="." unique_id=1858192741]
 unique_name_in_owner = true
@@ -270,7 +266,6 @@ mouse_filter = 2
 
 [node name="DialogTextPanel" type="PanelContainer" parent="Anchor/AnimationParent/Sizer" unique_id=1935159776]
 unique_name_in_owner = true
-self_modulate = Color(0.00784314, 0.00784314, 0.00784314, 0.843137)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -278,14 +273,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_cr0b4")
+theme_override_styles/panel = ExtResource("10_frame")
 metadata/_edit_layout_mode = 1
 
 [node name="DialogicNode_DialogText" type="RichTextLabel" parent="Anchor/AnimationParent/Sizer/DialogTextPanel" unique_id=1434682351 node_paths=PackedStringArray("textbox_root")]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 1
-theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/default_color = Color(0.24, 0.17, 0.08, 1)
 theme_override_font_sizes/normal_font_size = 15
 theme_override_font_sizes/bold_font_size = 15
 theme_override_font_sizes/bold_italics_font_size = 15
@@ -300,11 +295,19 @@ unique_name_in_owner = true
 script = ExtResource("4_ma5mw")
 play_every_character = 0
 
-[node name="NextIndicator" type="Control" parent="Anchor/AnimationParent/Sizer/DialogTextPanel" unique_id=1941881919]
-unique_name_in_owner = true
+[node name="IndicatorAnchor" type="Control" parent="Anchor/AnimationParent/Sizer/DialogTextPanel"]
 layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="NextIndicator" type="Control" parent="Anchor/AnimationParent/Sizer/DialogTextPanel/IndicatorAnchor" unique_id=1941881919]
+unique_name_in_owner = true
+modulate = Color(0.24, 0.17, 0.08, 1)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
 script = ExtResource("5_40a50")
 show_on_questions = true
 texture = ExtResource("6_uch03")

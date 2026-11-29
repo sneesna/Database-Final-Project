@@ -1,6 +1,6 @@
 # Dialogue box
 
-A dialogue box with character names, optional portraits, typing sounds, and the gold background included in `assets/dialogue_background.webp`.
+A dialogue box with character names, optional portraits, typing sounds, and the gold background included in `assets/dialogue_background.png`.
 
 ## Add it to a scene
 
@@ -45,6 +45,26 @@ if await $DialogueBox.start_dialogue("Judge", ["Court is in session."]):
 	await get_tree().create_timer(1.0).timeout
 	$DialogueBox.start_dialogue("You", ["Ready, Your Honor."])
 ```
+
+## Ask the player to present evidence
+
+In this project, instance `Scenes/Inventory/court_record.tscn` under your scene root alongside the dialogue UI. Turn off `auto_start` on the DialogueBox if your script starts the conversation.
+
+```gdscript
+func question_about_the_emails() -> void:
+	var id: int = await $DialogueBox.ask_for_evidence("Judge", "Which exhibit contains the other companies' warnings?")
+	match id:
+		-1:
+			return
+		6:
+			await $DialogueBox.start_dialogue("Judge", ["Yes, those are the Warning Emails."])
+		_:
+			await $DialogueBox.start_dialogue("Judge", ["I asked for the companies' correspondence."])
+```
+
+The player's **Present evidence** button opens the Court Record. They can inspect multiple items before pressing **Present**. The method returns the exhibit's permanent ID. For the slot number, read `EvidenceInventory.presented_slot` after a successful answer. The fourth slot gives `4`. **Back** or **Escape** returns `-1`.
+
+The optional third argument is the speaker's portrait. Questions use the same queue as `start_dialogue()`. For a playable example with retries, run `Scenes/end_game.tscn` with **F6**.
 
 ## Read and advance
 

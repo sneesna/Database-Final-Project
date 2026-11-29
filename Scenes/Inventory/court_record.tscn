@@ -97,8 +97,17 @@ border_color = Color(0.46, 0.73, 0.83, 1)
 [sub_resource type="Theme" id="RecordTheme"]
 resource_local_to_scene = true
 Button/styles/focus = SubResource("Focus")
+RecordAction/base_type = &"Button"
+RecordAction/styles/normal = SubResource("Back")
+RecordAction/styles/hover = SubResource("BackHover")
+RecordAction/styles/pressed = SubResource("BackHover")
+RecordAction/colors/font_color = Color(0.09, 0.18, 0.22, 1)
+RecordAction/colors/font_hover_color = Color(0.09, 0.18, 0.22, 1)
+RecordAction/colors/font_pressed_color = Color(0.09, 0.18, 0.22, 1)
+RecordAction/colors/font_focus_color = Color(0.09, 0.18, 0.22, 1)
+RecordAction/colors/font_hover_pressed_color = Color(0.09, 0.18, 0.22, 1)
 
-[node name="CourtRecord" type="CanvasLayer"]
+[node name="CourtRecord" type="CanvasLayer" groups=["court_record"]]
 process_mode = 1
 layer = 100
 script = ExtResource("1_record")
@@ -259,6 +268,17 @@ focus_neighbor_bottom = NodePath("%CloseButton")
 layout_mode = 2
 alignment = 2
 
+[node name="PresentButton" type="Button" parent="RecordOverlay/Center/RecordCard/Stack/TrayArea/TrayColumn/Footer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_next = NodePath("%CloseButton")
+focus_previous = NodePath("%EvidenceTray")
+focus_neighbor_top = NodePath("%EvidenceTray")
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordAction"
+text = "Present"
+
 [node name="CloseButton" type="Button" parent="RecordOverlay/Center/RecordCard/Stack/TrayArea/TrayColumn/Footer"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -266,13 +286,6 @@ focus_next = NodePath("%EvidenceTray")
 focus_previous = NodePath("%EvidenceTray")
 focus_neighbor_top = NodePath("%EvidenceTray")
 mouse_default_cursor_shape = 2
-theme_override_styles/normal = SubResource("Back")
-theme_override_styles/hover = SubResource("BackHover")
-theme_override_styles/pressed = SubResource("BackHover")
-theme_override_colors/font_color = Color(0.09, 0.18, 0.22, 1)
-theme_override_colors/font_hover_color = Color(0.09, 0.18, 0.22, 1)
-theme_override_colors/font_pressed_color = Color(0.09, 0.18, 0.22, 1)
-theme_override_colors/font_focus_color = Color(0.09, 0.18, 0.22, 1)
-theme_override_colors/font_hover_pressed_color = Color(0.09, 0.18, 0.22, 1)
+theme_type_variation = &"RecordAction"
 text = "Back"
 

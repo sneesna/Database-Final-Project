@@ -7,6 +7,11 @@ const DEFAULT_ITEM: EvidenceItem = preload("res://Resources/Inventory/default_it
 
 var _items: Array[EvidenceItem] = [DEFAULT_ITEM]
 var _catalog: Dictionary[int, EvidenceItem] = {}
+var _open_record: Node
+
+## The last confirmed answer to prompt_for_evidence(). Both are -1 on cancel.
+var presented_id: int = -1
+var presented_slot: int = -1
 
 
 func _ready() -> void:
@@ -28,8 +33,35 @@ func _ready() -> void:
 
 
 func begin_case() -> void:
+	presented_id = -1
+	presented_slot = -1
 	_items = [DEFAULT_ITEM]
 	changed.emit()
+
+
+## A Dialogic "do" event waits here until the player presents an exhibit or cancels.
+## Branch on presented_id for an exhibit, or presented_slot for a one-based position.
+func prompt_for_evidence() -> int:
+	if is_instance_valid(_open_record):
+		return -1
+	presented_id = -1
+	presented_slot = -1
+	var record := get_tree().get_first_node_in_group(&"court_record")
+	if record == null:
+		push_warning("A question needs a Court Record scene to present evidence.")
+		return -1
+	_open_record = record
+	presented_id = await record.pick_evidence()
+	_open_record = null
+	if presented_id > 0:
+		presented_slot = record.get_selected_slot()
+	return presented_id
+
+
+## Release the Court Record if the dialogue asking the question closes early.
+func cancel_evidence_prompt() -> void:
+	if is_instance_valid(_open_record):
+		_open_record.close_record()
 
 
 ## In a Dialogic timeline or answer branch, use e.g. do EvidenceInventory.award(5).
