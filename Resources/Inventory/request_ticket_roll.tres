@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EvidenceItem" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Inventory/evidence_item.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = 101
+title = "D-01. Request Ticket Roll"
+description = "A strip of printer paper records 612 lookups of receipt 44 from the evidence intake desk over ten minutes. Each ticket shows the time of its request."

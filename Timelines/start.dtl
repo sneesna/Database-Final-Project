@@ -8,7 +8,7 @@ you: (But ultimately, I'm ready! After all, I have access to the court evidence!
 pheonix_wrong: The defense is ready, Your Honor.
 judge: Then the court is ready.
 judge: The prosecution, please give your opening statement.
-you: Thank you, Your Honor. The suspect, TEMP, was arrested with links to the scene of the crime.
+you: Thank you, Your Honor. The suspect, {Global.defendant_name}, was arrested with links to the scene of the crime.
 you: The prosecution has evidence that he committed this murder.
 you: ... and we have a witness who knows he did it.
 judge: I see... Thank you, Prosecutor. Let's begin, you may call your witness.

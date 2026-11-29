@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EvidenceItem" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Inventory/evidence_item.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = 102
+title = "D-02. Signed Incident Slip"
+description = "At 4:29, Paige Waites wrote, \"Court cannot retrieve custody log for Exhibit 42. Stop repeated requests?\" Reed Quest wrote \"Keep going until 4:35\" and signed underneath."

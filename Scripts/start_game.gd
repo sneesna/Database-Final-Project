@@ -1,7 +1,7 @@
 extends Node2D
 
 var judge1 = ["Ahem.",
-"Today's court is now in session for the trial of TEMP."]
+"Today's court is now in session for the trial of %s." % Global.DEFAULT_DEFENDANT]
 
 var you2 = ["(I don't know whether I'm excited or nervous...)",
 "(This is the first trial I'm taking on as a newly-fledged prosecutor! But...)"]
@@ -16,7 +16,7 @@ var def5 = ["The defense is ready, Your Honor."]
 var judge6 = ["Then the court is ready.",
 "The prosecution, please give your opening statement."]
 
-var you7 = ["Thank you, Your Honor. The suspect, TEMP, was arrested with links to the scene of the crime.",
+var you7 = ["Thank you, Your Honor. The suspect, %s, was arrested with links to the scene of the crime." % Global.DEFAULT_DEFENDANT,
 "The prosecution has evidence that he committed this murder.",
 "... and we have a witness who knows he did it."]
 
@@ -34,35 +34,20 @@ var you9 = ["Thank you, Your Honor. The prosecution calls the witness that was a
 func _ready() -> void:
 	# Reset health to 5 for if they're playing again
 	Global.health = 5
+	Global.questionsAns = 0
+	Global.last_answer = -1
 	Dialogic.VAR.health = Global.health
 	
 	# Initialize inventory
 	EvidenceInventory.begin_case()
 	# should contain briefing and autopsy as dummies
 	
-	# Randomize game mode between 1 and 3
 	Global.gameMode = randi_range(1, 3)
-	
-	# DB DEATH CUTSCENE
-	
-	# COURT START SEQUENCE
-	
-	Dialogic.start("start")
-	
-	#replace with the problem specific scenes when ready
-	await Dialogic.timeline_ended
-	
-	# testing
-	Global.gameMode = 1
-	print("Game Mode: ", Global.gameMode)
-	
-	# Send to witness based on game mode
+	# Only SQL uses the Attaquer intro.
 	if Global.gameMode == 1:
-		get_tree().change_scene_to_file("res://Scenes/Sql Injection/witness_game.tscn")
-	if Global.gameMode == 2:
-		get_tree().change_scene_to_file("res://Scenes/Denial of Service/witness_game.tscn")
-	if Global.gameMode == 3:
-		get_tree().change_scene_to_file("res://Scenes/Access Control/witness_game.tscn")
+		Dialogic.start("start")
+		await Dialogic.timeline_ended
+	get_tree().call_deferred("change_scene_to_file", Global.case_scene_path("witness_game"))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

@@ -5,6 +5,7 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$RichTextLabel.hide()
 	await fade_in()
 	#pass # Replace with function body.
 	await lose_script()
@@ -46,7 +47,7 @@ func lose_script() -> void:
 	])
 	
 	await dialogue.start_dialogue("Judge", [
-		"Hm? Oh, he was declared innocent."
+		"Hm? Oh, %s was declared innocent." % Global.defendant_name
 	])
 	
 	await dialogue.start_dialogue("You", [

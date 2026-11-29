@@ -23,6 +23,7 @@ class Dialogue:
 		ended.emit(finished)
 
 const UI_SCENE = preload("res://addons/dialogue_box/dialogue_box_ui.tscn")
+const PLAYER_PORTRAIT := preload("res://addons/dialogue_box/assets/character_placeholder.png")
 const FONT_VARIANTS = ["normal_font", "bold_font", "italics_font", "bold_italics_font", "mono_font"]
 const FONT_SIZE_VARIANTS = ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size", "mono_font_size"]
 
@@ -32,7 +33,9 @@ const FONT_SIZE_VARIANTS = ["normal_font_size", "bold_font_size", "italics_font_
 	"Hello! Welcome to the game.",
 	"Press Next, Enter, or the gamepad accept button to keep going."
 ]
-@export var char_image: Texture2D = preload("res://addons/dialogue_box/assets/character_placeholder.png")
+@export var char_image: Texture2D = PLAYER_PORTRAIT
+## Default for "You". Pass a texture to start_dialogue to use a pose for one line.
+@export var player_portrait: Texture2D = PLAYER_PORTRAIT
 @export var auto_start = true
 # Set this to 0 to show all the text at once.
 @export_range(0.0, 200.0, 1.0) var characters_per_second = 25.0
@@ -42,11 +45,11 @@ const FONT_SIZE_VARIANTS = ["normal_font_size", "bold_font_size", "italics_font_
 @export_group("Appearance")
 @export var background_texture: Texture2D = preload("res://addons/dialogue_box/assets/dialogue_background.png")
 @export_range(12, 72) var text_font_size = 28
-@export_range(12, 72) var name_font_size = 30
+@export_range(12, 72) var name_font_size = 23
 @export_range(12, 72) var button_font_size = 22
 @export var reveal_text = "Show all"
-@export var next_text = "Next"
-@export var close_text = "Close"
+@export var next_text = "Continue"
+@export var close_text = "Continue"
 @export var present_evidence_text = "Present evidence"
 
 @export_group("Talking animation")
@@ -77,10 +80,13 @@ var _layout_margins: MarginContainer
 var _name_label: Label
 var _name_box: PanelContainer
 var _portrait: TextureRect
+var _portrait_clip: Control
+var _portrait_bounds: Dictionary[Texture2D, Rect2] = {}
 var _header: HBoxContainer
 var _panel: PanelContainer
 var _content: MarginContainer
 var _text: RichTextLabel
+var _text_viewport: Control
 var _next_button: Button
 var _timer: Timer
 var _blip: AudioStreamPlayer
@@ -90,6 +96,9 @@ var _starting_dialogue = false
 var _leaving_tree = false
 var _generation = 0
 var _parsed_text = ""
+var _page_start := 0
+var _page_end := 0
+var _line_finished_emitted := false
 var _effective_blips_off = false
 var _effective_sfx_off = false
 var _talk_time = 0.0
@@ -99,7 +108,6 @@ var _initial_fit_done = false
 
 
 func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build_ui()
 	# keep resize callbacks separate from building the UI
 	if resized.is_connected(_update_layout):
@@ -108,14 +116,18 @@ func _ready() -> void:
 		resized.connect(_queue_layout)
 	if not _header.resized.is_connected(_queue_layout):
 		_header.resized.connect(_queue_layout)
-	if get_viewport().size_changed.is_connected(_fit_to_screen):
-		get_viewport().size_changed.disconnect(_fit_to_screen)
+	if not _text_viewport.resized.is_connected(_refresh_page_layout):
+		_text_viewport.resized.connect(_refresh_page_layout, CONNECT_DEFERRED)
+	if not Engine.is_editor_hint() and not get_viewport().size_changed.is_connected(_fit_to_screen):
+		get_viewport().size_changed.connect(_fit_to_screen)
 	update_settings()
 	set_process(false)
 	if Engine.is_editor_hint():
 		_update_preview()
 		_fit_to_screen.call_deferred()
 		return
+	mouse_filter = Control.MOUSE_FILTER_PASS
+	_panel.mouse_filter = Control.MOUSE_FILTER_PASS
 	_fit_to_screen()
 	_timer.timeout.connect(_on_type_timer_timeout)
 	_next_button.pressed.connect(_on_next_button_pressed)
@@ -129,19 +141,15 @@ func _ready() -> void:
 
 
 func _fit_to_screen() -> void:
-	if _initial_fit_done or not is_inside_tree():
+	if not is_inside_tree():
 		return
-	# fit once when added, then keep any manual placement
-	_initial_fit_done = true
-	# do not inherit the position or scale of a background sprite
-	top_level = true
-	if anchor_left != 0.0 or anchor_top != 0.0 or anchor_right != 0.0 or anchor_bottom != 0.0:
+	if not _initial_fit_done:
+		_initial_fit_done = true
+		# Some scenes place the box under a scaled control or background sprite.
+		top_level = true
 		set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT, Control.PRESET_MODE_KEEP_SIZE)
-	if position != Vector2.ZERO:
 		position = Vector2.ZERO
-	if scale != Vector2.ONE:
 		scale = Vector2.ONE
-	if rotation != 0.0:
 		rotation = 0.0
 	var screen_size = get_viewport_rect().size
 	if Engine.is_editor_hint():
@@ -151,7 +159,7 @@ func _fit_to_screen() -> void:
 		)
 	if size != screen_size:
 		size = screen_size
-	_queue_layout()
+	update_settings()
 
 
 func _queue_layout() -> void:
@@ -164,8 +172,7 @@ func _queue_layout() -> void:
 func _update_preview() -> void:
 	_name_label.text = char_name
 	_text.text = dialogue_lines[0] if not dialogue_lines.is_empty() else ""
-	_portrait.texture = char_image
-	_portrait.visible = char_image != null
+	_set_portrait(char_image)
 	_name_box.visible = not char_name.strip_edges().is_empty()
 	_header.visible = _name_box.visible
 
@@ -191,11 +198,26 @@ func _reset_portrait() -> void:
 		_portrait.rotation_degrees = 0.0
 
 
+func _set_portrait(texture: Texture2D) -> void:
+	_portrait.texture = texture
+	_portrait.visible = texture != null
+	if texture == null or _portrait_bounds.has(texture):
+		return
+	# A pose can have transparent padding around the character.
+	var bounds := Rect2(Vector2.ZERO, texture.get_size())
+	var image := texture.get_image()
+	if image != null and (not image.is_compressed() or image.decompress() == OK):
+		var ink := image.get_used_rect()
+		if ink.has_area():
+			bounds = Rect2(ink)
+	_portrait_bounds[texture] = bounds
+
+
 func _build_ui() -> void:
 	# Add the layout for both the scene and the custom DialogueBox node.
 	_ui = get_node_or_null("UI")
 	# an editor script reload can leave the old layout behind
-	if _ui != null and not _ui.has_node("LayoutMargins"):
+	if _ui != null and (not _ui.has_node("%TextViewport") or not _ui.has_node("%PortraitClip")):
 		remove_child(_ui)
 		_ui.queue_free()
 		_ui = null
@@ -206,19 +228,20 @@ func _build_ui() -> void:
 	_name_label = _ui.get_node("%NameLabel")
 	_name_box = _ui.get_node("%NameBox")
 	_portrait = _ui.get_node("%Portrait")
+	_portrait_clip = _ui.get_node("%PortraitClip")
 	_header = _ui.get_node("%Header")
 	_panel = _ui.get_node("%Panel")
 	_content = _ui.get_node("%Content")
 	_text = _ui.get_node("%DialogueText")
+	_text_viewport = _ui.get_node("%TextViewport")
 	_next_button = _ui.get_node("%NextButton")
 	_timer = _ui.get_node("TypeTimer")
 	_blip = _ui.get_node("BlipSFX")
-	var style = _panel.get_theme_stylebox("panel").duplicate() as StyleBoxTexture
-	style.texture = background_texture
-	_panel.add_theme_stylebox_override("panel", style)
+	for box: PanelContainer in [_panel, _name_box]:
+		var frame := box.get_theme_stylebox("panel").duplicate() as StyleBoxTexture
+		frame.texture = background_texture
+		box.add_theme_stylebox_override("panel", frame)
 	_text.bbcode_enabled = bbcode_enabled
-	_text.scroll_active = false
-	_next_button.text = tr(next_text)
 	# keyboard input is handled below
 	_next_button.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 
@@ -231,26 +254,42 @@ func _update_layout() -> void:
 	if not is_instance_valid(_layout_margins) or not is_instance_valid(_portrait) or not is_instance_valid(_panel) or not is_instance_valid(_header):
 		return
 	_updating_layout = true
-	var horizontal_margin = int(clampf(size.x * 0.06, 20.0, 120.0))
-	var vertical_margin = int(clampf(size.y * 0.05, 18.0, 54.0))
-	var margins = {"left": horizontal_margin, "right": horizontal_margin, "top": vertical_margin, "bottom": vertical_margin}
-	for side in margins:
-		var margin_name = "margin_" + side
-		if _layout_margins.get_theme_constant(margin_name) != margins[side]:
-			_layout_margins.add_theme_constant_override(margin_name, margins[side])
-	_panel.custom_minimum_size.y = clampf(size.y * 0.32, 220.0, 300.0)
-	# the name bar only needs enough width for the current name
-	var name_font = _name_label.get_theme_font("font")
-	var name_size = _name_label.get_theme_font_size("font_size")
-	var name_width = name_font.get_string_size(_name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, name_size).x + 40.0
-	_name_box.custom_minimum_size.x = minf(name_width, maxf(0.0, size.x - horizontal_margin * 2.0))
-	# leave room above the boxes for the character's face
-	var name_height = _header.get_combined_minimum_size().y if _header.visible else 0.0
-	var headroom = maxf(80.0, size.y - vertical_margin - _panel.get_combined_minimum_size().y - name_height - 10.0)
-	var portrait_size = minf(size.y * 0.78, minf(size.x * 0.9, headroom * 1.7))
-	_portrait.size = Vector2(portrait_size, portrait_size)
-	_portrait.position = Vector2(-portrait_size * 0.12, minf(size.y * 0.12, maxf(0.0, headroom - portrait_size * 0.55)))
-	_portrait.pivot_offset = Vector2(portrait_size / 2.0, portrait_size)
+	var ui_scale := clampf(minf(size.x / 1280.0, size.y / 720.0), 0.60, 1.20)
+	var side := roundi(clampf(size.x * 0.05, 12, 112))
+	var bottom := roundi(clampf(size.y * 0.04, 8, 44))
+	_layout_margins.add_theme_constant_override("margin_left", side)
+	_layout_margins.add_theme_constant_override("margin_right", side)
+	_layout_margins.add_theme_constant_override("margin_top", 0)
+	_layout_margins.add_theme_constant_override("margin_bottom", bottom)
+
+	var panel_height := roundi(clampf(size.y * 0.23, 106, 224))
+	_panel.custom_minimum_size.y = panel_height
+	var text_inset := roundi(34 * ui_scale)
+	var vertical_inset := roundi(22 * ui_scale)
+	_content.add_theme_constant_override("margin_left", text_inset)
+	_content.add_theme_constant_override("margin_right", text_inset)
+	_content.add_theme_constant_override("margin_top", vertical_inset)
+	_content.add_theme_constant_override("margin_bottom", vertical_inset)
+
+	var portrait_width := minf(size.x * 0.28, size.y * 0.50)
+	var portrait_center := roundf(size.x * 0.165)
+	var font := _name_label.get_theme_font("font")
+	var name_width := font.get_string_size(_name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _name_label.get_theme_font_size("font_size")).x
+	var name_padding := _name_box.get_theme_stylebox("panel").get_minimum_size().x
+	var badge_width := minf(size.x - 2 * side, maxf(144 * ui_scale, ceilf(name_width) + name_padding + 4))
+	_name_box.custom_minimum_size.x = badge_width
+	_ui.get_node("%NameInset").custom_minimum_size.x = maxi(0, roundi(portrait_center - side - badge_width * 0.5))
+
+	var panel_top := size.y - bottom - panel_height
+	_portrait_clip.size = Vector2(size.x, panel_top)
+	if _portrait.texture != null:
+		var bounds: Rect2 = _portrait_bounds[_portrait.texture]
+		var portrait_top := roundf(size.y * 0.28)
+		var scale_factor := minf(portrait_width / bounds.size.x, (size.y - portrait_top - bottom) / bounds.size.y)
+		_portrait.size = _portrait.texture.get_size() * scale_factor
+		_portrait.position = (Vector2(portrait_center - bounds.size.x * scale_factor * 0.5, portrait_top) - bounds.position * scale_factor).round()
+		_portrait.pivot_offset = _portrait.size * Vector2(0.5, 1.0)
+	_refresh_page_layout.call_deferred()
 	_updating_layout = false
 
 
@@ -273,12 +312,25 @@ func update_settings() -> void:
 			_text.add_theme_font_override(variant, selected_font)
 		else:
 			_text.remove_theme_font_override(variant)
-	_name_label.add_theme_font_size_override("font_size", selected_size if selected_size > 0 else name_font_size)
-	_next_button.add_theme_font_size_override("font_size", selected_size if selected_size > 0 else button_font_size)
-	for variant in FONT_SIZE_VARIANTS:
-		_text.add_theme_font_size_override(variant, selected_size if selected_size > 0 else text_font_size)
+	_update_font_sizes(selected_size)
 	if _initial_fit_done:
 		_queue_layout()
+
+
+func _update_font_sizes(selected_size: int) -> void:
+	var ui_scale := clampf(minf(size.x / 1280.0, size.y / 720.0), 0.6, 1.0)
+	var body_size := roundi(text_font_size * ui_scale)
+	var label_size := roundi(name_font_size * ui_scale)
+	var cue_size := roundi(button_font_size * ui_scale)
+	if selected_size > 0:
+		var preferred_size := roundi(selected_size * ui_scale)
+		body_size = maxi(preferred_size, roundi(body_size * 1.2))
+		label_size = maxi(preferred_size, label_size)
+		cue_size = maxi(preferred_size, cue_size)
+	_name_label.add_theme_font_size_override("font_size", label_size)
+	_next_button.add_theme_font_size_override("font_size", maxi(18, cue_size))
+	for variant in FONT_SIZE_VARIANTS:
+		_text.add_theme_font_size_override(variant, body_size)
 
 
 func _update_sound_settings() -> void:
@@ -321,6 +373,8 @@ func _queue_dialogue(dialogue: Dialogue, new_name: String, new_lines: Array, new
 	for line in new_lines:
 		dialogue.lines.append(str(line))
 	dialogue.portrait = new_image
+	if new_image == null and new_name.nocasecmp_to("You") == 0:
+		dialogue.portrait = player_portrait
 	_pending.append(dialogue)
 	if is_node_ready():
 		if is_active:
@@ -353,8 +407,7 @@ func _show_dialogue(dialogue: Dialogue) -> void:
 	current_line = 0
 	_name_label.text = char_name
 	_name_box.visible = not char_name.strip_edges().is_empty()
-	_portrait.texture = char_image
-	_portrait.visible = char_image != null
+	_set_portrait(char_image)
 	_header.visible = _name_box.visible
 	_text.bbcode_enabled = bbcode_enabled
 	is_active = true
@@ -375,33 +428,67 @@ func show_current_line() -> void:
 		finish_dialogue()
 		return
 	_generation += 1
-	var generation = _generation
 	_stop_typing()
 	update_settings()
 	_text.text = dialogue_lines[current_line]
-	_text.visible_characters = 0
-	_text.scroll_to_line(0)
 	_parsed_text = _text.get_parsed_text()
-	char_index = 0
+	_page_start = 0
+	_line_finished_emitted = false
+	_start_page()
+
+
+func _start_page() -> void:
+	char_index = _page_start
+	_text.visible_characters = char_index
 	is_typing = true
 	_update_prompt()
-	line_started.emit(current_line, dialogue_lines[current_line])
+	_measure_page()
+	var generation = _generation
+	if _page_start == 0:
+		line_started.emit(current_line, dialogue_lines[current_line])
 	# A connected signal might have started a different conversation.
 	if generation != _generation or not is_active or not is_typing:
 		return
-	if characters_per_second <= 0.0 or _text.get_total_character_count() == 0:
+	if characters_per_second <= 0.0 or char_index >= _page_end:
 		reveal_current_line()
 	else:
 		set_process(true)
 		_timer.start(1.0 / characters_per_second)
 
 
-# first click shows the rest of the text, then go to the next line
+func _measure_page() -> void:
+	# Move the fully shaped text behind a clip so BBCode spans may cross page breaks.
+	var count := _text.get_line_count()
+	if count == 0 or _text.get_total_character_count() == 0:
+		_page_end = 0
+		_text.position.y = 0
+		return
+	var first := maxi(0, _text.get_character_line(_page_start))
+	var top := _text.get_line_offset(first)
+	var bottom := top + _text_viewport.size.y
+	var next := first + 1
+	while next < count and _text.get_line_offset(next) + _text.get_line_height(next) <= bottom:
+		next += 1
+	_page_end = _text.get_line_range(next).x if next < count else _text.get_total_character_count()
+	_text.position.y = -top
+
+
+func _refresh_page_layout() -> void:
+	if Engine.is_editor_hint() or not is_active or _current == null:
+		return
+	_measure_page()
+	if (is_typing and char_index >= _page_end) or (not is_typing and char_index != _page_end):
+		_finish_page()
+
+
 func next_line() -> void:
 	if not is_active or not is_visible_in_tree():
 		return
 	if is_typing:
 		reveal_current_line()
+	elif _page_end < _text.get_total_character_count():
+		_page_start = _page_end
+		_start_page()
 	elif current_line + 1 < dialogue_lines.size():
 		current_line += 1
 		show_current_line()
@@ -430,11 +517,17 @@ func _pick_evidence(question: Dialogue) -> void:
 func reveal_current_line() -> void:
 	if not is_active or not is_typing:
 		return
+	_finish_page()
+
+
+func _finish_page() -> void:
 	_stop_typing()
-	char_index = _text.get_total_character_count()
-	_text.visible_characters = -1
+	char_index = _page_end
+	_text.visible_characters = char_index
 	_update_prompt()
-	line_finished.emit(current_line, dialogue_lines[current_line])
+	if char_index >= _text.get_total_character_count() and not _line_finished_emitted:
+		_line_finished_emitted = true
+		line_finished.emit(current_line, dialogue_lines[current_line])
 
 
 # close the dialogue and stop the sound
@@ -490,8 +583,7 @@ func _on_type_timer_timeout() -> void:
 	if not is_active or not is_visible_in_tree():
 		cancel_dialogue()
 		return
-	var total = _text.get_total_character_count()
-	char_index = mini(char_index + 1, total)
+	char_index = mini(char_index + 1, _page_end)
 	_text.visible_characters = char_index
 	_update_sound_settings()
 	# no blips for spaces or BBCode tags
@@ -499,18 +591,32 @@ func _on_type_timer_timeout() -> void:
 		if char_index <= _parsed_text.length() and not _parsed_text[char_index - 1].strip_edges().is_empty():
 			_blip.pitch_scale = randf_range(0.92, 1.12)
 			_blip.play()
-	if char_index >= total:
+	if char_index >= _page_end:
 		reveal_current_line()
 
 
 func _update_prompt() -> void:
-	var last_line = current_line == dialogue_lines.size() - 1 and _pending.is_empty()
+	var last_page := _page_end >= _text.get_total_character_count()
+	var last_line = last_page and current_line == dialogue_lines.size() - 1 and _pending.is_empty()
+	var evidence_question := _current != null and _current.is_evidence_question
 	var prompt = close_text if last_line else next_text
-	if _current != null and _current.is_evidence_question:
+	if evidence_question and last_page:
 		prompt = present_evidence_text
 	if is_typing:
 		prompt = reveal_text
-	_next_button.text = tr(prompt)
+	# Reserve the action width throughout a question so its final page doesn't rewrap.
+	var width := _next_button.custom_minimum_size.y
+	if evidence_question:
+		var font := _next_button.get_theme_font("font")
+		var label_width := font.get_string_size(tr(present_evidence_text), HORIZONTAL_ALIGNMENT_LEFT, -1, _next_button.get_theme_font_size("font_size")).x
+		width = maxf(width, ceilf(label_width) + _next_button.get_theme_stylebox("normal").get_minimum_size().x)
+	_next_button.text = tr(present_evidence_text) if evidence_question and last_page and not is_typing else "›"
+	if _next_button.custom_minimum_size.x != width:
+		_next_button.custom_minimum_size.x = width
+		# Instant text needs the new column width before it signals that the line is complete.
+		_text_viewport.get_parent().notification(Container.NOTIFICATION_SORT_CHILDREN)
+	_next_button.tooltip_text = tr(prompt)
+	_next_button.accessibility_name = tr(prompt)
 
 
 func _on_next_button_pressed() -> void:
@@ -523,7 +629,19 @@ func _on_next_button_pressed() -> void:
 	next_line()
 
 
+func _gui_input(event: InputEvent) -> void:
+	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed):
+		return
+	if Engine.is_editor_hint() or not is_active or not can_process() or _current.is_evidence_question:
+		return
+	# Consume the press before the next line can open an answer or evidence UI.
+	accept_event()
+	_on_next_button_pressed()
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		return
 	if Engine.is_editor_hint() or not is_active or not is_visible_in_tree() or _current.open_picker != null:
 		return
 	# the button already handles accept when focused, so do not advance twice

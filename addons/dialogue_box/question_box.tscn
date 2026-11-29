@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/dialogue_box/question_box.gd" id="1_question"]
+[ext_resource type="Texture2D" path="res://addons/dialogue_box/assets/dialogue_background.png" id="5_frame"]
+
+[sub_resource type="StyleBoxTexture" id="Paper"]
+texture = ExtResource("5_frame")
+texture_margin_left = 54.0
+texture_margin_right = 54.0
+texture_margin_top = 48.0
+texture_margin_bottom = 48.0
+content_margin_left = 32.0
+content_margin_right = 32.0
+content_margin_top = 22.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="Answer"]
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.98, 0.94, 0.84, 1)
+border_width_bottom = 2
+border_color = Color(0.72, 0.57, 0.30, 1)
+
+[sub_resource type="StyleBoxFlat" id="AnswerHover"]
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(1, 0.87, 0.56, 1)
+border_width_bottom = 2
+border_color = Color(0.55, 0.36, 0.12, 1)
+
+[sub_resource type="StyleBoxFlat" id="AnswerFocus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15, 0.33, 0.43, 1)
+
+[sub_resource type="Theme" id="Theme_question"]
+resource_local_to_scene = true
+CaseAnswer/base_type = &"Button"
+CaseAnswer/colors/font_color = Color(0.24, 0.17, 0.08, 1)
+CaseAnswer/colors/font_focus_color = Color(0.24, 0.17, 0.08, 1)
+CaseAnswer/colors/font_hover_color = Color(0.19, 0.12, 0.05, 1)
+CaseAnswer/colors/font_pressed_color = Color(0.19, 0.12, 0.05, 1)
+CaseAnswer/colors/font_hover_pressed_color = Color(0.19, 0.12, 0.05, 1)
+CaseAnswer/colors/font_disabled_color = Color(0.45, 0.43, 0.39, 1)
+CaseAnswer/styles/normal = SubResource("Answer")
+CaseAnswer/styles/disabled = SubResource("Answer")
+CaseAnswer/styles/hover = SubResource("AnswerHover")
+CaseAnswer/styles/pressed = SubResource("AnswerHover")
+CaseAnswer/styles/focus = SubResource("AnswerFocus")
+
+[node name="QuestionBox" type="Control" groups=["question_box"]]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme = SubResource("Theme_question")
+script = ExtResource("1_question")
+
+[node name="QuestionShade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+color = Color(0.04, 0.05, 0.07, 0.42)
+
+[node name="ChoiceCard" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchor_left = 0.08
+anchor_right = 0.92
+anchor_top = 0.18
+anchor_bottom = 0.90
+theme_override_styles/panel = SubResource("Paper")
+
+[node name="Scroll" type="ScrollContainer" parent="ChoiceCard"]
+unique_name_in_owner = true
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="ChoiceCard/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Speaker" type="HBoxContainer" parent="ChoiceCard/Scroll/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="PlayerPortrait" type="TextureRect" parent="ChoiceCard/Scroll/Content/Speaker"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heading" type="Label" parent="ChoiceCard/Scroll/Content/Speaker"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.12, 0.36, 0.47, 1)
+autowrap_mode = 3
+
+[node name="Prompt" type="Label" parent="ChoiceCard/Scroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16, 0.12, 0.09, 1)
+autowrap_mode = 3
+
+[node name="Answers" type="VBoxContainer" parent="ChoiceCard/Scroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 5

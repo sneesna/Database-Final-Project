@@ -1,107 +1,104 @@
 # Dialogue box
 
-A dialogue box with character names, optional portraits, typing sounds, and the gold background included in `assets/dialogue_background.png`.
+## Put it in a scene
 
-## Add it to a scene
+Drag `addons/dialogue_box/dialogue_box.tscn` into your scene. A full-screen Control or a CanvasLayer works. If you use **Add Node** instead, enable **dialogue_box** in **Project Settings > Plugins** first.
 
-Drag `dialogue_box.tscn` into your scene. You can also enable **dialogue_box** in **Project Settings > Plugins**, then add a **DialogueBox** node. Both options build the same UI.
-
-Keep it in a full-size Control, or put it under a CanvasLayer for dialogue over your game. The box resizes with its parent and stays near the bottom.
-
-Set `char_name`, `dialogue_lines`, and optionally `char_image` in the Inspector. `auto_start` is on by default, so these lines start when the node is ready. Turn it off if an NPC or trigger should start the conversation later.
-
-```gdscript
-@onready var dialogue = $CanvasLayer/DialogueBox
-
-func talk_to_npc() -> void:
-	dialogue.start_dialogue("Guide", [
-		"Hey! Welcome to the game.",
-		"[b]Good luck[/b] with your first challenge!"
-	])
-```
-
-Pass a texture as the third argument to show a portrait:
-
-```gdscript
-dialogue.start_dialogue("Guide", ["Ready to go?"], guide_portrait)
-```
-
-Leaving out the portrait clears the previous one when that speaker starts. An empty character name hides the name box. An empty list finishes as soon as its turn comes up.
-
-## Switch speakers from code
-
-Turn off `auto_start` if the script supplies the opening lines. Calls on the same box play in order, so this works in your scene's `_ready()`:
+For a quick scene, fill in `char_name`, `dialogue_lines`, and optionally `char_image` in the Inspector. If you're writing the lines in a script, turn off **Auto Start** on the box and call it like this.
 
 ```gdscript
 func _ready() -> void:
-	$DialogueBox.start_dialogue("1st", ["i am the one that goes first"])
-	$DialogueBox.start_dialogue("2nd", ["i run second", "yay"])
+	await $DialogueBox.start_dialogue("You", ["Witness, provide your name and occupation."])
+	await $DialogueBox.start_dialogue("Waites", ["Paige Waites, I am the record keeper at Data Corp."])
 ```
 
-Use `await` when the next bit of code should wait for a speaker. It returns `true` when their last line closes or `finish_dialogue()` is called. Cancelling the dialogue returns `false` for that speaker and anyone still waiting.
+Pass your portrait texture as the third argument. **You** gets the gray bear by default. For other speakers, leaving out the picture clears the previous one. Leave the name blank to hide the nameplate.
+
+Calls play in order. Use `await` when something needs to happen on a particular line, like giving the player an exhibit after the judge accepts it. A finished call returns `true`. A cancelled one returns `false`.
+
+## Ask a question in your own scene
+
+Drop `addons/dialogue_box/question_box.tscn` under a full-screen Control or CanvasLayer, after your dialogue box. The node is called **QuestionBox** and stays hidden until you call it. A menu can use it too.
 
 ```gdscript
-if await $DialogueBox.start_dialogue("Judge", ["Court is in session."]):
-	await get_tree().create_timer(1.0).timeout
-	$DialogueBox.start_dialogue("You", ["Ready, Your Honor."])
+var choice: int = await $QuestionBox.ask("Judge", "What next?", ["Press the witness", "Move on"])
 ```
 
-## Ask the player to present evidence
+The first button returns `1`, the second returns `2`, and so on. Your script decides what happens next. The optional fourth argument is a portrait. **You** uses the bear by default. Pass an array like `[2]` as the fifth argument to disable the second answer on a retry. Call `$QuestionBox.cancel()` to close a question. A cancelled question, a second call while one is open, or a list with no usable choice returns `-1`.
 
-In this project, instance `Scenes/Inventory/court_record.tscn` under your scene root alongside the dialogue UI. Turn off `auto_start` on the DialogueBox if your script starts the conversation.
+For a question from SQLite, load the bank once at the start of your scene and look up the ID when you need it.
 
 ```gdscript
-func question_about_the_emails() -> void:
-	var id: int = await $DialogueBox.ask_for_evidence("Judge", "Which exhibit contains the other companies' warnings?")
-	match id:
-		-1:
-			return
-		6:
-			await $DialogueBox.start_dialogue("Judge", ["Yes, those are the Warning Emails."])
-		_:
-			await $DialogueBox.start_dialogue("Judge", ["I asked for the companies' correspondence."])
+const CaseQuestions = preload("res://Scripts/case_questions.gd")
+@onready var bank := CaseQuestions.load_for_case(Global.gameMode)
+
+func ask_question(id: int) -> void:
+	if not bank.has(id):
+		return
+	var row: Dictionary = bank[id]
+	var choice: int = await $QuestionBox.ask("You", row.Question, CaseQuestions.answer_options(row))
+	if choice > 0 and choice == row.CorrAns:
+		print("Correct!")
 ```
 
-The player's **Present evidence** button opens the Court Record. They can inspect multiple items before pressing **Present**. The method returns the exhibit's permanent ID. For the slot number, read `EvidenceInventory.presented_slot` after a successful answer. The fourth slot gives `4`. **Back** or **Escape** returns `-1`.
+The table for each case is set in `Global.CASES`. Leave `Ans3` empty for a two-answer question. The loader skips unfinished rows, so teammates can try the questions they've already entered.
 
-The optional third argument is the speaker's portrait. Questions use the same queue as `start_dialogue()`. For a playable example with retries, run `Scenes/end_game.tscn` with **F6**.
+### If you're writing a Dialogic timeline
 
-## Read and advance
+Put **QuestionBox** under a CanvasLayer set to **50** in your case scene. The box will appear over the timeline, and the Court Record can still open above it. A `.dtl` can ask the same question and read the button number from `Global.last_answer`.
 
-Click **Show all**, press **Enter**, or use the gamepad accept button to reveal the current line. Press again to move to the next line or speaker. The final speaker's last line has a **Close** button.
+```text
+do Global.ask_question("Judge", "What next?", ["Press the witness", "Move on"])
+if {Global.last_answer} == 1:
+	jump press_witness
+elif {Global.last_answer} == 2:
+	jump move_on
+```
 
-`advance_action` defaults to Godot's `ui_accept`. You can set it to another action from the Input Map. `next_line()` does the same thing from code.
+Use your own timeline labels for those jumps. A cancelled or missing question returns `-1`.
 
-Set `characters_per_second` to change the typing speed. Set it to `0` to show each line immediately. `reveal_current_line()` also shows the whole current line.
+## Try our case
 
-BBCode is enabled by default. Turn off `bbcode_enabled` if text should be displayed literally. Long lines scroll inside the box; use the mouse wheel or scrollbar to read them.
+The main menu rolls once per game. **1 = SQL Injection**, **2 = Denial of Service**, **3 = Access Control**. In `Scripts/global.gd`, each case has a scene folder, defendant name for the shared endings, and question table.
 
-## React to dialogue
+SQL uses Dayton Attaquer and DoS uses Reed Quest. Access currently plays the SQL testimony, so it defaults to Dayton Attaquer too. When the Access cast is ready, change its `defendant` entry in `Global.CASES`.
 
-The node has these signals:
+`Global.health` is the player's HP. `Global.questionsAns` counts attempts in DoS, including retries. The question box just returns a choice, so each case decides when to count an attempt or take HP. The game start resets HP, attempts, and evidence once. The witness and suspect scenes share that state.
 
-| Signal | When it runs |
-| --- | --- |
-| `dialogue_started` | A conversation starts. |
-| `line_started(index, text)` | A line starts displaying. The first index is `0`. |
-| `line_finished(index, text)` | A line is fully visible, including when typing is skipped. |
-| `dialogue_finished` | The last line closes, or `finish_dialogue()` is called. |
-| `dialogue_cancelled` | `cancel_dialogue()` is called, or an active box is hidden. |
+To go straight to DoS, open `Scenes/Denial of Service/witness_game.tscn` and press **F6**. To add the new bear poses later, open `service_case.tscn` in that folder, select the root node, and drop the pictures into **Player poses**. An empty slot uses the regular bear.
 
-`dialogue_finished` fires once per speaker. `finish_dialogue()` skips the rest of that speaker's lines and moves to the next speaker. Use `cancel_dialogue()` when the player walks away or you want to clear the whole queue before starting a different conversation.
+## Clicking through
 
-`is_active`, `is_typing`, and `current_line` are available if you need to check its state.
+Click the dialogue, press **Enter**, or use the gamepad accept button. If the text is still typing, that shows the rest of the page. Once it's all there, click again to continue. Long lines carry onto the next page. You can open the Court Record, look through it, and come back to the same spot.
 
-## Appearance and settings
+## Ask for evidence
 
-The Inspector has options for the background texture, text/name/button font sizes, and the **Show all**, **Next**, and **Close** labels.
+Put `Scenes/Inventory/court_record.tscn` next to your DialogueBox. If you're just giving the player an item, call `EvidenceInventory.award(id)`. To find out which one they pick, use `ask_for_evidence()`.
 
-The add-on works without any autoloads. If `/root/Global` exists, it reads these optional settings: `font_on`, `dyslexiaFont`, `fontSize`, `masterVolume`, `sfxVolume`, `blips_off`, and `sfx_off`. Missing settings use the values on the DialogueBox node. Volume values use `0` to `100`; `fontSize = 0` uses the individual font sizes.
+For a new exhibit, duplicate a `.tres` in `Resources/Inventory/` and give it its own positive ID, title, and description. The Godot icon works until your art is ready. Use that same ID wherever the case awards or checks the item.
 
-Change `settings_path` to use a different settings node, or clear it to use only the local Inspector values. Call `update_settings()` after changing font or sound preferences. Settings are also refreshed for each line and typing sound.
+```gdscript
+var id: int = await $DialogueBox.ask_for_evidence("Judge", "Which exhibit contains the other companies' warnings?")
+match id:
+	-1:
+		return  # they backed out
+	6:
+		# they picked the Warning Emails
+		pass
+	_:
+		# they picked a different exhibit
+		pass
+```
 
-The optional `click_sound_path` defaults to `/root/Sfx`. If that node has a `play()` method, advancing plays its sound. Clear the path to disable it. Typing sounds use the `SFX` bus when available and fall back to `Master`.
+Players can look through several items before they press **Present**. That gives you the exhibit ID. If you need the position in the tray instead, read `EvidenceInventory.presented_slot` after they present it. The fourth slot gives `4`.
 
-## Use it in another project
+## Other things you can change
 
-Copy the whole `addons/dialogue_box` folder into the other project's `addons` folder, then let Godot import its assets. Instance the scene, or enable its plugin to use **Add Node**. No files outside this folder are needed.
+- Change the textbox art, font sizes, and button labels in the Inspector. The nameplate uses the same art as the box.
+- Set `characters_per_second` to `0` for instant text. Turn off `bbcode_enabled` if you want to print brackets literally.
+- `advance_action` defaults to `ui_accept`. From a script, `next_line()` works like a click and `reveal_current_line()` finishes typing the current page.
+- `finish_dialogue()` skips to the next queued speaker. `cancel_dialogue()` clears the queue too.
+- To react when something happens, connect `dialogue_started`, `line_started(index, text)`, `line_finished(index, text)`, `dialogue_finished`, or `dialogue_cancelled`. Line indices start at 0. A line that takes two pages still fires each line signal once.
+- The box picks up font, volume, and blip settings from `/root/Global`. Call `update_settings()` after changing them mid-line. `settings_path` and `click_sound_path` let you point it at your own settings or click sound.
+
+To use the dialogue and question boxes in another project, copy `addons/dialogue_box`. The SQLite and Court Record examples use this game's database and inventory.

@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/DenialOfService/service_case.gd" id="1_case"]
+[ext_resource type="PackedScene" path="res://addons/dialogue_box/dialogue_box.tscn" id="2_dialogue"]
+[ext_resource type="PackedScene" path="res://Scenes/Inventory/court_record.tscn" id="3_record"]
+[ext_resource type="AudioStream" path="res://Assets/audio/hit.wav" id="4_hit"]
+[ext_resource type="PackedScene" path="res://addons/dialogue_box/question_box.tscn" id="5_question"]
+
+[node name="ServiceCase" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_case")
+
+[node name="DialogueBox" parent="." instance=ExtResource("2_dialogue")]
+auto_start = false
+bbcode_enabled = false
+
+[node name="QuestionBox" parent="." instance=ExtResource("5_question")]
+
+[node name="Health" type="Label" parent="."]
+unique_name_in_owner = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -175.0
+offset_top = 12.0
+offset_right = -18.0
+horizontal_alignment = 2
+mouse_filter = 2
+
+[node name="Hit" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_hit")
+bus = &"SFX"
+
+[node name="CourtRecord" parent="." instance=ExtResource("3_record")]

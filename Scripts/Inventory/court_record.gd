@@ -41,14 +41,15 @@ func _fit_card() -> void:
 	var width := minf(viewport_size.x * 0.94, viewport_size.y * 2.12)
 	var height := maxf(width / 2.36, clampf(viewport_size.y * 0.65, 300.0, 390.0))
 	if Global.fontSize > 0:
-		height = maxf(height, minf(viewport_size.y * 0.93, 430.0))
+		height = maxf(height, maxf(430.0, width * 0.48))
 	height = minf(height, viewport_size.y * 0.93)
 	var scale_factor := clampf(width / 1000.0, 0.65, 1.8)
+	var compact := viewport_size.y <= 420.0
 	_card.custom_minimum_size = Vector2(width, height)
 	_record_theme.default_font = Global.dyslexiaFont if Global.font_on else null
 	_size_text(_tab, 22, scale_factor)
-	_size_text(_title, 39, scale_factor)
-	_size_text(_description, 31, scale_factor)
+	_size_text(_title, 33, scale_factor)
+	_size_text(_description, 26, scale_factor)
 	_size_text(_close_button, 21, scale_factor)
 	_size_text(_present_button, 21, scale_factor)
 	_size_text(_record_button, 18, clampf(scale_factor, 1.0, 1.4))
@@ -57,11 +58,11 @@ func _fit_card() -> void:
 	_tab.custom_minimum_size.x = width * 0.22
 	%PictureColumn.custom_minimum_size.x = width * 0.215
 	%PageRow.add_theme_constant_override("separation", roundi(20 * scale_factor))
-	%Details.add_theme_constant_override("separation", roundi(12 * scale_factor))
-	_description.add_theme_constant_override("line_spacing", roundi(9 * scale_factor))
-	_set_margins(%Paper, roundi(22 * scale_factor), roundi(12 * scale_factor))
+	%Details.add_theme_constant_override("separation", roundi(7 * scale_factor))
+	_description.add_theme_constant_override("line_spacing", roundi(5 * scale_factor))
+	_set_margins(%Paper, roundi(22 * scale_factor), roundi((6 if compact else 12) * scale_factor))
 	_set_margins(%TrayMargins, roundi(26 * scale_factor), roundi(4 * scale_factor))
-	_tray.custom_minimum_size.y = minf(width * 0.089, height * 0.24)
+	_tray.custom_minimum_size.y = minf(width * 0.089, height * (0.12 if compact else 0.24))
 	_close_button.custom_minimum_size.x = width * 0.23
 	_description.queue_redraw()
 
@@ -69,7 +70,8 @@ func _fit_card() -> void:
 func _size_text(control: Control, base_size: int, scale_factor: float) -> void:
 	var pixels := roundi(base_size * scale_factor)
 	if Global.fontSize > 0:
-		pixels = maxi(Global.fontSize, roundi(pixels * 1.2))
+		var preferred_size := roundi(Global.fontSize * minf(scale_factor, 1.0))
+		pixels = maxi(preferred_size, roundi(pixels * 1.2))
 	control.add_theme_font_size_override("font_size", pixels)
 
 

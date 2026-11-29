@@ -2,6 +2,22 @@
 
 [ext_resource type="Script" path="res://Scripts/Inventory/court_record.gd" id="1_record"]
 [ext_resource type="PackedScene" path="res://Scenes/Inventory/evidence_tray.tscn" id="2_tray"]
+[ext_resource type="Texture2D" path="res://addons/dialogue_box/assets/dialogue_background.png" id="3_dialogue_frame"]
+
+[sub_resource type="Shader" id="BlueFrame"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	// Rotate the warm frame by 180 degrees in HSV. Leave the navy caption alone.
+	if (COLOR.r > COLOR.b) {
+		float value = max(COLOR.r, COLOR.g);
+		float minimum = min(COLOR.g, COLOR.b);
+		COLOR.rgb = vec3(value + minimum) - COLOR.rgb;
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="BlueFrameMaterial"]
+shader = SubResource("BlueFrame")
 
 [sub_resource type="StyleBoxFlat" id="Frame"]
 content_margin_left = 3.0
@@ -82,17 +98,28 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.92, 0.64, 0.075, 1)
 
-[sub_resource type="StyleBoxFlat" id="Launcher"]
-content_margin_left = 15.0
-content_margin_top = 5.0
-content_margin_right = 15.0
-content_margin_bottom = 5.0
-bg_color = Color(0.11, 0.32, 0.45, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.46, 0.73, 0.83, 1)
+[sub_resource type="StyleBoxTexture" id="Launcher"]
+texture = ExtResource("3_dialogue_frame")
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="LauncherHover"]
+texture = ExtResource("3_dialogue_frame")
+modulate_color = Color(0.92, 0.92, 0.92, 1)
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="LauncherPressed"]
+texture = ExtResource("3_dialogue_frame")
+modulate_color = Color(0.80, 0.80, 0.80, 1)
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
 
 [sub_resource type="Theme" id="RecordTheme"]
 resource_local_to_scene = true
@@ -114,6 +141,8 @@ script = ExtResource("1_record")
 
 [node name="RecordButton" type="Button" parent="."]
 unique_name_in_owner = true
+material = SubResource("BlueFrameMaterial")
+texture_filter = 2
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 155.0
@@ -121,9 +150,15 @@ offset_bottom = 54.0
 mouse_default_cursor_shape = 2
 focus_mode = 0
 theme = SubResource("RecordTheme")
+theme_override_colors/font_color = Color(0.07, 0.15, 0.26, 1)
+theme_override_colors/font_hover_color = Color(0.04, 0.12, 0.23, 1)
+theme_override_colors/font_focus_color = Color(0.04, 0.12, 0.23, 1)
+theme_override_colors/font_pressed_color = Color(0.02, 0.08, 0.16, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.02, 0.08, 0.16, 1)
 theme_override_styles/normal = SubResource("Launcher")
-theme_override_styles/hover = SubResource("Tab")
-theme_override_styles/pressed = SubResource("Launcher")
+theme_override_styles/hover = SubResource("LauncherHover")
+theme_override_styles/pressed = SubResource("LauncherPressed")
+theme_override_styles/hover_pressed = SubResource("LauncherPressed")
 text = "Court Record"
 
 [node name="RecordOverlay" type="ColorRect" parent="."]
