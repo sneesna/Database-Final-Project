@@ -26,6 +26,9 @@ var gameMode = 1
 # How many total questions did you answer? for score, default 0
 var questionsAns = 0
 
+# Your health, default 5
+var health = 5
+
 # Score defaults to 0
 var score = 0
 

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ccjxbqt1caxtd"]
+
+[ext_resource type="Script" uid="uid://duiufcay6ucfs" path="res://Scripts/witness_game.gd" id="1_o1pwq"]
+[ext_resource type="PackedScene" path="res://Scenes/Inventory/court_record.tscn" id="2_gwqph"]
+
+[node name="WitnessGame" type="Node2D" unique_id=1552608522]
+script = ExtResource("1_o1pwq")
+
+[node name="CourtRecord" parent="." instance=ExtResource("2_gwqph")]

@@ -37,4 +37,4 @@ offset_bottom = 778.0
 theme_override_font_sizes/normal_font_size = 72
 text = "WOAH START SCENE"
 
-[node name="CourtRecord" parent="." instance=ExtResource("record")]
+[node name="CourtRecord" parent="." unique_id=1730502500 instance=ExtResource("record")]
