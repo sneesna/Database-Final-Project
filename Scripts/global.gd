@@ -67,5 +67,5 @@ func ask_question(heading: String, prompt: String, options: Array) -> int:
 			break
 	return last_answer
 
-var quizscore
-var incorrectquiz
+var quizscore = 0
+var incorrectquiz = []

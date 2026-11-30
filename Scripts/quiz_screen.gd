@@ -143,7 +143,7 @@ func ScoreCalc() -> void:
 	var cur_index = 0
 	
 	# Fill array with IDs of incorrectly answered questions
-	for i in range (0, 20):
+	for i in range (0, 5):
 		if (correct[i] == 0):
 			Global.incorrectquiz[cur_index] = questionSet[i] + 1
 			cur_index += 1
