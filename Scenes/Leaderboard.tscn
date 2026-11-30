@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://4y76owidid33" path="res://Scripts/leaderboard.gd" id="1_udga5"]
 [ext_resource type="Texture2D" uid="uid://davcj2bflccuv" path="res://Assets/Placeholder/black-bg.png" id="1_xvobe"]
-[ext_resource type="Texture2D" uid="uid://b2wmuselgd4j3" path="res://Assets/Placeholder/button.png" id="3_qaei5"]
-[ext_resource type="Texture2D" uid="uid://fgwypm0apfar" path="res://Assets/Placeholder/button_hover.png" id="4_ldouh"]
+[ext_resource type="Texture2D" uid="uid://dfq17iphafwfs" path="res://Assets/arrow.png" id="3_qaei5"]
+[ext_resource type="Texture2D" uid="uid://dpg0cn0p7q7cx" path="res://Assets/arrow_hov.png" id="4_ldouh"]
 
 [node name="Leaderboard" type="Control" unique_id=2124565444]
 layout_mode = 3
@@ -251,20 +251,11 @@ theme_override_font_sizes/font_size = 28
 layout_mode = 0
 offset_left = 27.0
 offset_top = 19.0
-offset_right = 347.0
-offset_bottom = 199.0
+offset_right = 159.0
+offset_bottom = 151.0
 scale = Vector2(0.75, 0.75)
 texture_normal = ExtResource("3_qaei5")
 texture_hover = ExtResource("4_ldouh")
-
-[node name="back_label" type="Label" parent="." unique_id=1832843866]
-layout_mode = 0
-offset_left = 276.0
-offset_top = 41.0
-offset_right = 561.0
-offset_bottom = 108.0
-theme_override_font_sizes/font_size = 48
-text = "back"
 
 [node name="recent_label" type="Label" parent="." unique_id=48451531]
 layout_mode = 0
