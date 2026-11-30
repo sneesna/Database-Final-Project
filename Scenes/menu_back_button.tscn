@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://Themes/menu_buttons.tres" id="menu"]
+[ext_resource type="Texture2D" path="res://Assets/arrow.png" id="arrow"]
+
+[node name="BackButton" type="Button"]
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 207.0
+offset_bottom = 110.0
+theme = ExtResource("menu")
+theme_override_constants/icon_max_width = 40
+theme_override_constants/h_separation = 12
+theme_override_font_sizes/font_size = 31
+mouse_default_cursor_shape = 2
+text = "Back"
+icon = ExtResource("arrow")

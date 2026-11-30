@@ -10,7 +10,13 @@ config_version=5
 
 [application]
 
-config/name="DBProject"
+config/name="DatabAce Attorney"
+; Keep existing desktop accounts and saves in their original user data folder.
+config/use_custom_user_dir.windows=true
+config/use_custom_user_dir.linux=true
+config/use_custom_user_dir.macos=true
+config/custom_user_dir_name="Godot/app_userdata/DBProject"
+config/custom_user_dir_name.linux="godot/app_userdata/DBProject"
 run/main_scene="uid://p6pxpjn2yitn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://Assets/Placeholder/icon.svg"

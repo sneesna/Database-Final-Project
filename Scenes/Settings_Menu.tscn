@@ -1,13 +1,10 @@
 [gd_scene format=3 uid="uid://ccycvkhiqwyto"]
 
-[ext_resource type="Texture2D" uid="uid://davcj2bflccuv" path="res://Assets/Placeholder/black-bg.png" id="1_c2hp5"]
+[ext_resource type="PackedScene" path="res://Scenes/menu_courtroom.tscn" id="court"]
 [ext_resource type="Script" uid="uid://dd5bcfc1x0dts" path="res://Scripts/settings_menu.gd" id="1_e0xh6"]
-[ext_resource type="Texture2D" uid="uid://b3rk07kaf1d6f" path="res://Assets/save_button.png" id="3_0r1va"]
-[ext_resource type="Texture2D" uid="uid://btbfsktwvnbwm" path="res://Assets/save_button_hov.png" id="4_3nbm8"]
-[ext_resource type="Texture2D" uid="uid://xv14fgk8fiht" path="res://Assets/cancel_button.png" id="5_4i1ur"]
-[ext_resource type="Texture2D" uid="uid://dug0ej233ixnb" path="res://Assets/cancel_button_hov.png" id="6_w1cow"]
-[ext_resource type="Texture2D" uid="uid://dfq17iphafwfs" path="res://Assets/arrow.png" id="7_j7xwg"]
-[ext_resource type="Texture2D" uid="uid://dpg0cn0p7q7cx" path="res://Assets/arrow_hov.png" id="8_hls5w"]
+[ext_resource type="PackedScene" path="res://Scenes/menu_back_button.tscn" id="back"]
+
+[ext_resource type="Theme" path="res://Themes/menu_buttons.tres" id="menu"]
 
 [node name="Control" type="Control" unique_id=222101917]
 layout_mode = 3
@@ -18,79 +15,113 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_e0xh6")
 
-[node name="BlackBg" type="Sprite2D" parent="." unique_id=367028997]
-position = Vector2(960, 541)
-texture = ExtResource("1_c2hp5")
+[node name="Background" parent="." instance=ExtResource("court")]
 
-[node name="largeText" type="CheckButton" parent="." unique_id=1635489508]
-layout_mode = 0
-offset_left = 690.0
-offset_top = 373.0
-offset_right = 1245.0
-offset_bottom = 457.0
-text = "Larger Text"
+[node name="MenuPanel" type="ColorRect" parent="."]
+offset_left = 425.0
+offset_top = 85.0
+offset_right = 1495.0
+offset_bottom = 995.0
+mouse_filter = 2
+color = Color(0.14, 0.075, 0.055, 0.95)
 
-[node name="dysFont" type="CheckButton" parent="." unique_id=577580221]
-layout_mode = 0
-offset_left = 690.0
-offset_top = 457.0
-offset_right = 1245.0
-offset_bottom = 534.0
-text = "Dyslexia Font"
+[node name="Title" type="Label" parent="."]
+offset_left = 505.0
+offset_top = 129.0
+offset_right = 1415.0
+offset_bottom = 218.0
+theme_override_font_sizes/font_size = 60
+text = "Settings"
+vertical_alignment = 1
 
-[node name="bgMusic" type="CheckButton" parent="." unique_id=266784175]
-layout_mode = 0
-offset_left = 690.0
-offset_top = 220.0
-offset_right = 1245.0
-offset_bottom = 271.0
+[node name="Audio" type="Label" parent="."]
+offset_left = 505.0
+offset_top = 237.0
+offset_right = 1415.0
+offset_bottom = 287.0
+theme_override_colors/font_color = Color(1, 0.82, 0.51, 1)
+theme_override_font_sizes/font_size = 34
+text = "Audio"
+vertical_alignment = 1
+
+[node name="bgMusic" type="CheckButton" parent="."]
+offset_left = 505.0
+offset_top = 300.0
+offset_right = 1415.0
+offset_bottom = 368.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 35
 button_pressed = true
-text = "Background Music"
+text = "Background music"
 
-[node name="sfxVol" type="CheckButton" parent="." unique_id=887395717]
-layout_mode = 0
-offset_left = 690.0
-offset_top = 290.0
-offset_right = 1245.0
-offset_bottom = 341.0
+[node name="sfxVol" type="CheckButton" parent="."]
+offset_left = 505.0
+offset_top = 378.0
+offset_right = 1415.0
+offset_bottom = 446.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 35
 button_pressed = true
-text = "SFX"
+text = "Sound effects"
 
-[node name="blipsVol" type="CheckButton" parent="." unique_id=1042579198]
-layout_mode = 0
-offset_left = 690.0
-offset_top = 339.0
-offset_right = 1245.0
-offset_bottom = 390.0
+[node name="blipsVol" type="CheckButton" parent="."]
+offset_left = 505.0
+offset_top = 456.0
+offset_right = 1415.0
+offset_bottom = 524.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 35
 button_pressed = true
-text = "Blips"
+text = "Dialogue blips"
 
-[node name="saveSettingsBtn" type="TextureButton" parent="." unique_id=1884125797]
-layout_mode = 0
-offset_left = 1012.0
-offset_top = 666.0
-offset_right = 1610.0
-offset_bottom = 846.0
-texture_normal = ExtResource("3_0r1va")
-texture_hover = ExtResource("4_3nbm8")
+[node name="Reading" type="Label" parent="."]
+offset_left = 505.0
+offset_top = 559.0
+offset_right = 1415.0
+offset_bottom = 609.0
+theme_override_colors/font_color = Color(1, 0.82, 0.51, 1)
+theme_override_font_sizes/font_size = 34
+text = "Text"
+vertical_alignment = 1
 
-[node name="cancelSettingsBtn" type="TextureButton" parent="." unique_id=331738799]
-layout_mode = 0
-offset_left = 360.0
-offset_top = 666.0
-offset_right = 958.0
-offset_bottom = 809.0
-texture_normal = ExtResource("5_4i1ur")
-texture_hover = ExtResource("6_w1cow")
+[node name="largeText" type="CheckButton" parent="."]
+offset_left = 505.0
+offset_top = 622.0
+offset_right = 1415.0
+offset_bottom = 690.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 35
+text = "Larger text"
 
-[node name="backBtn" type="TextureButton" parent="." unique_id=1958814663]
-layout_mode = 0
-offset_left = 34.0
-offset_top = 31.0
-offset_right = 166.0
-offset_bottom = 163.0
-texture_normal = ExtResource("7_j7xwg")
-texture_hover = ExtResource("8_hls5w")
+[node name="dysFont" type="CheckButton" parent="."]
+offset_left = 505.0
+offset_top = 700.0
+offset_right = 1415.0
+offset_bottom = 768.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 35
+text = "Dyslexia font"
+
+[node name="saveSettingsBtn" type="Button" parent="."]
+offset_left = 984.0
+offset_top = 844.0
+offset_right = 1415.0
+offset_bottom = 933.0
+theme = ExtResource("menu")
+mouse_default_cursor_shape = 2
+text = "Save"
+
+[node name="cancelSettingsBtn" type="Button" parent="."]
+offset_left = 505.0
+offset_top = 844.0
+offset_right = 936.0
+offset_bottom = 933.0
+theme = ExtResource("menu")
+mouse_default_cursor_shape = 2
+text = "Cancel"
+
+[node name="backBtn" parent="." unique_id=1958814663 instance=ExtResource("back")]
+tooltip_text = "Back to main menu"
 
 [connection signal="toggled" from="dysFont" to="." method="_on_dys_font_toggled"]
 [connection signal="toggled" from="bgMusic" to="." method="_on_bg_music_toggled"]

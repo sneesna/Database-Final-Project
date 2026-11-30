@@ -8,6 +8,8 @@ var account_db
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super()
+	$VBox/your_recent.hide()
+	$VBox/your_high.hide()
 	account_db = Global.open_accounts()
 	if account_db == null:
 		$VBox/title_label.text = "Leaderboard unavailable"
@@ -33,6 +35,9 @@ func fill_user() -> void:
 	if (size <= 0):
 		return
 	
+	$VBox/your_recent.show()
+	$VBox/your_high.show()
+
 	# Save recent rank for later but save as a variable
 	var recent_id = account_db.query_result[0]["ScoreID"]
 	
@@ -64,44 +69,16 @@ func fill_user() -> void:
 			break
 
 func fill_scores() -> void:
-	var this_q = "SELECT Username, Score FROM scores JOIN users ON scores.UserID = users.UserID ORDER BY Score DESC, ScoreID ASC;"
+	var this_q = "SELECT Username, Score FROM scores JOIN users ON scores.UserID = users.UserID ORDER BY Score DESC, ScoreID ASC LIMIT 10;"
 	account_db.query(this_q)
-	
-	var size = account_db.query_result.size()
-	
-	if (size <= 0):
-		return
-	
-	if (size >= 1):
-		$VBox/rank_1/user.text = account_db.query_result[0]["Username"]
-		$VBox/rank_1/score.text = str(account_db.query_result[0]["Score"])
-	if (size >= 2):
-		$VBox/rank_2/user.text = account_db.query_result[1]["Username"]
-		$VBox/rank_2/score.text = str(account_db.query_result[1]["Score"])
-	if (size >= 3):
-		$VBox/rank_3/user.text = account_db.query_result[2]["Username"]
-		$VBox/rank_3/score.text = str(account_db.query_result[2]["Score"])
-	if (size >= 4):
-		$VBox/rank_4/user.text = account_db.query_result[3]["Username"]
-		$VBox/rank_4/score.text = str(account_db.query_result[3]["Score"])
-	if (size >= 5):
-		$VBox/rank_5/user.text = account_db.query_result[4]["Username"]
-		$VBox/rank_5/score.text = str(account_db.query_result[4]["Score"])
-	if (size >= 6):
-		$VBox/rank_6/user.text = account_db.query_result[5]["Username"]
-		$VBox/rank_6/score.text = str(account_db.query_result[5]["Score"])
-	if (size >= 7):
-		$VBox/rank_7/user.text = account_db.query_result[6]["Username"]
-		$VBox/rank_7/score.text = str(account_db.query_result[6]["Score"])
-	if (size >= 8):
-		$VBox/rank_8/user.text = account_db.query_result[7]["Username"]
-		$VBox/rank_8/score.text = str(account_db.query_result[7]["Score"])
-	if (size >= 9):
-		$VBox/rank_9/user.text = account_db.query_result[8]["Username"]
-		$VBox/rank_9/score.text = str(account_db.query_result[8]["Score"])
-	if (size >= 10):
-		$VBox/rank_10/user.text = account_db.query_result[9]["Username"]
-		$VBox/rank_10/score.text = str(account_db.query_result[9]["Score"])
+	var scores: Array = account_db.query_result
+	$VBox/Empty.visible = scores.is_empty()
+	for index in range(10):
+		var row := $VBox.get_node("rank_%d" % (index + 1)) as HBoxContainer
+		row.visible = index < scores.size()
+		if row.visible:
+			row.get_node("user").text = scores[index]["Username"]
+			row.get_node("score").text = str(scores[index]["Score"])
 
 func _on_back_button_pressed() -> void:
 	Sfx.play()

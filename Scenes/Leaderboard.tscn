@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://bncguo0mrha5n"]
 
 [ext_resource type="Script" uid="uid://4y76owidid33" path="res://Scripts/leaderboard.gd" id="1_udga5"]
-[ext_resource type="Texture2D" uid="uid://davcj2bflccuv" path="res://Assets/Placeholder/black-bg.png" id="1_xvobe"]
-[ext_resource type="Texture2D" uid="uid://dfq17iphafwfs" path="res://Assets/arrow.png" id="3_qaei5"]
-[ext_resource type="Texture2D" uid="uid://dpg0cn0p7q7cx" path="res://Assets/arrow_hov.png" id="4_ldouh"]
+[ext_resource type="PackedScene" path="res://Scenes/menu_courtroom.tscn" id="court"]
+[ext_resource type="PackedScene" path="res://Scenes/menu_back_button.tscn" id="back"]
 
 [node name="Leaderboard" type="Control" unique_id=2124565444]
 layout_mode = 3
@@ -14,17 +13,22 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_udga5")
 
-[node name="BlackBg" type="Sprite2D" parent="." unique_id=1659434810]
-position = Vector2(963.5, 543.5)
-scale = Vector2(1.0276042, 1.049074)
-texture = ExtResource("1_xvobe")
+[node name="Background" parent="." instance=ExtResource("court")]
+
+[node name="MenuPanel" type="ColorRect" parent="."]
+offset_left = 384.0
+offset_top = 76.0
+offset_right = 1536.0
+offset_bottom = 1004.0
+mouse_filter = 2
+color = Color(0.14, 0.075, 0.055, 0.95)
 
 [node name="VBox" type="VBoxContainer" parent="." unique_id=2065438591]
 layout_mode = 0
-offset_left = 560.0
-offset_top = 127.0
-offset_right = 1386.0
-offset_bottom = 953.0
+offset_left = 460.0
+offset_top = 130.0
+offset_right = 1460.0
+offset_bottom = 948.0
 
 [node name="title_label" type="Label" parent="VBox" unique_id=601835615]
 layout_mode = 2
@@ -34,9 +38,16 @@ horizontal_alignment = 1
 
 [node name="your_recent" type="HBoxContainer" parent="VBox" unique_id=1123275554]
 layout_mode = 2
-size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 53)
+
+[node name="Caption" type="Label" parent="VBox/your_recent"]
+custom_minimum_size = Vector2(206, 0)
+theme_override_colors/font_color = Color(1, 0.82, 0.51, 1)
+theme_override_font_sizes/font_size = 29
+text = "Your latest"
 
 [node name="rank" type="Label" parent="VBox/your_recent" unique_id=1888822462]
+custom_minimum_size = Vector2(68, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 
@@ -51,9 +62,16 @@ theme_override_font_sizes/font_size = 28
 
 [node name="your_high" type="HBoxContainer" parent="VBox" unique_id=2145770000]
 layout_mode = 2
-size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 53)
+
+[node name="Caption" type="Label" parent="VBox/your_high"]
+custom_minimum_size = Vector2(206, 0)
+theme_override_colors/font_color = Color(1, 0.82, 0.51, 1)
+theme_override_font_sizes/font_size = 29
+text = "Your best"
 
 [node name="rank" type="Label" parent="VBox/your_high" unique_id=1949436734]
+custom_minimum_size = Vector2(68, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = " "
@@ -67,11 +85,22 @@ layout_mode = 2
 size_flags_horizontal = 10
 theme_override_font_sizes/font_size = 28
 
+[node name="RankingsTitle" type="Label" parent="VBox"]
+theme_override_colors/font_color = Color(1, 0.82, 0.51, 1)
+theme_override_font_sizes/font_size = 32
+text = "Top scores"
+
+[node name="Empty" type="Label" parent="VBox"]
+visible = false
+theme_override_font_sizes/font_size = 28
+text = "No scores yet."
+
 [node name="rank_1" type="HBoxContainer" parent="VBox" unique_id=1327896063]
 layout_mode = 2
-size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 53)
 
 [node name="rank" type="Label" parent="VBox/rank_1" unique_id=883803589]
+custom_minimum_size = Vector2(68, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "1."
@@ -87,9 +116,10 @@ theme_override_font_sizes/font_size = 28
 
 [node name="rank_2" type="HBoxContainer" parent="VBox" unique_id=1474201490]
 layout_mode = 2
-size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 53)
 
 [node name="rank" type="Label" parent="VBox/rank_2" unique_id=541854538]
+custom_minimum_size = Vector2(68, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "2."
@@ -105,9 +135,10 @@ theme_override_font_sizes/font_size = 28
 
 [node name="rank_3" type="HBoxContainer" parent="VBox" unique_id=1853251206]
 layout_mode = 2
-size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 53)
 
 [node name="rank" type="Label" parent="VBox/rank_3" unique_id=691069043]
+custom_minimum_size = Vector2(68, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "3."
@@ -123,9 +154,10 @@ theme_override_font_sizes/font_size = 28
 
 [node name="rank_4" type="HBoxContainer" parent="VBox" unique_id=1786064792]
 layout_mode = 2
-size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 53)
 
 [node name="rank" type="Label" parent="VBox/rank_4" unique_id=2120493563]
+custom_minimum_size = Vector2(68, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "4."
@@ -141,9 +173,10 @@ theme_override_font_sizes/font_size = 28
 
 [node name="rank_5" type="HBoxContainer" parent="VBox" unique_id=2047340371]
 layout_mode = 2
-size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 53)
 
 [node name="rank" type="Label" parent="VBox/rank_5" unique_id=342736274]
+custom_minimum_size = Vector2(68, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "5."
@@ -159,9 +192,10 @@ theme_override_font_sizes/font_size = 28
 
 [node name="rank_6" type="HBoxContainer" parent="VBox" unique_id=90196142]
 layout_mode = 2
-size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 53)
 
 [node name="rank" type="Label" parent="VBox/rank_6" unique_id=1876480119]
+custom_minimum_size = Vector2(68, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "6."
@@ -177,9 +211,10 @@ theme_override_font_sizes/font_size = 28
 
 [node name="rank_7" type="HBoxContainer" parent="VBox" unique_id=1113506033]
 layout_mode = 2
-size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 53)
 
 [node name="rank" type="Label" parent="VBox/rank_7" unique_id=755948927]
+custom_minimum_size = Vector2(68, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "7."
@@ -195,9 +230,10 @@ theme_override_font_sizes/font_size = 28
 
 [node name="rank_8" type="HBoxContainer" parent="VBox" unique_id=856740033]
 layout_mode = 2
-size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 53)
 
 [node name="rank" type="Label" parent="VBox/rank_8" unique_id=540354924]
+custom_minimum_size = Vector2(68, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "8."
@@ -213,9 +249,10 @@ theme_override_font_sizes/font_size = 28
 
 [node name="rank_9" type="HBoxContainer" parent="VBox" unique_id=1148883073]
 layout_mode = 2
-size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 53)
 
 [node name="rank" type="Label" parent="VBox/rank_9" unique_id=1098197086]
+custom_minimum_size = Vector2(68, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "9."
@@ -231,9 +268,10 @@ theme_override_font_sizes/font_size = 28
 
 [node name="rank_10" type="HBoxContainer" parent="VBox" unique_id=1904030692]
 layout_mode = 2
-size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 53)
 
 [node name="rank" type="Label" parent="VBox/rank_10" unique_id=1468481987]
+custom_minimum_size = Vector2(68, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "10."
@@ -247,33 +285,7 @@ layout_mode = 2
 size_flags_horizontal = 10
 theme_override_font_sizes/font_size = 28
 
-[node name="back_button" type="TextureButton" parent="." unique_id=624881212]
+[node name="back_button" parent="." unique_id=624881212 instance=ExtResource("back")]
 tooltip_text = "Back to main menu"
-layout_mode = 0
-offset_left = 27.0
-offset_top = 19.0
-offset_right = 159.0
-offset_bottom = 151.0
-scale = Vector2(0.75, 0.75)
-texture_normal = ExtResource("3_qaei5")
-texture_hover = ExtResource("4_ldouh")
-
-[node name="recent_label" type="Label" parent="." unique_id=48451531]
-layout_mode = 0
-offset_left = 428.0
-offset_top = 201.0
-offset_right = 713.0
-offset_bottom = 268.0
-theme_override_font_sizes/font_size = 28
-text = "recent"
-
-[node name="high_label" type="Label" parent="." unique_id=492437936]
-layout_mode = 0
-offset_left = 416.0
-offset_top = 264.0
-offset_right = 701.0
-offset_bottom = 331.0
-theme_override_font_sizes/font_size = 28
-text = "highest"
 
 [connection signal="pressed" from="back_button" to="." method="_on_back_button_pressed"]

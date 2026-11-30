@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://bg51p5u6r2yei"]
 
 [ext_resource type="Script" uid="uid://s4vfakt34l44" path="res://Scripts/results.gd" id="1_mma32"]
-[ext_resource type="Texture2D" uid="uid://davcj2bflccuv" path="res://Assets/Placeholder/black-bg.png" id="2_7frha"]
-[ext_resource type="Texture2D" uid="uid://dfq17iphafwfs" path="res://Assets/arrow.png" id="3_onfqu"]
-[ext_resource type="Texture2D" uid="uid://dpg0cn0p7q7cx" path="res://Assets/arrow_hov.png" id="4_r24y4"]
+[ext_resource type="PackedScene" path="res://Scenes/menu_courtroom.tscn" id="court"]
+[ext_resource type="PackedScene" path="res://Scenes/menu_back_button.tscn" id="back"]
 
 [ext_resource type="Theme" path="res://Themes/menu_buttons.tres" id="menu"]
 
@@ -17,10 +16,15 @@ grow_vertical = 2
 theme = ExtResource("menu")
 script = ExtResource("1_mma32")
 
-[node name="BlackBg" type="Sprite2D" parent="." unique_id=1415664714]
-position = Vector2(961, 537.5)
-scale = Vector2(1.0166667, 1.0398148)
-texture = ExtResource("2_7frha")
+[node name="Background" parent="." instance=ExtResource("court")]
+
+[node name="MenuPanel" type="ColorRect" parent="."]
+offset_left = 438.0
+offset_top = 150.0
+offset_right = 1482.0
+offset_bottom = 950.0
+mouse_filter = 2
+color = Color(0.14, 0.075, 0.055, 0.95)
 
 [node name="Summary" type="VBoxContainer" parent="."]
 offset_left = 510.0
@@ -77,15 +81,8 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Main menu"
 
-[node name="backButton" type="TextureButton" parent="." unique_id=1234941045]
+[node name="backButton" parent="." unique_id=1234941045 instance=ExtResource("back")]
 tooltip_text = "Back to main menu"
-layout_mode = 0
-offset_left = 40.0
-offset_top = 32.0
-offset_right = 172.0
-offset_bottom = 164.0
-texture_normal = ExtResource("3_onfqu")
-texture_hover = ExtResource("4_r24y4")
 
 [connection signal="pressed" from="backButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="Summary/Retry" to="." method="_on_retry_pressed"]

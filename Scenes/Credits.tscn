@@ -1,52 +1,52 @@
 [gd_scene format=3 uid="uid://cr2cr4hf0oeg"]
 
-[ext_resource type="Texture2D" uid="uid://davcj2bflccuv" path="res://Assets/Placeholder/black-bg.png" id="1_i8h6y"]
+[ext_resource type="PackedScene" path="res://Scenes/menu_courtroom.tscn" id="court"]
 [ext_resource type="Script" uid="uid://8pjjj457hwdp" path="res://Scripts/credits.gd" id="1_uy3b0"]
-[ext_resource type="Texture2D" uid="uid://dfq17iphafwfs" path="res://Assets/arrow.png" id="3_iynit"]
-[ext_resource type="Texture2D" uid="uid://dpg0cn0p7q7cx" path="res://Assets/arrow_hov.png" id="4_f64u0"]
+[ext_resource type="PackedScene" path="res://Scenes/menu_back_button.tscn" id="back"]
 [ext_resource type="FontFile" uid="uid://ckd4j5wqpfkae" path="res://Assets/fonts/comici.ttf" id="5_iynit"]
 
 [node name="Credits" type="Control" unique_id=701459768]
 script = ExtResource("1_uy3b0")
 
-[node name="BlackBg" type="Sprite2D" parent="." unique_id=786352467]
-position = Vector2(961, 541)
-texture = ExtResource("1_i8h6y")
+[node name="Background" parent="." instance=ExtResource("court")]
 
-[node name="title_lbl" type="RichTextLabel" parent="." unique_id=1731031817]
-offset_left = 865.0
-offset_top = 136.0
-offset_right = 1042.0
-offset_bottom = 212.0
-theme_override_font_sizes/normal_font_size = 48
+[node name="MenuPanel" type="ColorRect" parent="."]
+offset_left = 226.0
+offset_top = 98.0
+offset_right = 1694.0
+offset_bottom = 982.0
+mouse_filter = 2
+color = Color(0.14, 0.075, 0.055, 0.95)
+
+[node name="title_lbl" type="Label" parent="."]
+offset_left = 304.0
+offset_top = 145.0
+offset_right = 1616.0
+offset_bottom = 237.0
+theme_override_font_sizes/font_size = 60
 text = "Credits"
+vertical_alignment = 1
 
-[node name="backBtn" type="TextureButton" parent="." unique_id=1370334273]
-offset_left = 39.0
-offset_top = 30.0
-offset_right = 171.0
-offset_bottom = 162.0
-texture_normal = ExtResource("3_iynit")
-texture_hover = ExtResource("4_f64u0")
+[node name="backBtn" parent="." unique_id=1370334273 instance=ExtResource("back")]
+tooltip_text = "Back to main menu"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1602806645]
-offset_left = 64.0
-offset_top = 262.0
-offset_right = 1850.0
-offset_bottom = 1214.0
-theme_override_font_sizes/normal_font_size = 33
-text = "Team Members: []
-Art:[]
-Music and SFX:[
-Background Music - Custom Ace Attorney Music Set 1 by fanfreak247, CallMeBlue, and AwesomeYears
-Gavel - Gavel - 3 Strikes with room reverb by oddtonic on freesound.org
-Typing - soft_striking_sound by wmyst26 on freesound.org
-Crowd talking - crowd of people talking by SomeoneCool15 - on freesound.org
-Body fall - Body fall.wav by DylanTheFish -- https://freesound.org/s/417994/ -- License: Creative Commons 0
-gasps - small group gasps (before-after clean).wav by Timbre -- https://freesound.org/s/106391/ -- License: Attribution NonCommercial 4.0
-hit - Splat_ish.WAV by Benboncan -- 
-]"
-horizontal_alignment = 1
+offset_left = 304.0
+offset_top = 271.0
+offset_right = 1616.0
+offset_bottom = 928.0
+theme_override_font_sizes/normal_font_size = 31
+theme_override_font_sizes/bold_font_size = 31
+bbcode_enabled = true
+text = "[color=#ffd28a][b]Music and sound effects[/b][/color]
+
+[b]Background music[/b] — Custom Ace Attorney Music Set 1 by fanfreak247, CallMeBlue, and AwesomeYears
+[b]Gavel[/b] — Gavel - 3 Strikes with room reverb by oddtonic on freesound.org
+[b]Typing[/b] — soft_striking_sound by wmyst26 on freesound.org
+[b]Crowd talking[/b] — crowd of people talking by SomeoneCool15 on freesound.org
+[b]Body fall[/b] — Body fall.wav by DylanTheFish · https://freesound.org/s/417994/ · Creative Commons 0
+[b]Gasps[/b] — small group gasps (before-after clean).wav by Timbre · https://freesound.org/s/106391/ · Attribution NonCommercial 4.0
+[b]Hit[/b] — Splat_ish.WAV by Benboncan"
 
 [node name="Music and SFX" type="RichTextLabel" parent="." unique_id=766867108]
 visible = false

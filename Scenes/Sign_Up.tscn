@@ -1,16 +1,10 @@
 [gd_scene format=3 uid="uid://1yexv0qualcn"]
 
 [ext_resource type="Script" uid="uid://qcu8urswxvpa" path="res://Scripts/sign_up.gd" id="1_bcg1k"]
-[ext_resource type="Texture2D" uid="uid://davcj2bflccuv" path="res://Assets/Placeholder/black-bg.png" id="2_52kqg"]
-[ext_resource type="Texture2D" uid="uid://cneviiulphj1g" path="res://Assets/input_box.png" id="3_wxs78"]
-[ext_resource type="Texture2D" uid="uid://dfq17iphafwfs" path="res://Assets/arrow.png" id="6_pvvup"]
-[ext_resource type="Texture2D" uid="uid://dpg0cn0p7q7cx" path="res://Assets/arrow_hov.png" id="7_t6ej8"]
+[ext_resource type="PackedScene" path="res://Scenes/menu_courtroom.tscn" id="court"]
+[ext_resource type="PackedScene" path="res://Scenes/menu_back_button.tscn" id="back"]
 
 [ext_resource type="Theme" path="res://Themes/menu_buttons.tres" id="menu"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wxs78"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nu3o3"]
 
 [node name="Control" type="Control" unique_id=1568385316]
 layout_mode = 3
@@ -21,83 +15,92 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bcg1k")
 
-[node name="bkg" type="Sprite2D" parent="." unique_id=1565402044]
-position = Vector2(979, 534.5)
-scale = Vector2(1.0760417, 1.1083333)
-texture = ExtResource("2_52kqg")
+[node name="Background" parent="." instance=ExtResource("court")]
 
-[node name="title" type="Label" parent="." unique_id=1919345114]
-layout_mode = 0
-offset_left = 857.0
-offset_top = 168.0
-offset_right = 1033.0
-offset_bottom = 213.0
-theme_override_font_sizes/font_size = 32
+[node name="MenuPanel" type="ColorRect" parent="."]
+offset_left = 110.0
+offset_top = 180.0
+offset_right = 915.0
+offset_bottom = 900.0
+mouse_filter = 2
+color = Color(0.14, 0.075, 0.055, 0.95)
+
+[node name="title" type="Label" parent="."]
+offset_left = 172.0
+offset_top = 225.0
+offset_right = 854.0
+offset_bottom = 310.0
+theme_override_font_sizes/font_size = 60
 text = "Create account"
+vertical_alignment = 1
 
-[node name="user_bg" type="Sprite2D" parent="." unique_id=455127736]
-position = Vector2(949, 420)
-texture = ExtResource("3_wxs78")
+[node name="user_label" type="Label" parent="."]
+offset_left = 172.0
+offset_top = 346.0
+offset_right = 854.0
+offset_bottom = 392.0
+theme_override_colors/font_color = Color(1, 0.82, 0.51, 1)
+theme_override_font_sizes/font_size = 32
+text = "Username"
+vertical_alignment = 1
 
-[node name="pass_bg" type="Sprite2D" parent="." unique_id=2077834416]
-position = Vector2(949, 648)
-texture = ExtResource("3_wxs78")
+[node name="pass_label" type="Label" parent="."]
+offset_left = 172.0
+offset_top = 510.0
+offset_right = 854.0
+offset_bottom = 556.0
+theme_override_colors/font_color = Color(1, 0.82, 0.51, 1)
+theme_override_font_sizes/font_size = 32
+text = "Password"
+vertical_alignment = 1
 
 [node name="user_input" type="LineEdit" parent="." unique_id=1948416441]
 layout_mode = 0
-offset_left = 470.0
-offset_top = 371.0
-offset_right = 1434.0
-offset_bottom = 474.0
+offset_left = 172.0
+offset_top = 399.0
+offset_right = 854.0
+offset_bottom = 493.0
 theme_override_colors/font_color = Color(0.23921569, 0.16862746, 0.078431375, 1)
 theme_override_colors/font_placeholder_color = Color(0.41960785, 0.2901961, 0.101960786, 1)
 theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxEmpty_wxs78")
-placeholder_text = "Username"
+theme = ExtResource("menu")
+accessibility_name = "Username"
 
 [node name="pass_input" type="LineEdit" parent="." unique_id=409336662]
 layout_mode = 0
-offset_left = 473.0
-offset_top = 598.0
-offset_right = 1431.0
-offset_bottom = 701.0
+offset_left = 172.0
+offset_top = 563.0
+offset_right = 854.0
+offset_bottom = 657.0
 theme_override_colors/font_color = Color(0.23921569, 0.16862746, 0.078431375, 1)
 theme_override_colors/font_placeholder_color = Color(0.41931963, 0.2892322, 0.10035116, 1)
 theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxEmpty_nu3o3")
-placeholder_text = "Password"
+theme = ExtResource("menu")
+accessibility_name = "Password"
 secret = true
 
 [node name="submit_button" type="Button" parent="." unique_id=1063187056]
 layout_mode = 0
-offset_left = 640.0
-offset_top = 848.0
-offset_right = 1238.0
-offset_bottom = 991.0
+offset_left = 172.0
+offset_top = 760.0
+offset_right = 854.0
+offset_bottom = 846.0
 theme = ExtResource("menu")
 mouse_default_cursor_shape = 2
 text = "Create account"
 
 [node name="error_label" type="Label" parent="." unique_id=1886390455]
 layout_mode = 0
-offset_left = 637.0
-offset_top = 788.0
-offset_right = 1246.0
-offset_bottom = 833.0
-theme_override_colors/font_color = Color(0.70625865, 0.15111628, 0.13162798, 1)
+offset_left = 149.0
+offset_top = 668.0
+offset_right = 876.0
+offset_bottom = 735.0
+theme_override_colors/font_color = Color(1, 0.78, 0.68, 1)
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 
-[node name="back_button" type="TextureButton" parent="." unique_id=1364748292]
-tooltip_text = "Back to sign-in"
-layout_mode = 0
-offset_left = 27.0
-offset_top = 19.0
-offset_right = 159.0
-offset_bottom = 151.0
-scale = Vector2(0.75, 0.75)
-texture_normal = ExtResource("6_pvvup")
-texture_hover = ExtResource("7_t6ej8")
+[node name="back_button" parent="." unique_id=1364748292 instance=ExtResource("back")]
+tooltip_text = "Back to account menu"
 
 [connection signal="pressed" from="submit_button" to="." method="_on_submit_button_pressed"]
 [connection signal="pressed" from="back_button" to="." method="_on_back_button_pressed"]
