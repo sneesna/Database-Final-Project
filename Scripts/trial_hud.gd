@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var bar: HBoxContainer = %TrialBar
 @onready var prompt: ColorRect = %Confirmation
 var leaving := false
+var practice_quiz := false
 var previous_focus: Control
 var damage_flash: Tween
 
@@ -14,17 +15,24 @@ func _ready() -> void:
 	Global.health_changed.connect(_show_health)
 	# SQL Injection applies penalties inside its Dialogic timelines.
 	Dialogic.VAR.variable_changed.connect(_on_timeline_variable)
-	%LeaveButton.pressed.connect(_ask_to_leave)
+	%LeaveButton.pressed.connect(ask_to_leave)
 	%Stay.pressed.connect(_keep_playing)
-	%Leave.pressed.connect(_leave_trial)
+	%Leave.pressed.connect(_leave_to_menu)
 
 
 func _scene_changed() -> void:
 	var scene := get_tree().current_scene
-	visible = scene != null and scene.scene_file_path.get_file().get_basename() in CourtBackdrop.TRIAL_SCENES
+	practice_quiz = scene != null and scene.scene_file_path == "res://Scenes/Quiz_Screen.tscn"
+	visible = practice_quiz or (scene != null and scene.scene_file_path.get_file().get_basename() in CourtBackdrop.TRIAL_SCENES)
 	if visible:
+		%Badge.visible = not practice_quiz
+		%LeaveButton.text = "Leave quiz" if practice_quiz else "Leave trial"
+		%Leave.text = %LeaveButton.text
+		%Title.text = "Leave this practice quiz?" if practice_quiz else "Leave this trial?"
+		%Stay.text = "Continue quiz" if practice_quiz else "Keep playing"
 		_fit()
-		_show_health(Global.health)
+		if not practice_quiz:
+			_show_health(Global.health)
 
 
 func _fit() -> void:
@@ -56,9 +64,10 @@ func _show_health(hp: int) -> void:
 	%Meter.self_modulate = Color.SALMON if hp <= 2 else Color.WHITE
 
 
-func _ask_to_leave() -> void:
-	if prompt.visible or get_tree().paused or leaving:
+func ask_to_leave() -> void:
+	if not visible or prompt.visible or get_tree().paused or leaving:
 		return
+	_fit()
 	previous_focus = get_viewport().gui_get_focus_owner()
 	get_tree().paused = true
 	bar.hide()
@@ -83,19 +92,21 @@ func _input(event: InputEvent) -> void:
 		_keep_playing()
 
 
-func _leave_trial() -> void:
+func _leave_to_menu() -> void:
 	if leaving or not prompt.visible:
 		return
 	leaving = true
+	var exiting_trial := not practice_quiz
 	var tree := get_tree()
 	var error := tree.change_scene_to_file("res://Scenes/Main_Menu.tscn")
 	if error == OK:
 		# Free the old scene before ending Dialogic. Its timeline_ended listeners
 		# would otherwise send the player on to the next part of the case.
 		await tree.scene_changed
-		if Dialogic.current_timeline != null:
-			await Dialogic.end_timeline(true)
-		EvidenceInventory.begin_case()
+		if exiting_trial:
+			if Dialogic.current_timeline != null:
+				await Dialogic.end_timeline(true)
+			EvidenceInventory.begin_case()
 		Music.play_track("intro")
 	leaving = false
 	_keep_playing()

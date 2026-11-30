@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://tuc1lrndw5i1" path="res://Scripts/signup_screen.gd" id="1_njpim"]
 [ext_resource type="PackedScene" path="res://Scenes/menu_courtroom.tscn" id="court"]
-[ext_resource type="Theme" path="res://Themes/menu_buttons.tres" id="menu"]
+[ext_resource type="Theme" uid="uid://b57euupxhy4u3" path="res://Themes/menu_buttons.tres" id="menu"]
 
 [node name="Control" type="Control" unique_id=1596942585]
 layout_mode = 3

@@ -126,4 +126,4 @@ func _apply_font() -> void:
 		choice.get_child(1).add_theme_font_size_override("normal_font_size", font_size)
 
 func _on_quit_game_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Main_Menu.tscn")
+	TrialHUD.ask_to_leave()

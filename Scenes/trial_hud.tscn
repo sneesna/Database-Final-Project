@@ -49,6 +49,7 @@ mouse_filter = 2
 theme_override_constants/separation = 8
 
 [node name="Badge" type="PanelContainer" parent="Layout/TrialBar"]
+unique_name_in_owner = true
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Badge")
 
@@ -98,6 +99,7 @@ theme_override_styles/panel = SubResource("Card")
 theme_override_constants/separation = 14
 
 [node name="Title" type="Label" parent="Layout/Confirmation/Center/Card/Contents"]
+unique_name_in_owner = true
 theme_override_font_sizes/font_size = 26
 text = "Leave this trial?"
 
