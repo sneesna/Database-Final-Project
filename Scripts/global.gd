@@ -39,8 +39,15 @@ var defendant_name: String:
 # How many total questions did you answer? for score, default 0
 var questionsAns = 0
 
-# Your health, default 5
-var health = 5
+# All three trials use the same health counter.
+signal health_changed(hp: int)
+const MAX_HEALTH := 5
+var health: int = MAX_HEALTH:
+	set(value):
+		value = clampi(value, 0, MAX_HEALTH)
+		if value != health:
+			health = value
+			health_changed.emit(health)
 
 # Score defaults to 0
 var score = 0

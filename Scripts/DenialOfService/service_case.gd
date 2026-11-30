@@ -23,7 +23,6 @@ const CHALLENGES := {
 @export var defense_objection_pose: Texture2D = preload("res://Assets/sprites/defense_object.png")
 @onready var dialogue = $DialogueBox
 @onready var question_box = $QuestionBox
-@onready var health_label: Label = %Health
 var questions: Dictionary[int, Dictionary] = {}
 var resolved: Array[int] = []
 
@@ -40,7 +39,6 @@ func _ready() -> void:
 	if suspect_phase and not EvidenceInventory.has_item(PHOTO):
 		get_tree().call_deferred("change_scene_to_file", Global.case_scene_path("witness_game"))
 		return
-	_show_health()
 	questions = CaseQuestions.load_for_case(Global.gameMode)
 	if not questions.has_all(range(1, 11)):
 		push_error("The service question bank is incomplete or could not be opened.")
@@ -145,9 +143,6 @@ func _question(id: int) -> bool:
 func _penalty(feedback: String) -> bool:
 	Global.health = maxi(0, int(Global.health) - 1)
 	Dialogic.VAR.health = Global.health
-	_show_health()
-	health_label.modulate = Color.SALMON
-	create_tween().tween_property(health_label, "modulate", Color.WHITE, 0.35)
 	if not Global.sfx_off:
 		$Hit.volume_linear = (Global.masterVolume / 100.0) * (Global.sfxVolume / 100.0)
 		$Hit.play()
@@ -171,7 +166,3 @@ func _speak(lines: Array, poses: Dictionary = {}, exhibit: int = 0) -> bool:
 		if not await dialogue.start_dialogue(line[0], [line[1]], portrait):
 			return false
 	return true
-
-
-func _show_health() -> void:
-	health_label.text = "HP  %d / 5" % int(Global.health)

@@ -14,9 +14,10 @@ grow_vertical = 2
 theme = ExtResource("menu")
 script = ExtResource("1_njpim")
 
-[node name="Background" parent="." instance=ExtResource("court")]
+[node name="Background" parent="." unique_id=226091012 instance=ExtResource("court")]
 
-[node name="MenuPanel" type="ColorRect" parent="."]
+[node name="MenuPanel" type="ColorRect" parent="." unique_id=833295981]
+layout_mode = 0
 offset_left = 88.0
 offset_top = 243.0
 offset_right = 790.0
@@ -24,7 +25,8 @@ offset_bottom = 837.0
 mouse_filter = 2
 color = Color(0.14, 0.075, 0.055, 0.95)
 
-[node name="title" type="Label" parent="."]
+[node name="title" type="Label" parent="." unique_id=921917432]
+layout_mode = 0
 offset_left = 142.0
 offset_top = 295.0
 offset_right = 736.0
@@ -34,7 +36,8 @@ text = "DatabAce Attorney"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="login" type="Button" parent="."]
+[node name="login" type="Button" parent="." unique_id=1132030885]
+layout_mode = 0
 offset_left = 158.0
 offset_top = 427.0
 offset_right = 720.0
@@ -42,7 +45,8 @@ offset_bottom = 515.0
 mouse_default_cursor_shape = 2
 text = "Log in"
 
-[node name="signup" type="Button" parent="."]
+[node name="signup" type="Button" parent="." unique_id=557799470]
+layout_mode = 0
 offset_left = 158.0
 offset_top = 541.0
 offset_right = 720.0
@@ -50,7 +54,8 @@ offset_bottom = 629.0
 mouse_default_cursor_shape = 2
 text = "Create account"
 
-[node name="guest" type="Button" parent="."]
+[node name="guest" type="Button" parent="." unique_id=1679958641]
+layout_mode = 0
 offset_left = 158.0
 offset_top = 655.0
 offset_right = 720.0

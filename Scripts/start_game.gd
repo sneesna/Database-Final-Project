@@ -34,7 +34,7 @@ var you9 = ["Thank you, Your Honor. The prosecution calls the witness that was a
 func _ready() -> void:
 	Music.play_track("gameplay")
 	# Reset health to 5 for if they're playing again
-	Global.health = 5
+	Global.health = Global.MAX_HEALTH
 	Global.questionsAns = 0
 	Global.last_answer = -1
 	Dialogic.VAR.health = Global.health

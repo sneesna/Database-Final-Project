@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/trial_hud.gd" id="script"]
+[ext_resource type="Theme" path="res://Themes/menu_buttons.tres" id="buttons"]
+
+[sub_resource type="StyleBoxFlat" id="Badge"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.15, 0.085, 0.06, 0.97)
+border_width_bottom = 2
+border_color = Color(0.9, 0.68, 0.29, 1)
+
+[sub_resource type="StyleBoxFlat" id="Track"]
+bg_color = Color(0.38, 0.29, 0.21, 1)
+
+[sub_resource type="StyleBoxFlat" id="Fill"]
+bg_color = Color(1, 0.85, 0.51, 1)
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.15, 0.085, 0.06, 1)
+border_width_top = 3
+border_color = Color(0.9, 0.68, 0.29, 1)
+
+[node name="TrialHUD" type="CanvasLayer"]
+process_mode = 3
+layer = 110
+visible = false
+script = ExtResource("script")
+
+[node name="Layout" type="Control" parent="."]
+mouse_filter = 2
+theme = ExtResource("buttons")
+
+[node name="TrialBar" type="HBoxContainer" parent="Layout"]
+unique_name_in_owner = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -12.0
+offset_top = 14.0
+offset_right = -12.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Badge" type="PanelContainer" parent="Layout/TrialBar"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Badge")
+
+[node name="Vitals" type="VBoxContainer" parent="Layout/TrialBar/Badge"]
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Health" type="Label" parent="Layout/TrialBar/Badge/Vitals"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 0)
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+text = "HP  5 / 5"
+
+[node name="Meter" type="ProgressBar" parent="Layout/TrialBar/Badge/Vitals"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 5)
+mouse_filter = 2
+theme_override_styles/background = SubResource("Track")
+theme_override_styles/fill = SubResource("Fill")
+show_percentage = false
+
+[node name="LeaveButton" type="Button" parent="Layout/TrialBar"]
+unique_name_in_owner = true
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "Leave trial"
+
+[node name="Confirmation" type="ColorRect" parent="Layout"]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.07, 0.04, 0.03, 0.72)
+
+[node name="Center" type="CenterContainer" parent="Layout/Confirmation"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 1
+
+[node name="Card" type="PanelContainer" parent="Layout/Confirmation/Center"]
+custom_minimum_size = Vector2(420, 0)
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Contents" type="VBoxContainer" parent="Layout/Confirmation/Center/Card"]
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Layout/Confirmation/Center/Card/Contents"]
+theme_override_font_sizes/font_size = 26
+text = "Leave this trial?"
+
+[node name="Message" type="Label" parent="Layout/Confirmation/Center/Card/Contents"]
+theme_override_font_sizes/font_size = 18
+text = "Leaving ends this run without saving a score."
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="Layout/Confirmation/Center/Card/Contents"]
+theme_override_constants/separation = 10
+
+[node name="Stay" type="Button" parent="Layout/Confirmation/Center/Card/Contents/Actions"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+focus_next = NodePath("../Leave")
+focus_previous = NodePath("../Leave")
+theme_override_font_sizes/font_size = 18
+mouse_default_cursor_shape = 2
+text = "Keep playing"
+
+[node name="Leave" type="Button" parent="Layout/Confirmation/Center/Card/Contents/Actions"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+focus_next = NodePath("../Stay")
+focus_previous = NodePath("../Stay")
+theme_override_font_sizes/font_size = 18
+mouse_default_cursor_shape = 2
+text = "Leave trial"
