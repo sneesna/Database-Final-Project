@@ -12,7 +12,12 @@ func _ready() -> void:
 		Dialogic.start("middle")
 	
 	await Dialogic.timeline_ended
-	get_tree().change_scene_to_file(Global.case_scene_path("suspect_game"))
+	if Global.gameMode == 1:
+		get_tree().change_scene_to_file("res://Scenes/SQL Injection/suspect_game.tscn")
+	if Global.gameMode == 2:
+		get_tree().change_scene_to_file("res://Scenes/Denial of Service/suspect_game.tscn")
+	if Global.gameMode == 3:
+		get_tree().change_scene_to_file("res://Scenes/Access Control/suspect_game.tscn")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
