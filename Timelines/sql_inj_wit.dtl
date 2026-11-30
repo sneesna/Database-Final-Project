@@ -1,3 +1,5 @@
+join witness1 right
+join you left
 you: Witness, please state your full name and profession to the court.
 witness1: Hi, I am Siss Adam. I am – er, was – the System Admin for Database Corp.
 you: Witness Adam, please describe to us what you saw.

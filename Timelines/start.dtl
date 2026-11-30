@@ -1,10 +1,13 @@
+join judge center
 judge: Ahem.
 judge: Today's court is now in session for the trial of Attaquer.
+join you rightmost
 you: (I don't know whether I'm excited or nervous...)
 you: (This is the first trial I'm taking on as a newly-fledged prosecutor! But...)
 you: (This is a murder case. No matter the outcome, I need to take this seriously and do well.)
 you: The prosecution is ready, Your Honor!
 you: (But ultimately, I'm ready! After all, I have access to the court evidence!)
+join pheonix_wrong leftmost
 pheonix_wrong: The defense is ready, Your Honor.
 judge: Then the court is ready.
 judge: The prosecution, please give your opening statement.
