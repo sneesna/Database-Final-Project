@@ -1,25 +1,25 @@
 label question
-you: (The emails state that the suspicious account was using strange keywords with random names. Why would a potential attacker use many different key names in inputs?)
+you (Group/player_think): (The emails state that the suspicious account was using strange keywords with random names. Why would a potential attacker use many different key names in inputs?)
 - {Sql_Injection.Suspect.a1}
-	you: (That’s right! Table names are up to database designers’ discretion, and even tables that do the same thing may not be named the same across different databases!)
+	you (Group/player_def): (That’s right! Table names are up to database designers’ discretion, and even tables that do the same thing may not be named the same across different databases!)
 	you: (Looks like Mr. Database didn’t have misleading or obscure names for their tables. That could’ve been a good way to prevent the attacker from finding the table names.)
 	set {Global.questionsAns} += 1.0
 - {Sql_Injection.Suspect.a2}
-	you: (Oof! No, that’s not it… But I think I was on the right track!)
+	you (Group/player_hurt): (Oof! No, that’s not it… But I think I was on the right track!)
 	set {health} -= 1.0
 	set {Global.questionsAns} += 1.0
 	if {health} == 0.0:
 		[end_timeline]
 	jump question
 - {Sql_Injection.Suspect.a3}
-	you: (Oof! No, that’s not it… But I think I was on the right track!)
+	you (Group/player_hurt): (Oof! No, that’s not it… But I think I was on the right track!)
 	set {health} -= 1.0
 	set {Global.questionsAns} += 1.0
 	if {health} == 0.0:
 		[end_timeline]
 	jump question
-you: OBJECTION!
-you: I think you’re right, Mr. Attaquer; they’re gossipping about you...
+you (Group/player_objection): OBJECTION!
+you (Group/player_def): I think you’re right, Mr. Attaquer; they’re gossipping about you...
 you: To warn companies that you’re trying to manipulate their databases!
 suspect1: What an outrageous accusation, Prosecutor!
 you: Witness Adam’s testimony clearly states that companies were warning others, proven in these emails!

@@ -1,25 +1,25 @@
 label question
-you: (Right, the logs! Why might these logs still make Mr. Attaquer suspicious?)
+you (Group/player_think): (Right, the logs! Why might these logs still make Mr. Attaquer suspicious?)
 - {Sql_Injection.Suspect.a1}
-	you: (Yes, that’s right! Without the proper checks, a user can enter data that changes the query it’s in!)
+	you (Group/player_def): (Yes, that’s right! Without the proper checks, a user can enter data that changes the query it’s in!)
 	you: (The attacker could have entered their own query, and commented out the real query at the end!)
 	set {Global.questionsAns} += 1.0
 - {Sql_Injection.Suspect.a2}
-	you: (Oof! No, that’s not it… But I think I was on the right track!)
+	you (Group/player_hurt): (Oof! No, that’s not it… But I think I was on the right track!)
 	set {health} -= 1.0
 	set {Global.questionsAns} += 1.0
 	if {health} == 0.0:
 		[end_timeline]
 	jump question
 - {Sql_Injection.Suspect.a3}
-	you: (Oof! No, that’s not it… But I think I was on the right track!)
+	you (Group/player_hurt): (Oof! No, that’s not it… But I think I was on the right track!)
 	set {health} -= 1.0
 	set {Global.questionsAns} += 1.0
 	if {health} == 0.0:
 		[end_timeline]
 	jump question
-you: OBJECTION!
-you: What’s with the strange titles? According to the witness, you used many terms that the witness uses when working with Mr. Database himself!
+you (Group/player_objection): OBJECTION!
+you (Group/player_def): What’s with the strange titles? According to the witness, you used many terms that the witness uses when working with Mr. Database himself!
 suspect1: ..!
 suspect1: Oh, haha… Yes, the strange titles! I just like to use them. They are, ah… personal notes.
 you: (Sure, buddy. Don’t think you’re getting away with this!)
