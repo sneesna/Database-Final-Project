@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bx3yg2sob4y3q"]
 
-[ext_resource type="Script" uid="uid://drhqw0qqv7u0u" path="res://Scripts/suspect_game.gd" id="1_4tnhp"]
+[ext_resource type="Script" uid="uid://drhqw0qqv7u0u" path="res://Scripts/SQL Injection/suspect_game.gd" id="1_4tnhp"]
 [ext_resource type="PackedScene" path="res://Scenes/Inventory/court_record.tscn" id="2_svkjy"]
 
 [node name="SuspectGame" type="Node2D" unique_id=2027870178]

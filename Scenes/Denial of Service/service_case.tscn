@@ -1,12 +1,54 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://4qe1ga5tpddt"]
 
-[ext_resource type="Script" path="res://Scripts/DenialOfService/service_case.gd" id="1_case"]
+[ext_resource type="Script" uid="uid://cpbimai4icv6e" path="res://Scripts/DenialOfService/service_case.gd" id="1_case"]
 [ext_resource type="PackedScene" path="res://addons/dialogue_box/dialogue_box.tscn" id="2_dialogue"]
 [ext_resource type="PackedScene" path="res://Scenes/Inventory/court_record.tscn" id="3_record"]
-[ext_resource type="AudioStream" path="res://Assets/audio/hit.wav" id="4_hit"]
+[ext_resource type="AudioStream" uid="uid://c8uc8lev635d3" path="res://Assets/audio/hit.wav" id="4_hit"]
 [ext_resource type="PackedScene" path="res://addons/dialogue_box/question_box.tscn" id="5_question"]
 
-[node name="ServiceCase" type="Control"]
+[sub_resource type="StyleBoxFlat" id="Answer"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.98, 0.94, 0.84, 1)
+border_width_bottom = 2
+border_color = Color(0.72, 0.57, 0.3, 1)
+
+[sub_resource type="StyleBoxFlat" id="AnswerFocus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15, 0.33, 0.43, 1)
+
+[sub_resource type="StyleBoxFlat" id="AnswerHover"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(1, 0.87, 0.56, 1)
+border_width_bottom = 2
+border_color = Color(0.55, 0.36, 0.12, 1)
+
+[sub_resource type="Theme" id="Theme_v580s"]
+resource_local_to_scene = true
+CaseAnswer/base_type = &"Button"
+CaseAnswer/colors/font_color = Color(0.24, 0.17, 0.08, 1)
+CaseAnswer/colors/font_disabled_color = Color(0.45, 0.43, 0.39, 1)
+CaseAnswer/colors/font_focus_color = Color(0.24, 0.17, 0.08, 1)
+CaseAnswer/colors/font_hover_color = Color(0.19, 0.12, 0.05, 1)
+CaseAnswer/colors/font_hover_pressed_color = Color(0.19, 0.12, 0.05, 1)
+CaseAnswer/colors/font_pressed_color = Color(0.19, 0.12, 0.05, 1)
+CaseAnswer/styles/disabled = SubResource("Answer")
+CaseAnswer/styles/focus = SubResource("AnswerFocus")
+CaseAnswer/styles/hover = SubResource("AnswerHover")
+CaseAnswer/styles/normal = SubResource("Answer")
+CaseAnswer/styles/pressed = SubResource("AnswerHover")
+
+[node name="ServiceCase" type="Control" unique_id=1475581350]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -14,24 +56,32 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_case")
 
-[node name="DialogueBox" parent="." instance=ExtResource("2_dialogue")]
+[node name="DialogueBox" parent="." unique_id=144546861 instance=ExtResource("2_dialogue")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
 auto_start = false
 bbcode_enabled = false
 
-[node name="QuestionBox" parent="." instance=ExtResource("5_question")]
+[node name="QuestionBox" parent="." unique_id=2090951011 instance=ExtResource("5_question")]
+anchors_preset = 0
+theme = SubResource("Theme_v580s")
 
-[node name="Health" type="Label" parent="."]
+[node name="Health" type="Label" parent="." unique_id=1891931311]
 unique_name_in_owner = true
+layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -175.0
 offset_top = 12.0
 offset_right = -18.0
 horizontal_alignment = 2
-mouse_filter = 2
 
-[node name="Hit" type="AudioStreamPlayer" parent="."]
+[node name="Hit" type="AudioStreamPlayer" parent="." unique_id=365979744]
 stream = ExtResource("4_hit")
 bus = &"SFX"
 
-[node name="CourtRecord" parent="." instance=ExtResource("3_record")]
+[node name="CourtRecord" parent="." unique_id=378442109 instance=ExtResource("3_record")]

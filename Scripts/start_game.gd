@@ -44,10 +44,16 @@ func _ready() -> void:
 	
 	Global.gameMode = randi_range(1, 3)
 	# Only SQL uses the Attaquer intro.
+	
+	Dialogic.start("start")
+	await Dialogic.timeline_ended
+	
 	if Global.gameMode == 1:
-		Dialogic.start("start")
-		await Dialogic.timeline_ended
-	get_tree().call_deferred("change_scene_to_file", Global.case_scene_path("witness_game"))
+		get_tree().change_scene_to_file("res://Scenes/SQL Injection/witness_game.tscn")
+	if Global.gameMode == 2:
+		get_tree().change_scene_to_file("res://Scenes/Denial of Service/witness_game.tscn")
+	if Global.gameMode == 3:
+		get_tree().change_scene_to_file("res://Scenes/Access Control/witness_game.tscn")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

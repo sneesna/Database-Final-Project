@@ -1,5 +1,53 @@
 [gd_scene format=3 uid="uid://ccjxbqt1caxtd"]
 
-[ext_resource type="PackedScene" path="res://Scenes/Denial of Service/service_case.tscn" id="1_case"]
+[ext_resource type="PackedScene" uid="uid://4qe1ga5tpddt" path="res://Scenes/Denial of Service/service_case.tscn" id="1_case"]
+
+[sub_resource type="StyleBoxFlat" id="Answer"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.98, 0.94, 0.84, 1)
+border_width_bottom = 2
+border_color = Color(0.72, 0.57, 0.3, 1)
+
+[sub_resource type="StyleBoxFlat" id="AnswerFocus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15, 0.33, 0.43, 1)
+
+[sub_resource type="StyleBoxFlat" id="AnswerHover"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(1, 0.87, 0.56, 1)
+border_width_bottom = 2
+border_color = Color(0.55, 0.36, 0.12, 1)
+
+[sub_resource type="Theme" id="Theme_vbb2n"]
+resource_local_to_scene = true
+CaseAnswer/base_type = &"Button"
+CaseAnswer/colors/font_color = Color(0.24, 0.17, 0.08, 1)
+CaseAnswer/colors/font_disabled_color = Color(0.45, 0.43, 0.39, 1)
+CaseAnswer/colors/font_focus_color = Color(0.24, 0.17, 0.08, 1)
+CaseAnswer/colors/font_hover_color = Color(0.19, 0.12, 0.05, 1)
+CaseAnswer/colors/font_hover_pressed_color = Color(0.19, 0.12, 0.05, 1)
+CaseAnswer/colors/font_pressed_color = Color(0.19, 0.12, 0.05, 1)
+CaseAnswer/styles/disabled = SubResource("Answer")
+CaseAnswer/styles/focus = SubResource("AnswerFocus")
+CaseAnswer/styles/hover = SubResource("AnswerHover")
+CaseAnswer/styles/normal = SubResource("Answer")
+CaseAnswer/styles/pressed = SubResource("AnswerHover")
 
 [node name="WitnessGame" unique_id=1552608522 instance=ExtResource("1_case")]
+
+[node name="DialogueBox" parent="." index="0" unique_id=144546861]
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="QuestionBox" parent="." index="1" unique_id=2090951011]
+theme = SubResource("Theme_vbb2n")
