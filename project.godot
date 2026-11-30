@@ -29,6 +29,8 @@ EvidenceInventory="*res://Scripts/Inventory/evidence_inventory.gd"
 
 [dialogic]
 
+portraits/default_portrait="res://addons/dialogic/styles/court_portrait.tscn"
+
 directories/dch_directory={
 "judge": "res://Timelines/judge.dch",
 "pheonix_wrong": "res://Timelines/pheonix_wrong.dch",

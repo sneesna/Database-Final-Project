@@ -31,6 +31,7 @@ func _ready() -> void:
 	Global.gameMode = Global.DENIAL_OF_SERVICE
 	theme = question_box.theme
 	Portraits.apply_to(dialogue)
+	question_box.portrait_framing = dialogue.portrait_framing
 	question_box.player_portrait = thinking_pose if thinking_pose != null else dialogue.player_portrait
 	# F6 on this scene starts at the witness if you still need the exhibits.
 	if suspect_phase and not EvidenceInventory.has_item(PHOTO):

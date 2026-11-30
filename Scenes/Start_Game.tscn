@@ -30,6 +30,7 @@ auto_start = false
 metadata/_custom_type_script = "uid://bhirqxmpbhlji"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1818705132]
+visible = false
 offset_left = 627.0
 offset_top = 117.0
 offset_right = 1739.0

@@ -14,6 +14,8 @@ func _ready() -> void:
 
 Set **Player Portrait** for `You`. For everyone else, put the name you use in the script (like `Waites`) and their picture in **Speaker Portraits**. Pass a texture as the third argument when you want a different pose for one line. A speaker with no picture gets an empty portrait slot. Leave the name blank to hide the nameplate.
 
+If you're using the court sprites, set **Portrait Framing** on both the dialogue box and the question box to `Assets/sprites/court_portrait_framing.tres`. To add another pose drawn at the same scale, add its PNG and the pixel halfway between its eyes to **Eyes** in that resource.
+
 Calls play in order. Use `await` when something needs to happen on a particular line, like giving the player an exhibit after the judge accepts it. A finished call returns `true`. A cancelled one returns `false`.
 
 ## Ask a question in your own scene

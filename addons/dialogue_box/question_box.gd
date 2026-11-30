@@ -2,7 +2,9 @@ extends Control
 
 signal _answered(number: int)
 
+const PortraitFraming := preload("res://addons/dialogue_box/portrait_framing.gd")
 @export var player_portrait: Texture2D = preload("res://addons/dialogue_box/assets/character_placeholder.png")
+@export var portrait_framing: PortraitFraming
 @onready var _card: PanelContainer = %ChoiceCard
 @onready var _buttons: VBoxContainer = %Answers
 var _asking := false
@@ -47,7 +49,7 @@ func ask(heading: String, prompt: String, options: Array, portrait: Texture2D = 
 
 	if portrait == null and heading.nocasecmp_to("You") == 0:
 		portrait = player_portrait
-	%PlayerPortrait.texture = portrait
+	%PlayerPortrait.texture = portrait_framing.thumbnail_for(portrait) if portrait_framing and portrait else portrait
 	%PlayerPortrait.visible = portrait != null
 	%Heading.text = heading
 	%Heading.get_parent().visible = not heading.is_empty() or portrait != null
