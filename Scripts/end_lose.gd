@@ -73,7 +73,8 @@ func fade_out() -> void:
 		4
 	)
 	await tween.finished	
-	get_tree().change_scene_to_file("res://Scenes/Main_Menu.tscn")
+	Global.finish_trial(false)
+	get_tree().change_scene_to_file("res://Scenes/Results.tscn")
 	
 	
 	

@@ -1,34 +1,30 @@
-extends Control
-var account_db
+extends "res://Scripts/authored_layout.gd"
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	account_db = SQLite.new()
-	account_db.path = "res://Databases/accounts.db"
-	
-	# Set up score
-	var score : float
-	if Global.questionsAns > 0:
-		score = ((5 / Global.questionsAns) + Global.quizscore) / 2
+	super()
+	$Summary/Title.text = "%s · %s" % [Global.CASES[Global.gameMode].folder, Global.result_title]
+	$Summary/Score.text = "%d%%" % Global.score
+	$Summary/Practice.visible = Global.result_title != "Practice quiz"
+	_show_save_status()
+
+func _show_save_status() -> void:
+	$Summary/Retry.visible = Global.score_pending
+	if Global.userID == 0:
+		$Summary/Status.text = "Guest score"
+	elif Global.score_pending:
+		$Summary/Status.text = "Couldn’t save your score."
 	else:
-		score = 0
-	
-	score_set(score)
-	
-	if Global.userID != 0:
-		# For user id, put score into scores table in account db
-		# Open the database
-		account_db.open_db()
-		var this_q = "INSERT INTO scores ('UserID', 'Score') VALUES (" + Global.UserID + ", " + score + ");"
-		account_db.query(this_q)
-		account_db.close()
+		$Summary/Status.text = "Saved to leaderboard"
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_retry_pressed() -> void:
+	Global.save_pending_score()
+	_show_save_status()
 
-func score_set(score: float):
-	$scoreLabel.text = "%:.2f%%" % score
+func _on_practice_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/Quiz_Screen.tscn")
+
+func _on_leaderboard_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/Leaderboard.tscn")
 
 func _on_back_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Main_Menu.tscn")

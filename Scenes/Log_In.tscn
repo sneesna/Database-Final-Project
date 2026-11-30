@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://8p87ddtqvlcp" path="res://Scripts/log_in.gd" id="1_ymvbc"]
 [ext_resource type="Texture2D" uid="uid://davcj2bflccuv" path="res://Assets/Placeholder/black-bg.png" id="2_sro47"]
 [ext_resource type="Texture2D" uid="uid://cneviiulphj1g" path="res://Assets/input_box.png" id="3_puoa2"]
-[ext_resource type="Texture2D" uid="uid://fgwypm0apfar" path="res://Assets/Placeholder/button_hover.png" id="4_puoa2"]
-[ext_resource type="Texture2D" uid="uid://bn8xyagp0gdah" path="res://Assets/submit_button.png" id="4_wbg0p"]
 [ext_resource type="Texture2D" uid="uid://dfq17iphafwfs" path="res://Assets/arrow.png" id="6_in8pr"]
 [ext_resource type="Texture2D" uid="uid://dpg0cn0p7q7cx" path="res://Assets/arrow_hov.png" id="7_b354l"]
+
+[ext_resource type="Theme" path="res://Themes/menu_buttons.tres" id="menu"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mvmpw"]
 
@@ -33,7 +33,7 @@ offset_top = 168.0
 offset_right = 1033.0
 offset_bottom = 213.0
 theme_override_font_sizes/font_size = 32
-text = "Log In Page"
+text = "Log in"
 
 [node name="user_bg" type="Sprite2D" parent="." unique_id=502441261]
 position = Vector2(949, 420)
@@ -43,7 +43,7 @@ texture = ExtResource("3_puoa2")
 position = Vector2(949, 648)
 texture = ExtResource("3_puoa2")
 
-[node name="error_label2" type="Label" parent="." unique_id=117208973]
+[node name="error_label" type="Label" parent="." unique_id=117208973]
 layout_mode = 0
 offset_left = 637.0
 offset_top = 788.0
@@ -76,17 +76,20 @@ theme_override_colors/font_placeholder_color = Color(0.41960785, 0.2901961, 0.10
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxEmpty_eilap")
 placeholder_text = "Password"
+secret = true
 
-[node name="submit_button" type="TextureButton" parent="." unique_id=1063187056]
+[node name="submit_button" type="Button" parent="." unique_id=1063187056]
 layout_mode = 0
 offset_left = 639.0
 offset_top = 856.0
 offset_right = 1237.0
 offset_bottom = 999.0
-texture_normal = ExtResource("4_wbg0p")
-texture_hover = ExtResource("4_puoa2")
+theme = ExtResource("menu")
+mouse_default_cursor_shape = 2
+text = "Log in"
 
 [node name="back_button" type="TextureButton" parent="." unique_id=608377153]
+tooltip_text = "Back to sign-in"
 layout_mode = 0
 offset_left = 27.0
 offset_top = 19.0

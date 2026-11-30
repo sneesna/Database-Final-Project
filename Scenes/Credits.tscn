@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dpg0cn0p7q7cx" path="res://Assets/arrow_hov.png" id="4_f64u0"]
 [ext_resource type="FontFile" uid="uid://ckd4j5wqpfkae" path="res://Assets/fonts/comici.ttf" id="5_iynit"]
 
-[node name="Credits" type="Node2D" unique_id=701459768]
+[node name="Credits" type="Control" unique_id=701459768]
 script = ExtResource("1_uy3b0")
 
 [node name="BlackBg" type="Sprite2D" parent="." unique_id=786352467]

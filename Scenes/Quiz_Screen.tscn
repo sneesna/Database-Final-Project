@@ -15,6 +15,10 @@
 [ext_resource type="Texture2D" uid="uid://dug0ej233ixnb" path="res://Assets/cancel_button_hov.png" id="13_67hp4"]
 [ext_resource type="AudioStream" uid="uid://cjvm38d7utiro" path="res://Assets/audio/select-sfx.mp3" id="18_7uabc"]
 
+[ext_resource type="Texture2D" path="res://Assets/quiz_mode/menuButton.png" id="menu"]
+
+[ext_resource type="Texture2D" path="res://Assets/options_popup/quitGame.png" id="quit"]
+
 [node name="Control" type="Control" unique_id=1808749728]
 layout_mode = 3
 anchors_preset = 15
@@ -37,6 +41,7 @@ offset_bottom = 619.0
 texture_normal = ExtResource("2_wepts")
 
 [node name="prevQ" type="TextureButton" parent="." unique_id=1220619886]
+tooltip_text = "Previous question"
 layout_mode = 0
 offset_left = 27.0
 offset_top = 398.0
@@ -139,6 +144,7 @@ theme_override_font_sizes/normal_font_size = 26
 horizontal_alignment = 1
 
 [node name="TextureButton" type="TextureButton" parent="missingQBox" unique_id=1286428512]
+tooltip_text = "Return to quiz"
 offset_left = 376.0
 offset_top = -252.0
 offset_right = 496.0
@@ -201,12 +207,14 @@ theme_override_font_sizes/font_size = 24
 text = "Large font"
 
 [node name="saveOpt" type="TextureButton" parent="opBKG/optionsMenu" unique_id=1052566121]
+tooltip_text = "Save settings"
 layout_mode = 2
 size_flags_horizontal = 4
 texture_normal = ExtResource("10_7w8ll")
 texture_hover = ExtResource("11_muana")
 
 [node name="cancelOpt" type="TextureButton" parent="opBKG/optionsMenu" unique_id=549935767]
+tooltip_text = "Cancel changes"
 layout_mode = 2
 size_flags_horizontal = 4
 texture_normal = ExtResource("12_b2x2k")
@@ -216,15 +224,19 @@ texture_hover = ExtResource("13_67hp4")
 layout_mode = 2
 
 [node name="quitGame" type="TextureButton" parent="opBKG/optionsMenu" unique_id=744879425]
+tooltip_text = "Leave quiz"
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+texture_normal = ExtResource("quit")
 
 [node name="exitMenu" type="TextureButton" parent="opBKG" unique_id=1879920435]
+tooltip_text = "Close settings"
 offset_left = 264.0
 offset_top = -417.0
 offset_right = 384.0
 offset_bottom = -297.0
+texture_normal = ExtResource("8_tu8uk")
 
 [node name="backSFX" type="AudioStreamPlayer" parent="opBKG" unique_id=377526479]
 
@@ -233,21 +245,22 @@ stream = ExtResource("18_7uabc")
 pitch_scale = 2.0
 
 [node name="menuButton" type="TextureButton" parent="." unique_id=645011562]
+tooltip_text = "Quiz settings"
 layout_mode = 0
 offset_left = 39.0
 offset_top = 36.0
 offset_right = 144.0
 offset_bottom = 143.0
+texture_normal = ExtResource("menu")
 
 [connection signal="pressed" from="nextQ" to="." method="_on_next_q_pressed"]
 [connection signal="pressed" from="prevQ" to="." method="_on_prev_q_pressed"]
-[connection signal="pressed" from="aChoicebox/HBoxContainer/optionA" to="." method="_on_option_a_pressed"]
-[connection signal="pressed" from="aChoicebox/HBoxContainer2/optionB" to="." method="_on_option_b_pressed"]
-[connection signal="pressed" from="aChoicebox/HBoxContainer3/optionC" to="." method="_on_option_c_pressed"]
+[connection signal="pressed" from="aChoicebox/HBoxContainer/optionA" to="." method="_select" binds=[1]]
+[connection signal="pressed" from="aChoicebox/HBoxContainer2/optionB" to="." method="_select" binds=[2]]
+[connection signal="pressed" from="aChoicebox/HBoxContainer3/optionC" to="." method="_select" binds=[3]]
 [connection signal="pressed" from="missingQBox/TextureButton" to="." method="_on_texture_button_pressed"]
-[connection signal="toggled" from="opBKG/optionsMenu/largeText" to="." method="_on_large_text_toggled"]
 [connection signal="pressed" from="opBKG/optionsMenu/saveOpt" to="." method="_on_save_opt_pressed"]
-[connection signal="pressed" from="opBKG/optionsMenu/cancelOpt" to="." method="_on_cancel_opt_pressed"]
+[connection signal="pressed" from="opBKG/optionsMenu/cancelOpt" to="opBKG" method="hide"]
 [connection signal="pressed" from="opBKG/optionsMenu/quitGame" to="." method="_on_quit_game_pressed"]
-[connection signal="pressed" from="opBKG/exitMenu" to="." method="_on_exit_menu_pressed"]
+[connection signal="pressed" from="opBKG/exitMenu" to="opBKG" method="hide"]
 [connection signal="pressed" from="menuButton" to="." method="_on_menu_button_pressed"]

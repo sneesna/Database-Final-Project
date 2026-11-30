@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://dnn55feudtrja"]
 
 [ext_resource type="Script" uid="uid://bpl3myvojdhdp" path="res://Scripts/main_menu.gd" id="1_00u4r"]
-[ext_resource type="Texture2D" uid="uid://davcj2bflccuv" path="res://Assets/Placeholder/black-bg.png" id="2_anlgx"]
-[ext_resource type="Texture2D" uid="uid://b2wmuselgd4j3" path="res://Assets/Placeholder/button.png" id="3_xvotp"]
-[ext_resource type="Texture2D" uid="uid://fgwypm0apfar" path="res://Assets/Placeholder/button_hover.png" id="4_1edw4"]
+[ext_resource type="PackedScene" path="res://Scenes/menu_courtroom.tscn" id="court"]
+[ext_resource type="Theme" path="res://Themes/menu_buttons.tres" id="menu"]
 
 [node name="Control" type="Control" unique_id=26166730]
 layout_mode = 3
@@ -12,129 +11,84 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("menu")
 script = ExtResource("1_00u4r")
 
-[node name="bkg" type="Sprite2D" parent="." unique_id=674815220]
-position = Vector2(963, 536.5)
-scale = Vector2(1.0375, 1.0601852)
-texture = ExtResource("2_anlgx")
+[node name="Background" parent="." instance=ExtResource("court")]
 
-[node name="title" type="Label" parent="." unique_id=1365770835]
-layout_mode = 0
-offset_left = 818.0
-offset_top = 80.0
-offset_right = 1079.0
-offset_bottom = 147.0
-theme_override_font_sizes/font_size = 48
+[node name="MenuPanel" type="ColorRect" parent="."]
+offset_left = 88.0
+offset_top = 70.0
+offset_right = 674.0
+offset_bottom = 1010.0
+mouse_filter = 2
+color = Color(0.14, 0.075, 0.055, 0.94)
+
+[node name="title" type="Label" parent="."]
+offset_left = 142.0
+offset_top = 117.0
+offset_right = 622.0
+offset_bottom = 215.0
+theme_override_font_sizes/font_size = 61
 text = "Main Menu"
+vertical_alignment = 1
 
-[node name="logout_button" type="TextureButton" parent="." unique_id=2033125976]
-layout_mode = 0
-offset_left = 803.0
-offset_top = 640.0
-offset_right = 1123.0
-offset_bottom = 820.0
-texture_normal = ExtResource("3_xvotp")
-texture_hover = ExtResource("4_1edw4")
+[node name="game_button" type="Button" parent="."]
+offset_left = 142.0
+offset_top = 245.0
+offset_right = 620.0
+offset_bottom = 323.0
+mouse_default_cursor_shape = 2
+text = "Start trial"
 
-[node name="logout_label" type="Label" parent="." unique_id=1088717366]
-layout_mode = 0
-offset_left = 1160.0
-offset_top = 692.0
-offset_right = 1421.0
-offset_bottom = 759.0
-theme_override_font_sizes/font_size = 48
-text = "log out"
+[node name="PracticeQuiz" type="MenuButton" parent="."]
+offset_left = 142.0
+offset_top = 347.0
+offset_right = 620.0
+offset_bottom = 425.0
+mouse_default_cursor_shape = 2
+flat = false
+text = "Practice quiz"
 
-[node name="quit_button" type="TextureButton" parent="." unique_id=156324187]
-layout_mode = 0
-offset_left = 803.0
-offset_top = 850.0
-offset_right = 1123.0
-offset_bottom = 1030.0
-texture_normal = ExtResource("3_xvotp")
-texture_hover = ExtResource("4_1edw4")
+[node name="leaderboard_button" type="Button" parent="."]
+offset_left = 142.0
+offset_top = 449.0
+offset_right = 620.0
+offset_bottom = 527.0
+mouse_default_cursor_shape = 2
+text = "Leaderboard"
 
-[node name="quit_label" type="Label" parent="." unique_id=1967634398]
-layout_mode = 0
-offset_left = 1160.0
-offset_top = 902.0
-offset_right = 1421.0
-offset_bottom = 969.0
-theme_override_font_sizes/font_size = 48
-text = "quit"
+[node name="settings_button" type="Button" parent="."]
+offset_left = 142.0
+offset_top = 574.0
+offset_right = 620.0
+offset_bottom = 652.0
+mouse_default_cursor_shape = 2
+text = "Settings"
 
-[node name="leaderboard_button" type="TextureButton" parent="." unique_id=1828873848]
-layout_mode = 0
-offset_left = 95.0
-offset_top = 643.0
-offset_right = 415.0
-offset_bottom = 823.0
-texture_normal = ExtResource("3_xvotp")
-texture_hover = ExtResource("4_1edw4")
+[node name="credits_button" type="Button" parent="."]
+offset_left = 142.0
+offset_top = 676.0
+offset_right = 620.0
+offset_bottom = 754.0
+mouse_default_cursor_shape = 2
+text = "Credits"
 
-[node name="leaderboard_label" type="Label" parent="." unique_id=573722247]
-layout_mode = 0
-offset_left = 438.0
-offset_top = 688.0
-offset_right = 699.0
-offset_bottom = 755.0
-theme_override_font_sizes/font_size = 48
-text = "leaderboard"
+[node name="logout_button" type="Button" parent="."]
+offset_left = 142.0
+offset_top = 801.0
+offset_right = 620.0
+offset_bottom = 879.0
+mouse_default_cursor_shape = 2
+text = "Log out"
 
-[node name="settings_button" type="TextureButton" parent="." unique_id=1369190286]
-layout_mode = 0
-offset_left = 1397.0
-offset_top = 649.0
-offset_right = 1717.0
-offset_bottom = 829.0
-texture_normal = ExtResource("3_xvotp")
-texture_hover = ExtResource("4_1edw4")
-
-[node name="settings_label" type="Label" parent="." unique_id=198044409]
-layout_mode = 0
-offset_left = 1726.0
-offset_top = 702.0
-offset_right = 2011.0
-offset_bottom = 769.0
-theme_override_font_sizes/font_size = 48
-text = "settings"
-
-[node name="credits_button" type="TextureButton" parent="." unique_id=720671275]
-layout_mode = 0
-offset_left = 1402.0
-offset_top = 860.0
-offset_right = 1722.0
-offset_bottom = 1040.0
-texture_normal = ExtResource("3_xvotp")
-texture_hover = ExtResource("4_1edw4")
-
-[node name="settings_label2" type="Label" parent="." unique_id=191516340]
-layout_mode = 0
-offset_left = 1743.0
-offset_top = 918.0
-offset_right = 2028.0
-offset_bottom = 985.0
-theme_override_font_sizes/font_size = 48
-text = "credits"
-
-[node name="game_button" type="TextureButton" parent="." unique_id=1417093285]
-layout_mode = 0
-offset_left = 91.0
-offset_top = 231.0
-offset_right = 411.0
-offset_bottom = 411.0
-texture_normal = ExtResource("3_xvotp")
-texture_hover = ExtResource("4_1edw4")
-
-[node name="game_label" type="Label" parent="." unique_id=360021408]
-layout_mode = 0
-offset_left = 430.0
-offset_top = 285.0
-offset_right = 715.0
-offset_bottom = 352.0
-theme_override_font_sizes/font_size = 48
-text = "start game"
+[node name="quit_button" type="Button" parent="."]
+offset_left = 142.0
+offset_top = 903.0
+offset_right = 620.0
+offset_bottom = 981.0
+mouse_default_cursor_shape = 2
+text = "Quit game"
 
 [connection signal="pressed" from="logout_button" to="." method="_on_logout_button_pressed"]
 [connection signal="pressed" from="quit_button" to="." method="_on_quit_button_pressed"]

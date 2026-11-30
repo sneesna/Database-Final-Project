@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://p6pxpjn2yitn"]
 
 [ext_resource type="Script" uid="uid://tuc1lrndw5i1" path="res://Scripts/signup_screen.gd" id="1_njpim"]
-[ext_resource type="Texture2D" uid="uid://davcj2bflccuv" path="res://Assets/Placeholder/black-bg.png" id="2_bqney"]
-[ext_resource type="Texture2D" uid="uid://b2wmuselgd4j3" path="res://Assets/Placeholder/button.png" id="3_gd6cd"]
-[ext_resource type="Texture2D" uid="uid://fgwypm0apfar" path="res://Assets/Placeholder/button_hover.png" id="4_tndk6"]
+[ext_resource type="PackedScene" path="res://Scenes/menu_courtroom.tscn" id="court"]
+[ext_resource type="Theme" path="res://Themes/menu_buttons.tres" id="menu"]
 
 [node name="Control" type="Control" unique_id=1596942585]
 layout_mode = 3
@@ -12,51 +11,51 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("menu")
 script = ExtResource("1_njpim")
 
-[node name="bkg" type="Sprite2D" parent="." unique_id=886137703]
-position = Vector2(996, 538)
-scale = Vector2(1.084375, 1.0888889)
-texture = ExtResource("2_bqney")
+[node name="Background" parent="." instance=ExtResource("court")]
 
-[node name="title" type="Label" parent="." unique_id=1920926189]
-layout_mode = 0
-offset_left = 820.0
-offset_top = 82.0
-offset_right = 1123.0
-offset_bottom = 271.0
-theme_override_font_sizes/font_size = 32
-text = "temp sign-in screen
-Log In
-Sign Up
-Guest"
+[node name="MenuPanel" type="ColorRect" parent="."]
+offset_left = 88.0
+offset_top = 225.0
+offset_right = 674.0
+offset_bottom = 855.0
+mouse_filter = 2
+color = Color(0.14, 0.075, 0.055, 0.94)
 
-[node name="login" type="TextureButton" parent="." unique_id=18937661]
-layout_mode = 0
-offset_left = 795.0
-offset_top = 303.0
-offset_right = 1115.0
-offset_bottom = 483.0
-texture_normal = ExtResource("3_gd6cd")
-texture_hover = ExtResource("4_tndk6")
+[node name="title" type="Label" parent="."]
+offset_left = 142.0
+offset_top = 272.0
+offset_right = 622.0
+offset_bottom = 370.0
+theme_override_font_sizes/font_size = 61
+text = "Courtroom"
+vertical_alignment = 1
 
-[node name="signup" type="TextureButton" parent="." unique_id=2066188632]
-layout_mode = 0
-offset_left = 793.0
-offset_top = 545.0
-offset_right = 1113.0
-offset_bottom = 725.0
-texture_normal = ExtResource("3_gd6cd")
-texture_hover = ExtResource("4_tndk6")
+[node name="login" type="Button" parent="."]
+offset_left = 142.0
+offset_top = 416.0
+offset_right = 620.0
+offset_bottom = 494.0
+mouse_default_cursor_shape = 2
+text = "Log in"
 
-[node name="guest" type="TextureButton" parent="." unique_id=1411353174]
-layout_mode = 0
-offset_left = 793.0
-offset_top = 779.0
-offset_right = 1113.0
-offset_bottom = 959.0
-texture_normal = ExtResource("3_gd6cd")
-texture_hover = ExtResource("4_tndk6")
+[node name="signup" type="Button" parent="."]
+offset_left = 142.0
+offset_top = 528.0
+offset_right = 620.0
+offset_bottom = 606.0
+mouse_default_cursor_shape = 2
+text = "Create account"
+
+[node name="guest" type="Button" parent="."]
+offset_left = 142.0
+offset_top = 668.0
+offset_right = 620.0
+offset_bottom = 746.0
+mouse_default_cursor_shape = 2
+text = "Play as guest"
 
 [connection signal="pressed" from="login" to="." method="_on_login_pressed"]
 [connection signal="pressed" from="signup" to="." method="_on_signup_pressed"]

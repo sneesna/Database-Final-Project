@@ -248,6 +248,7 @@ size_flags_horizontal = 10
 theme_override_font_sizes/font_size = 28
 
 [node name="back_button" type="TextureButton" parent="." unique_id=624881212]
+tooltip_text = "Back to main menu"
 layout_mode = 0
 offset_left = 27.0
 offset_top = 19.0

@@ -1,4 +1,4 @@
-extends Control
+extends "res://Scripts/authored_layout.gd"
 
 var account_db
 
@@ -7,13 +7,12 @@ var account_db
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	# Initialize databse
-	account_db = SQLite.new()
-	account_db.path = "res://Databases/accounts.db"
-	
-	# Open the database
-	account_db.open_db()
-	
+	super()
+	account_db = Global.open_accounts()
+	if account_db == null:
+		$VBox/title_label.text = "Leaderboard unavailable"
+		return
+
 	# Show the user's recent and highest scores if they are logged in
 	if Global.userID != 0:
 		fill_user()
@@ -42,7 +41,7 @@ func fill_user() -> void:
 	$VBox/your_recent/score.text = str(account_db.query_result[0]["Score"])
 	
 	# Query all scores sorted by score to find rank for both recent and high score
-	this_q = "SELECT users.UserID, ScoreID, Username, Score FROM scores JOIN users ON users.UserID = scores.UserID ORDER BY Score DESC;"
+	this_q = "SELECT users.UserID, ScoreID, Username, Score FROM scores JOIN users ON users.UserID = scores.UserID ORDER BY Score DESC, ScoreID ASC;"
 	account_db.query(this_q)
 	
 	size = account_db.query_result.size()
@@ -65,7 +64,7 @@ func fill_user() -> void:
 			break
 
 func fill_scores() -> void:
-	var this_q = "SELECT Username, Score FROM scores JOIN users ON scores.UserID = users.UserID ORDER BY Score DESC;"
+	var this_q = "SELECT Username, Score FROM scores JOIN users ON scores.UserID = users.UserID ORDER BY Score DESC, ScoreID ASC;"
 	account_db.query(this_q)
 	
 	var size = account_db.query_result.size()

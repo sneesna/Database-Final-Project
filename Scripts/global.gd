@@ -25,9 +25,9 @@ const DENIAL_OF_SERVICE := 2
 const DEFAULT_DEFENDANT := "Dayton Attaquer"
 # Each case has a scene folder, a defendant for the endings, and a question table.
 const CASES := {
-	1: {"folder": "SQL Injection", "defendant": DEFAULT_DEFENDANT, "table": "injection"},
-	DENIAL_OF_SERVICE: {"folder": "Denial of Service", "defendant": "Reed Quest", "table": "service"},
-	3: {"folder": "Access Control", "defendant": DEFAULT_DEFENDANT, "table": "access"},
+	1: {"folder": "SQL Injection", "defendant": DEFAULT_DEFENDANT, "table": "injection", "trial_questions": 5},
+	DENIAL_OF_SERVICE: {"folder": "Denial of Service", "defendant": "Reed Quest", "table": "service", "trial_questions": 10},
+	3: {"folder": "Access Control", "defendant": DEFAULT_DEFENDANT, "table": "access", "trial_questions": 10},
 }
 var gameMode = 1
 var last_answer := -1
@@ -44,6 +44,49 @@ var health = 5
 
 # Score defaults to 0
 var score = 0
+var result_title := ""
+var score_pending := false
+
+
+func open_accounts() -> SQLite:
+	const PROJECT_DB := "res://Databases/accounts.db"
+	# Use the project database in Godot. Exported games need a writable copy.
+	var path := PROJECT_DB if OS.has_feature("editor") else "user://accounts.db"
+	if path != PROJECT_DB and not FileAccess.file_exists(path):
+		var temp := "user://accounts-%d.tmp" % OS.get_process_id()
+		if DirAccess.copy_absolute(PROJECT_DB, temp) != OK:
+			return null
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(temp)
+		elif DirAccess.rename_absolute(temp, path) != OK and not FileAccess.file_exists(path):
+			return null
+	var db := SQLite.new()
+	db.path = path
+	return db if db.open_db() else null
+
+
+func finish_trial(won: bool) -> void:
+	var percent := 0
+	if won and questionsAns > 0:
+		percent = roundi(100.0 * CASES[gameMode].trial_questions / questionsAns)
+	finish_score(percent, "Trial won" if won else "Trial lost")
+
+
+func finish_score(percent: int, title: String) -> void:
+	score = clampi(percent, 0, 100)
+	result_title = title
+	score_pending = userID != 0
+	save_pending_score()
+
+
+func save_pending_score() -> void:
+	if not score_pending:
+		return
+	var db := open_accounts()
+	if db != null:
+		# Save the finished run to the same scores table the leaderboard reads.
+		score_pending = not db.query_with_bindings("INSERT INTO scores (UserID, Score) VALUES (?, ?)", [userID, score])
+		db.close_db()
 
 const sfxSound = preload("res://Assets/audio/Old ROBLOX Splat Tripping Sound.mp3")
 

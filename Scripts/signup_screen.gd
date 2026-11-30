@@ -1,11 +1,13 @@
-extends Control
+extends "res://Scripts/authored_layout.gd"
 
 # ONE SCENE SCRIPT because this script is small
 # if we need multiple scripts for the game itself that's fine
 
 # Reset User ID when the user logs out
 func _ready() -> void:
+	super()
 	Global.userID = 0
+	Global.score_pending = false
 
 # When login button pressed, go to login scene
 func _on_login_pressed() -> void:

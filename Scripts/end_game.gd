@@ -47,7 +47,8 @@ func win_script() -> void:
 	if not await dialogue.start_dialogue("You", closing):
 		return
 	
-	get_tree().change_scene_to_file("res://Scenes/Main_Menu.tscn")
+	Global.finish_trial(true)
+	get_tree().change_scene_to_file("res://Scenes/Results.tscn")
 	
 	
 	

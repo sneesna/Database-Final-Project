@@ -1,8 +1,18 @@
-extends Control
+extends "res://Scripts/authored_layout.gd"
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _ready() -> void:
+	super()
+	if Global.userID == 0:
+		$logout_button.text = "Sign in"
+	var topics := $PracticeQuiz.get_popup() as PopupMenu
+	for mode in Global.CASES:
+		topics.add_item(Global.CASES[mode].folder, mode)
+	topics.id_pressed.connect(_on_quiz_selected)
+
+func _on_quiz_selected(mode: int) -> void:
+	Global.gameMode = mode
+	Sfx.play()
+	get_tree().change_scene_to_file("res://Scenes/Quiz_Screen.tscn")
 
 func _on_logout_button_pressed() -> void:
 	Sfx.play()

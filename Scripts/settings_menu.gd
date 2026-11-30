@@ -1,4 +1,4 @@
-extends Control
+extends "res://Scripts/authored_layout.gd"
 
 const LARGE_TEXT_SIZE = 32
 
@@ -10,6 +10,7 @@ var sfxBtnState = Global.sfx_btn
 var blipsBtnState = Global.blips_btn
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	super()
 	#volumes
 	$bgMusic.button_pressed = Global.bgMusic_btn
 	$sfxVol.button_pressed = Global.sfx_btn

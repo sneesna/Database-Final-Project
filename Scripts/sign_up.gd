@@ -1,76 +1,37 @@
-extends Control
-var account_db
-
-# Open account database!!
-func _ready() -> void:
-	account_db = SQLite.new()
-	account_db.path = "res://Databases/accounts.db"
+extends "res://Scripts/authored_layout.gd"
 
 func _on_submit_button_pressed() -> void:
 	Sfx.play()
-	# Get inputted username
-	var username = $user_input.text
-	
-	# Get inputted password
-	var password = $pass_input.text
-	
-	if not username:
-		$error_label.text = "Error: Please enter a username."
+	# Get inputted username and password.
+	var username: String = $user_input.text.strip_edges()
+	var password: String = $pass_input.text
+	if username.is_empty() or password.is_empty():
+		$error_label.text = "Enter a username and password."
 		return
-	
-	if not password:
-		$error_label.text = "Error: Please enter a password."
+	# Ensure username and password are 20 characters or less.
+	if username.length() > 20 or password.length() > 20:
+		$error_label.text = "Use 20 characters or fewer for each field."
 		return
-	
-	# Clean username
-	username = parameterize(username)
-	
-	# Clean password
-	password = parameterize(password)
-	
-	# Ensure username and password are 20 char or less
-	if username.length() > 20:
-		$error_label.text = "Error: Username must be 20 characters or less."
+	# Open the account database.
+	var db := Global.open_accounts()
+	if db == null:
+		$error_label.text = "Could not open the account database."
 		return
-	
-	if password.length() > 20:
-		$error_label.text = "Error: Password must be 20 characters or less."
+	# Check and insert in one statement so two submissions cannot claim the same name.
+	var inserted := db.query_with_bindings(
+		"INSERT INTO users (Username, Password) SELECT ?, ? WHERE NOT EXISTS (SELECT 1 FROM users WHERE Username = ?)",
+		[username, password.sha256_text(), username])
+	if inserted:
+		inserted = db.query("SELECT changes() AS added")
+		if inserted and db.query_result[0].added == 0:
+			db.close_db()
+			$error_label.text = "Username is taken."
+			return
+	db.close_db()
+	if not inserted:
+		$error_label.text = "Could not create the account."
 		return
-	
-	# Open the database
-	account_db.open_db()
-	
-	# Check if the username is taken
-	var this_q = "SELECT Username FROM users WHERE Username = " + username + ";"
-	
-	account_db.query(this_q)
-	
-	# Check if username is taken
-	if (account_db.query_result.size() > 0):
-		$error_label.text = "Error: Username is taken."
-		account_db.close_db()
-		return
-	
-	password = password.sha256_text()
-	
-	# Enter the username into the database
-	this_q = "INSERT INTO users ('Username', 'Password') values ('" + username + "', '" + password + "');"
-	account_db.query(this_q)
-		
-	account_db.close_db()
-	
 	get_tree().change_scene_to_file("res://Scenes/Signup_Screen.tscn")
-
-# Transform input into a single word with escape sequences for special characters
-func parameterize(input) -> String:
-	input = input.split(" ")
-	input = input[0]
-	
-	for char in input:
-		if char == '*' or char == '+' or char == '-' or char == "#" or char == "'" or char == '"':
-			input = input.substr(0, char-1) + '\\' + input.substr(char)
-	
-	return input
 
 func _on_back_button_pressed() -> void:
 	Sfx.play()
