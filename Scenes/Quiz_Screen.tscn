@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://bso4bqb8xs0e4"]
 
 [ext_resource type="Script" uid="uid://b63xr4xsu0u6x" path="res://Scripts/quiz_screen.gd" id="1_fhpnn"]
-[ext_resource type="Texture2D" uid="uid://cdsdry1w4tige" path="res://Assets/quiz_mode/nextButton_1.png" id="2_wepts"]
-[ext_resource type="Texture2D" uid="uid://mg53yersann0" path="res://Assets/quiz_mode/backButton_1.png" id="3_bwkgf"]
-[ext_resource type="Texture2D" uid="uid://bm67x13b06lpf" path="res://Assets/quiz_mode/opt_unselect.png" id="4_5mdii"]
-[ext_resource type="Texture2D" uid="uid://4lb2i2y5ufxb" path="res://Assets/quiz_mode/opt_selected.png" id="5_pcgv1"]
-[ext_resource type="Texture2D" uid="uid://b6k7qw7gg6uj3" path="res://Assets/quiz_mode/missingQTextBox.png" id="6_fifn0"]
+[ext_resource type="Texture2D" uid="uid://dimkngd1oewcc" path="res://Assets/quiz_mode/background.png" id="2_qhxhg"]
+[ext_resource type="Texture2D" uid="uid://chaiojmrmse6e" path="res://Assets/quiz_mode/nextButton_1.png" id="2_wepts"]
+[ext_resource type="Texture2D" uid="uid://b2ixtt7b3kjp6" path="res://Assets/quiz_mode/backButton_1.png" id="3_bwkgf"]
+[ext_resource type="Texture2D" uid="uid://dd6jm1jpwtkcv" path="res://Assets/quiz_mode/opt_unselect.png" id="4_5mdii"]
+[ext_resource type="Texture2D" uid="uid://tjq6hlsspnc5" path="res://Assets/quiz_mode/opt_selected.png" id="5_pcgv1"]
+[ext_resource type="Texture2D" uid="uid://dt773sld4iy1j" path="res://Assets/quiz_mode/missingQTextBox.png" id="6_fifn0"]
+[ext_resource type="Texture2D" uid="uid://bequnqhomp0kg" path="res://Assets/options_popup/closeMenu.png" id="8_tu8uk"]
+[ext_resource type="Texture2D" uid="uid://chb486v38fgob" path="res://Assets/options_popup/optionsPage.png" id="9_vqg6e"]
+[ext_resource type="Texture2D" uid="uid://b3rk07kaf1d6f" path="res://Assets/save_button.png" id="10_7w8ll"]
+[ext_resource type="Texture2D" uid="uid://btbfsktwvnbwm" path="res://Assets/save_button_hov.png" id="11_muana"]
+[ext_resource type="Texture2D" uid="uid://xv14fgk8fiht" path="res://Assets/cancel_button.png" id="12_b2x2k"]
+[ext_resource type="Texture2D" uid="uid://dug0ej233ixnb" path="res://Assets/cancel_button_hov.png" id="13_67hp4"]
 [ext_resource type="AudioStream" uid="uid://cjvm38d7utiro" path="res://Assets/audio/select-sfx.mp3" id="18_7uabc"]
 
 [node name="Control" type="Control" unique_id=1808749728]
@@ -19,6 +26,7 @@ script = ExtResource("1_fhpnn")
 
 [node name="bkg" type="Sprite2D" parent="." unique_id=2123064636]
 position = Vector2(965, 552)
+texture = ExtResource("2_qhxhg")
 
 [node name="nextQ" type="TextureButton" parent="." unique_id=213149958]
 layout_mode = 0
@@ -107,23 +115,9 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/default_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="aChoicebox" unique_id=1890304107]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="optionD" type="TextureButton" parent="aChoicebox/HBoxContainer4" unique_id=788092219]
-layout_mode = 2
-size_flags_vertical = 3
-texture_normal = ExtResource("4_5mdii")
-texture_pressed = ExtResource("5_pcgv1")
-
-[node name="answer4" type="RichTextLabel" parent="aChoicebox/HBoxContainer4" unique_id=1087213952]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/default_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
-
 [node name="missingQBox" type="Sprite2D" parent="." unique_id=1848027258]
 position = Vector2(-765, 334)
+texture = ExtResource("6_fifn0")
 
 [node name="qtext2" type="RichTextLabel" parent="missingQBox" unique_id=459559482]
 offset_left = -393.0
@@ -149,10 +143,11 @@ offset_left = 376.0
 offset_top = -252.0
 offset_right = 496.0
 offset_bottom = -132.0
-texture_normal = ExtResource("6_fifn0")
+texture_normal = ExtResource("8_tu8uk")
 
 [node name="opBKG" type="Sprite2D" parent="." unique_id=862456472]
 position = Vector2(-462, 592)
+texture = ExtResource("9_vqg6e")
 
 [node name="optionsMenu" type="VBoxContainer" parent="opBKG" unique_id=1291336455]
 anchors_preset = 8
@@ -160,10 +155,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -677.0
-offset_top = -644.0
-offset_right = -73.0
-offset_bottom = -134.0
+offset_left = -737.0
+offset_top = -648.0
+offset_right = -11.0
+offset_bottom = -130.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -205,14 +200,19 @@ theme_override_colors/font_color = Color(0.0093103545, 0.0093103545, 0.009310354
 theme_override_font_sizes/font_size = 24
 text = "Large font"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="opBKG/optionsMenu" unique_id=1043518191]
-layout_mode = 2
-
-[node name="saveOpt" type="TextureButton" parent="opBKG/optionsMenu/HBoxContainer" unique_id=1052566121]
+[node name="saveOpt" type="TextureButton" parent="opBKG/optionsMenu" unique_id=1052566121]
 layout_mode = 2
 size_flags_horizontal = 4
+texture_normal = ExtResource("10_7w8ll")
+texture_hover = ExtResource("11_muana")
 
-[node name="cancelOpt" type="TextureButton" parent="opBKG/optionsMenu/HBoxContainer" unique_id=549935767]
+[node name="cancelOpt" type="TextureButton" parent="opBKG/optionsMenu" unique_id=549935767]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("12_b2x2k")
+texture_hover = ExtResource("13_67hp4")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="opBKG/optionsMenu" unique_id=1043518191]
 layout_mode = 2
 
 [node name="quitGame" type="TextureButton" parent="opBKG/optionsMenu" unique_id=744879425]
@@ -244,11 +244,10 @@ offset_bottom = 143.0
 [connection signal="pressed" from="aChoicebox/HBoxContainer/optionA" to="." method="_on_option_a_pressed"]
 [connection signal="pressed" from="aChoicebox/HBoxContainer2/optionB" to="." method="_on_option_b_pressed"]
 [connection signal="pressed" from="aChoicebox/HBoxContainer3/optionC" to="." method="_on_option_c_pressed"]
-[connection signal="pressed" from="aChoicebox/HBoxContainer4/optionD" to="." method="_on_option_d_pressed"]
 [connection signal="pressed" from="missingQBox/TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="toggled" from="opBKG/optionsMenu/largeText" to="." method="_on_large_text_toggled"]
-[connection signal="pressed" from="opBKG/optionsMenu/HBoxContainer/saveOpt" to="." method="_on_save_opt_pressed"]
-[connection signal="pressed" from="opBKG/optionsMenu/HBoxContainer/cancelOpt" to="." method="_on_cancel_opt_pressed"]
+[connection signal="pressed" from="opBKG/optionsMenu/saveOpt" to="." method="_on_save_opt_pressed"]
+[connection signal="pressed" from="opBKG/optionsMenu/cancelOpt" to="." method="_on_cancel_opt_pressed"]
 [connection signal="pressed" from="opBKG/optionsMenu/quitGame" to="." method="_on_quit_game_pressed"]
 [connection signal="pressed" from="opBKG/exitMenu" to="." method="_on_exit_menu_pressed"]
 [connection signal="pressed" from="menuButton" to="." method="_on_menu_button_pressed"]
