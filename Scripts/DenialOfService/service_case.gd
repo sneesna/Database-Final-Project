@@ -2,7 +2,7 @@ extends Control
 
 const CaseQuestions := preload("res://Scripts/case_questions.gd")
 const Lines := preload("res://Scripts/DenialOfService/case_dialogue.gd")
-const PLACEHOLDER := preload("res://Assets/Placeholder/icon.svg")
+const Portraits := preload("res://Scripts/DenialOfService/case_portraits.gd")
 const ROLL := 101
 const SLIP := 102
 const PHOTO := 103
@@ -15,9 +15,11 @@ const CHALLENGES := {
 @export var suspect_phase := false
 @export_group("Player poses")
 ## Leave a slot empty to use the regular bear.
-@export var thinking_pose: Texture2D
-@export var hurt_pose: Texture2D
-@export var objection_pose: Texture2D
+@export var thinking_pose: Texture2D = preload("res://Assets/sprites/player_think.png")
+@export var hurt_pose: Texture2D = preload("res://Assets/sprites/player_hurt.png")
+@export var objection_pose: Texture2D = preload("res://Assets/sprites/player_object.png")
+@export_group("Defense poses")
+@export var defense_objection_pose: Texture2D = preload("res://Assets/sprites/defense_object.png")
 @onready var dialogue = $DialogueBox
 @onready var question_box = $QuestionBox
 @onready var health_label: Label = %Health
@@ -28,6 +30,7 @@ var resolved: Array[int] = []
 func _ready() -> void:
 	Global.gameMode = Global.DENIAL_OF_SERVICE
 	theme = question_box.theme
+	Portraits.apply_to(dialogue)
 	question_box.player_portrait = thinking_pose if thinking_pose != null else dialogue.player_portrait
 	# F6 on this scene starts at the witness if you still need the exhibits.
 	if suspect_phase and not EvidenceInventory.has_item(PHOTO):
@@ -57,7 +60,7 @@ func _witness() -> void:
 		{"lines": Lines.WITNESS_CLOSE},
 	]
 	for stage in stages:
-		if not await _speak(stage.lines, null, stage.get("award", 0)):
+		if not await _speak(stage.lines, {}, stage.get("award", 0)):
 			return
 		if stage.has("question") and not await _question(stage.question):
 			return
@@ -67,7 +70,7 @@ func _witness() -> void:
 func _suspect() -> void:
 	if not await _speak(Lines.SUSPECT_OPEN):
 		return
-	if not await dialogue.start_dialogue("Quest", Lines.TESTIMONY, PLACEHOLDER):
+	if not await dialogue.start_dialogue("Quest", Lines.TESTIMONY):
 		return
 	if not await _speak(Lines.ASK_TO_EXAMINE):
 		return
@@ -76,7 +79,7 @@ func _suspect() -> void:
 		var heading := "Quest  ·  Testimony %d / %d" % [statement + 1, Lines.TESTIMONY.size()]
 		if statement in resolved:
 			heading += "  ·  Resolved"
-		var action: int = await question_box.ask(heading, Lines.TESTIMONY[statement], ["Previous statement", "Object", "Next statement"])
+		var action: int = await question_box.ask(heading, Lines.TESTIMONY[statement], ["Previous statement", "Object", "Next statement"], Portraits.WITNESS)
 		match action:
 			-1: return
 			1: statement = posmod(statement - 1, Lines.TESTIMONY.size())
@@ -103,11 +106,11 @@ func _challenge(statement: int) -> bool:
 		return is_inside_tree()
 	if exhibit != challenge.exhibit:
 		return await _penalty(Lines.WRONG_EXHIBIT)
-	if challenge.exhibit == ROLL and not await _speak(Lines.PRINTER_CHALLENGE):
+	if challenge.exhibit == ROLL and not await _speak(Lines.PRINTER_CHALLENGE, {"Wrong": defense_objection_pose}):
 		return false
 	if not await _question(challenge.question):
 		return false
-	if not await _speak(challenge.objection, objection_pose):
+	if not await _speak(challenge.objection, {"You": objection_pose}):
 		return false
 	resolved.append(statement)
 	return true
@@ -152,15 +155,15 @@ func _penalty(feedback: String) -> bool:
 	return true
 
 
-func _speak(lines: Array, player_pose: Texture2D = null, exhibit: int = 0) -> bool:
+func _speak(lines: Array, poses: Dictionary = {}, exhibit: int = 0) -> bool:
 	for index in lines.size():
 		var line: Array = lines[index]
 		# On the last line, the judge accepts the exhibit.
 		if exhibit != 0 and index == lines.size() - 1:
 			EvidenceInventory.award(exhibit)
-		var portrait: Texture2D = PLACEHOLDER
-		if line[0] == "You":
-			portrait = thinking_pose if line[1].begins_with("(") else player_pose
+		var portrait: Texture2D = poses.get(line[0])
+		if line[0] == "You" and line[1].begins_with("("):
+			portrait = thinking_pose
 		if not await dialogue.start_dialogue(line[0], [line[1]], portrait):
 			return false
 	return true

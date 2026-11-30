@@ -4,6 +4,8 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if Global.gameMode == Global.DENIAL_OF_SERVICE:
+		preload("res://Scripts/DenialOfService/case_portraits.gd").apply_to(dialogue)
 	win_script()
 
 

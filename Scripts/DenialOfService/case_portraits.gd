@@ -1,0 +1,12 @@
+extends RefCounted
+
+const WITNESS := preload("res://Assets/sprites/witness.png")
+
+static func apply_to(dialogue) -> void:
+	dialogue.player_portrait = preload("res://Assets/sprites/player_def.png")
+	dialogue.speaker_portraits.assign({
+		"Judge": preload("res://Assets/sprites/judge.png"),
+		"Wrong": preload("res://Assets/sprites/defense_def.png"),
+		"Waites": WITNESS,
+		"Quest": WITNESS,
+	})

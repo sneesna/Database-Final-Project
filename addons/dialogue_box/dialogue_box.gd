@@ -36,6 +36,8 @@ const FONT_SIZE_VARIANTS = ["normal_font_size", "bold_font_size", "italics_font_
 @export var char_image: Texture2D = PLAYER_PORTRAIT
 ## Default for "You". Pass a texture to start_dialogue to use a pose for one line.
 @export var player_portrait: Texture2D = PLAYER_PORTRAIT
+## Optional default pictures, keyed by the name on the dialogue box.
+@export var speaker_portraits: Dictionary[String, Texture2D] = {}
 @export var auto_start = true
 # Set this to 0 to show all the text at once.
 @export_range(0.0, 200.0, 1.0) var characters_per_second = 25.0
@@ -373,8 +375,8 @@ func _queue_dialogue(dialogue: Dialogue, new_name: String, new_lines: Array, new
 	for line in new_lines:
 		dialogue.lines.append(str(line))
 	dialogue.portrait = new_image
-	if new_image == null and new_name.nocasecmp_to("You") == 0:
-		dialogue.portrait = player_portrait
+	if new_image == null and not new_name.is_empty():
+		dialogue.portrait = player_portrait if new_name.nocasecmp_to("You") == 0 else speaker_portraits.get(new_name)
 	_pending.append(dialogue)
 	if is_node_ready():
 		if is_active:

@@ -12,7 +12,7 @@ func _ready() -> void:
 	await $DialogueBox.start_dialogue("Waites", ["Paige Waites, I am the record keeper at Data Corp."])
 ```
 
-Pass your portrait texture as the third argument. **You** gets the gray bear by default. For other speakers, leaving out the picture clears the previous one. Leave the name blank to hide the nameplate.
+Set **Player Portrait** for `You`. For everyone else, put the name you use in the script (like `Waites`) and their picture in **Speaker Portraits**. Pass a texture as the third argument when you want a different pose for one line. A speaker with no picture gets an empty portrait slot. Leave the name blank to hide the nameplate.
 
 Calls play in order. Use `await` when something needs to happen on a particular line, like giving the player an exhibit after the judge accepts it. A finished call returns `true`. A cancelled one returns `false`.
 
@@ -65,7 +65,7 @@ SQL uses Dayton Attaquer and DoS uses Reed Quest. Access currently plays the SQL
 
 `Global.health` is the player's HP. `Global.questionsAns` counts attempts in DoS, including retries. The question box just returns a choice, so each case decides when to count an attempt or take HP. The game start resets HP, attempts, and evidence once. The witness and suspect scenes share that state.
 
-To go straight to DoS, open `Scenes/Denial of Service/witness_game.tscn` and press **F6**. To add the new bear poses later, open `service_case.tscn` in that folder, select the root node, and drop the pictures into **Player poses**. An empty slot uses the regular bear.
+To go straight to DoS, open `Scenes/Denial of Service/witness_game.tscn` and press **F6**. The cast is in `Scripts/DenialOfService/case_portraits.gd`. To swap a special pose, open `service_case.tscn`, select the root node, and drop the picture into **Player poses** or **Defense poses**.
 
 ## Clicking through
 
