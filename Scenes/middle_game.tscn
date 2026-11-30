@@ -7,6 +7,7 @@
 script = ExtResource("1_0kvtb")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1566054944]
+visible = false
 offset_left = 552.0
 offset_top = 180.0
 offset_right = 1586.0

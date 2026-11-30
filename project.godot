@@ -29,6 +29,7 @@ EvidenceInventory="*res://Scripts/Inventory/evidence_inventory.gd"
 
 [dialogic]
 
+portraits/default_portrait="res://addons/dialogic/styles/court_portrait.tscn"
 directories/dch_directory={
 "judge": "res://Timelines/judge.dch",
 "pheonix_wrong": "res://Timelines/pheonix_wrong.dch",
@@ -37,6 +38,8 @@ directories/dch_directory={
 "you": "res://Timelines/you.dch"
 }
 directories/dtl_directory={
+"dos_middle": "res://Timelines/DenialOfService/dos_middle.dtl",
+"dos_start": "res://Timelines/DenialOfService/dos_start.dtl",
 "end": "res://Timelines/end.dtl",
 "middle": "res://Timelines/middle.dtl",
 "sql_inj_sus": "res://Timelines/sql_inj_sus.dtl",

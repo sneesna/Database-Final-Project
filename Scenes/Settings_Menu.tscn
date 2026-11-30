@@ -2,7 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://davcj2bflccuv" path="res://Assets/Placeholder/black-bg.png" id="1_c2hp5"]
 [ext_resource type="Script" uid="uid://dd5bcfc1x0dts" path="res://Scripts/settings_menu.gd" id="1_e0xh6"]
-[ext_resource type="Texture2D" uid="uid://b2wmuselgd4j3" path="res://Assets/Placeholder/button.png" id="2_e0xh6"]
+[ext_resource type="Texture2D" uid="uid://b3rk07kaf1d6f" path="res://Assets/save_button.png" id="3_0r1va"]
+[ext_resource type="Texture2D" uid="uid://btbfsktwvnbwm" path="res://Assets/save_button_hov.png" id="4_3nbm8"]
+[ext_resource type="Texture2D" uid="uid://xv14fgk8fiht" path="res://Assets/cancel_button.png" id="5_4i1ur"]
+[ext_resource type="Texture2D" uid="uid://dug0ej233ixnb" path="res://Assets/cancel_button_hov.png" id="6_w1cow"]
+[ext_resource type="Texture2D" uid="uid://dfq17iphafwfs" path="res://Assets/arrow.png" id="7_j7xwg"]
+[ext_resource type="Texture2D" uid="uid://dpg0cn0p7q7cx" path="res://Assets/arrow_hov.png" id="8_hls5w"]
 
 [node name="Control" type="Control" unique_id=222101917]
 layout_mode = 3
@@ -62,27 +67,30 @@ text = "Blips"
 
 [node name="saveSettingsBtn" type="TextureButton" parent="." unique_id=1884125797]
 layout_mode = 0
-offset_left = 1042.0
-offset_top = 650.0
-offset_right = 1362.0
-offset_bottom = 830.0
-texture_normal = ExtResource("2_e0xh6")
+offset_left = 1012.0
+offset_top = 666.0
+offset_right = 1610.0
+offset_bottom = 846.0
+texture_normal = ExtResource("3_0r1va")
+texture_hover = ExtResource("4_3nbm8")
 
 [node name="cancelSettingsBtn" type="TextureButton" parent="." unique_id=331738799]
 layout_mode = 0
-offset_left = 576.0
-offset_top = 650.0
-offset_right = 896.0
-offset_bottom = 830.0
-texture_normal = ExtResource("2_e0xh6")
+offset_left = 360.0
+offset_top = 666.0
+offset_right = 958.0
+offset_bottom = 809.0
+texture_normal = ExtResource("5_4i1ur")
+texture_hover = ExtResource("6_w1cow")
 
 [node name="backBtn" type="TextureButton" parent="." unique_id=1958814663]
 layout_mode = 0
 offset_left = 34.0
 offset_top = 31.0
-offset_right = 354.0
-offset_bottom = 211.0
-texture_normal = ExtResource("2_e0xh6")
+offset_right = 166.0
+offset_bottom = 163.0
+texture_normal = ExtResource("7_j7xwg")
+texture_hover = ExtResource("8_hls5w")
 
 [connection signal="toggled" from="dysFont" to="." method="_on_dys_font_toggled"]
 [connection signal="toggled" from="bgMusic" to="." method="_on_bg_music_toggled"]

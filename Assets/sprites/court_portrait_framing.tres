@@ -1,0 +1,26 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://addons/dialogue_box/portrait_framing.gd" id="1_framing"]
+[ext_resource type="Texture2D" path="res://Assets/sprites/player_def.png" id="2_player"]
+[ext_resource type="Texture2D" path="res://Assets/sprites/player_hurt.png" id="3_hurt"]
+[ext_resource type="Texture2D" path="res://Assets/sprites/player_object.png" id="4_object"]
+[ext_resource type="Texture2D" path="res://Assets/sprites/player_think.png" id="5_think"]
+[ext_resource type="Texture2D" path="res://Assets/sprites/defense_def.png" id="6_defense"]
+[ext_resource type="Texture2D" path="res://Assets/sprites/defense_object.png" id="7_defense_object"]
+[ext_resource type="Texture2D" path="res://Assets/sprites/judge.png" id="8_judge"]
+[ext_resource type="Texture2D" path="res://Assets/sprites/witness.png" id="9_witness"]
+[ext_resource type="Texture2D" path="res://Assets/sprites/suspect.png" id="10_suspect"]
+
+[resource]
+script = ExtResource("1_framing")
+eyes = Dictionary[Texture2D, Vector2]({
+ExtResource("2_player"): Vector2(259, 318),
+ExtResource("3_hurt"): Vector2(284, 273),
+ExtResource("4_object"): Vector2(271, 266),
+ExtResource("5_think"): Vector2(274, 299),
+ExtResource("6_defense"): Vector2(303, 244),
+ExtResource("7_defense_object"): Vector2(330, 254),
+ExtResource("8_judge"): Vector2(508, 253),
+ExtResource("9_witness"): Vector2(249, 499),
+ExtResource("10_suspect"): Vector2(230, 296)
+})

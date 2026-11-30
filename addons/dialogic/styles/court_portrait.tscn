@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/dialogic/Modules/Character/default_portrait.tscn" id="1_portrait"]
+[ext_resource type="Script" path="res://addons/dialogic/styles/court_portrait.gd" id="2_framing"]
+
+[node name="CourtPortrait" instance=ExtResource("1_portrait")]
+script = ExtResource("2_framing")

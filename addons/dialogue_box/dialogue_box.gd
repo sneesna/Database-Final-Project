@@ -24,6 +24,7 @@ class Dialogue:
 
 const UI_SCENE = preload("res://addons/dialogue_box/dialogue_box_ui.tscn")
 const PLAYER_PORTRAIT := preload("res://addons/dialogue_box/assets/character_placeholder.png")
+const PortraitFraming := preload("res://addons/dialogue_box/portrait_framing.gd")
 const FONT_VARIANTS = ["normal_font", "bold_font", "italics_font", "bold_italics_font", "mono_font"]
 const FONT_SIZE_VARIANTS = ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size", "mono_font_size"]
 
@@ -38,6 +39,7 @@ const FONT_SIZE_VARIANTS = ["normal_font_size", "bold_font_size", "italics_font_
 @export var player_portrait: Texture2D = PLAYER_PORTRAIT
 ## Optional default pictures, keyed by the name on the dialogue box.
 @export var speaker_portraits: Dictionary[String, Texture2D] = {}
+@export var portrait_framing: PortraitFraming
 @export var auto_start = true
 # Set this to 0 to show all the text at once.
 @export_range(0.0, 200.0, 1.0) var characters_per_second = 25.0
@@ -188,7 +190,6 @@ func _process(delta: float) -> void:
 	# a little squish and tilt while the text is appearing
 	_talk_time += delta * 10.0
 	var squish = sin(_talk_time) * talk_squish
-	_portrait.pivot_offset = Vector2(_portrait.size.x / 2.0, _portrait.size.y)
 	_portrait.scale = Vector2(1.0 + squish, 1.0 - squish)
 	_portrait.rotation_degrees = sin(_talk_time * 0.5) * talk_rotation
 
@@ -203,8 +204,11 @@ func _reset_portrait() -> void:
 func _set_portrait(texture: Texture2D) -> void:
 	_portrait.texture = texture
 	_portrait.visible = texture != null
-	if texture == null or _portrait_bounds.has(texture):
-		return
+
+
+func _bounds_for(texture: Texture2D) -> Rect2:
+	if _portrait_bounds.has(texture):
+		return _portrait_bounds[texture]
 	# A pose can have transparent padding around the character.
 	var bounds := Rect2(Vector2.ZERO, texture.get_size())
 	var image := texture.get_image()
@@ -213,6 +217,7 @@ func _set_portrait(texture: Texture2D) -> void:
 		if ink.has_area():
 			bounds = Rect2(ink)
 	_portrait_bounds[texture] = bounds
+	return bounds
 
 
 func _build_ui() -> void:
@@ -273,8 +278,7 @@ func _update_layout() -> void:
 	_content.add_theme_constant_override("margin_top", vertical_inset)
 	_content.add_theme_constant_override("margin_bottom", vertical_inset)
 
-	var portrait_width := minf(size.x * 0.28, size.y * 0.50)
-	var portrait_center := roundf(size.x * 0.165)
+	var portrait_center := portrait_framing.speaker_center(size) if portrait_framing else roundf(size.x * 0.165)
 	var font := _name_label.get_theme_font("font")
 	var name_width := font.get_string_size(_name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _name_label.get_theme_font_size("font_size")).x
 	var name_padding := _name_box.get_theme_stylebox("panel").get_minimum_size().x
@@ -284,8 +288,15 @@ func _update_layout() -> void:
 
 	var panel_top := size.y - bottom - panel_height
 	_portrait_clip.size = Vector2(size.x, panel_top)
-	if _portrait.texture != null:
-		var bounds: Rect2 = _portrait_bounds[_portrait.texture]
+	if portrait_framing and portrait_framing.eyes.has(_portrait.texture):
+		var art_scale := portrait_framing.scale_for(size)
+		var eye := portrait_framing.eyes[_portrait.texture] * art_scale
+		_portrait.size = _portrait.texture.get_size() * art_scale
+		_portrait.position = (Vector2(portrait_center, portrait_framing.eye_height(size)) - eye).round()
+		_portrait.pivot_offset = eye
+	elif _portrait.texture != null:
+		var bounds := _bounds_for(_portrait.texture)
+		var portrait_width := minf(size.x * 0.28, size.y * 0.50)
 		var portrait_top := roundf(size.y * 0.28)
 		var scale_factor := minf(portrait_width / bounds.size.x, (size.y - portrait_top - bottom) / bounds.size.y)
 		_portrait.size = _portrait.texture.get_size() * scale_factor
