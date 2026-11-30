@@ -13,7 +13,6 @@ func _ready() -> void:
 	await lose_script()
 	await fade_out()
 
-
 func fade_in() -> void:
 	black_fade.modulate.a = 1.0
 	var tween = create_tween()
