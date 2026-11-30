@@ -15,17 +15,13 @@ func _ready() -> void:
 	
 	score_set(score)
 	
-	# For user id, put score into scores table in account db
-	# Open the database
-	account_db.open_db()
-	var this_q = "INSERT INTO scores ('UserID', 'Score') VALUES (" + Global.UserID + ", " + score + ");"
-	account_db.query(this_q)
-	account_db.close()
-	
-	
-	
-	pass # Replace with function body.
-
+	if Global.userID != 0:
+		# For user id, put score into scores table in account db
+		# Open the database
+		account_db.open_db()
+		var this_q = "INSERT INTO scores ('UserID', 'Score') VALUES (" + Global.UserID + ", " + score + ");"
+		account_db.query(this_q)
+		account_db.close()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -34,6 +30,5 @@ func _process(delta: float) -> void:
 func score_set(score: float):
 	$scoreLabel.text = "%:.2f%%" % score
 
-
 func _on_back_button_pressed() -> void:
-	pass # Replace with function body.
+	get_tree().change_scene_to_file("res://Scenes/Main_Menu.tscn")
