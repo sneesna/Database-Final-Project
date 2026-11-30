@@ -229,7 +229,7 @@ func checkAllAnswers() -> void:
 			SubmitToLeaderboard()
 		
 		# Continue to results
-		get_tree().change_scene_to_file("res://Results_Screen.tscn")
+		get_tree().change_scene_to_file("res://Scenes/Results.tscn")
 	
 	# You have not answered all questions. Popup
 	else:
