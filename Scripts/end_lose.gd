@@ -1,4 +1,6 @@
-extends Node2D
+extends Control
+
+const Stage := preload("res://Scripts/court_stage.gd")
 
 @onready var dialogue = $Control/DialogueBox
 @onready var black_fade = $Control/Fade
@@ -8,6 +10,7 @@ func _ready() -> void:
 	Music.play_track("loss")
 	if Global.gameMode == Global.DENIAL_OF_SERVICE:
 		preload("res://Scripts/DenialOfService/case_portraits.gd").apply_to(dialogue)
+	Stage.attach(self, dialogue, Stage.Shot.COURT, Global.defendant_name)
 	$RichTextLabel.hide()
 	await fade_in()
 	#pass # Replace with function body.

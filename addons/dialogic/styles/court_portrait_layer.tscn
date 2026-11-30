@@ -7,7 +7,7 @@
 [node name="Portraits" parent="." index="0"]
 editor_description = "Clip portraits at the bottom edge of the dialogue box."
 clip_contents = true
-offset_bottom = -15.0
+anchor_bottom = 0.9861111
 
 [node name="DialogicNode_PortraitContainer1" parent="Portraits" index="0"]
 anchor_right = 0.3

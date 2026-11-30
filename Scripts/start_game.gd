@@ -42,12 +42,6 @@ func _ready() -> void:
 	# Initialize inventory
 	EvidenceInventory.begin_case()
 	
-	#temp
-	Global.gameMode = 2
-	
-	print("Game mode: ", Global.gameMode)
-	# should contain briefing and autopsy as dummies
-	
 	Global.gameMode = randi_range(1, 3)
 	if Global.gameMode == Global.DENIAL_OF_SERVICE:
 		Dialogic.start("res://Timelines/DenialOfService/dos_start.dtl")
@@ -58,11 +52,7 @@ func _ready() -> void:
 	if Global.gameMode == 1:
 		EvidenceInventory.award(8)
 		EvidenceInventory.award(7)
-		get_tree().change_scene_to_file("res://Scenes/Access Control/witness_game.tscn")
-	if Global.gameMode == 2:
-		get_tree().change_scene_to_file("res://Scenes/Access Control/witness_game.tscn")
-	if Global.gameMode == 3:
-		get_tree().change_scene_to_file("res://Scenes/Access Control/witness_game.tscn")
+	get_tree().change_scene_to_file(Global.case_scene_path("witness_game"))
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

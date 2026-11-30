@@ -4,7 +4,11 @@
 [ext_resource type="PackedScene" path="res://addons/dialogue_box/dialogue_box.tscn" id="1_owo88"]
 [ext_resource type="PackedScene" path="res://Scenes/Inventory/court_record.tscn" id="record"]
 
-[node name="EndLose" type="Node2D" unique_id=839867407]
+[node name="EndLose" type="Control" unique_id=839867407]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 script = ExtResource("1_1ovk3")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1614359023]
@@ -17,15 +21,17 @@ text = "L, you suck lowkey. You're making the project, how did you lose?"
 
 [node name="Control" type="Control" parent="." unique_id=1663378183]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 
 [node name="Fade" type="ColorRect" parent="Control" unique_id=353320558]
 z_index = 10
-layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 

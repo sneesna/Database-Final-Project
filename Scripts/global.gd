@@ -27,7 +27,6 @@ const DEFAULT_DEFENDANT := "Dayton Attaquer"
 const CASES := {
 	1: {"folder": "SQL Injection", "defendant": DEFAULT_DEFENDANT, "table": "injection"},
 	DENIAL_OF_SERVICE: {"folder": "Denial of Service", "defendant": "Reed Quest", "table": "service"},
-	# Access still plays the Attaquer testimony. Swap in its own name when ready.
 	3: {"folder": "Access Control", "defendant": DEFAULT_DEFENDANT, "table": "access"},
 }
 var gameMode = 1

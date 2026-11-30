@@ -3,6 +3,7 @@ extends Control
 const CaseQuestions := preload("res://Scripts/case_questions.gd")
 const Lines := preload("res://Scripts/DenialOfService/case_dialogue.gd")
 const Portraits := preload("res://Scripts/DenialOfService/case_portraits.gd")
+const Stage := preload("res://Scripts/court_stage.gd")
 const ROLL := 101
 const SLIP := 102
 const PHOTO := 103
@@ -32,6 +33,7 @@ func _ready() -> void:
 	Global.gameMode = Global.DENIAL_OF_SERVICE
 	theme = question_box.theme
 	Portraits.apply_to(dialogue)
+	Stage.attach(self, dialogue, Stage.Shot.SUSPECT if suspect_phase else Stage.Shot.WITNESS)
 	question_box.portrait_framing = dialogue.portrait_framing
 	question_box.player_portrait = thinking_pose if thinking_pose != null else dialogue.player_portrait
 	# F6 on this scene starts at the witness if you still need the exhibits.

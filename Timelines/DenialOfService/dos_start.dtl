@@ -1,4 +1,6 @@
 [background arg="res://Assets/courtroom_bg.png" fade="0.0"]
 join judge center
+join pheonix_wrong leftmost
+join you rightmost
 judge: Today's court is now in session for the trial of {Global.defendant_name}.
 judge: Let's begin, you may call your witness.

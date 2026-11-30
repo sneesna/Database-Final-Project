@@ -1,5 +1,7 @@
 extends Control
 
+const Stage := preload("res://Scripts/court_stage.gd")
+
 const CaseQuestions := preload("res://Scripts/case_questions.gd")
 const Lines := preload("res://Scripts/AccessControl/case_dialogue.gd")
 const Portraits := preload("res://Scripts/DenialOfService/case_portraits.gd")
@@ -32,6 +34,7 @@ func _ready() -> void:
 
 	theme = question_box.theme
 	Portraits.apply_to(dialogue)
+	Stage.attach(self, dialogue, Stage.Shot.SUSPECT if suspect_phase else Stage.Shot.WITNESS, "Attaquer")
 	question_box.portrait_framing = dialogue.portrait_framing
 	question_box.player_portrait = thinking_pose if thinking_pose != null else dialogue.player_portrait
 

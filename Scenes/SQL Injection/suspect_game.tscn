@@ -13,11 +13,14 @@ script = ExtResource("1_pydmd")
 
 [node name="CourtRecord" parent="." unique_id=1420931549 instance=ExtResource("record")]
 
-[node name="dialogueBackground" type="Sprite2D" parent="." unique_id=78144380]
+[node name="Testimony" type="Node2D" parent="."]
+visible = false
+
+[node name="dialogueBackground" type="Sprite2D" parent="Testimony" unique_id=78144380]
 position = Vector2(968, 892)
 texture = ExtResource("3_x6kia")
 
-[node name="dialogueText" type="RichTextLabel" parent="." unique_id=634002357]
+[node name="dialogueText" type="RichTextLabel" parent="Testimony" unique_id=634002357]
 offset_left = 482.0
 offset_top = 786.0
 offset_right = 1456.0
@@ -25,9 +28,9 @@ offset_bottom = 995.0
 theme = SubResource("Theme_mvmpw")
 theme_override_colors/default_color = Color(0.23921569, 0.16862746, 0.078431375, 1)
 theme_override_font_sizes/normal_font_size = 28
-text = "TEXT"
+scroll_active = false
 
-[node name="backButton" type="TextureButton" parent="." unique_id=1878463763]
+[node name="backButton" type="TextureButton" parent="Testimony" unique_id=1878463763]
 offset_left = 259.0
 offset_top = 830.0
 offset_right = 391.0
@@ -35,7 +38,7 @@ offset_bottom = 962.0
 texture_normal = ExtResource("4_k7y7o")
 texture_hover = ExtResource("5_snjp6")
 
-[node name="nextButton" type="TextureButton" parent="." unique_id=1312515926]
+[node name="nextButton" type="TextureButton" parent="Testimony" unique_id=1312515926]
 offset_left = 1547.0
 offset_top = 827.0
 offset_right = 1679.0
@@ -44,5 +47,14 @@ texture_normal = ExtResource("4_k7y7o")
 texture_hover = ExtResource("5_snjp6")
 flip_h = true
 
-[connection signal="pressed" from="backButton" to="." method="_on_back_button_pressed"]
-[connection signal="pressed" from="nextButton" to="." method="_on_next_button_pressed"]
+[node name="Object" type="Button" parent="Testimony"]
+offset_left = 846.0
+offset_top = 948.0
+offset_right = 1090.0
+offset_bottom = 1003.0
+theme_override_font_sizes/font_size = 28
+text = "Object (Space)"
+
+[connection signal="pressed" from="Testimony/Object" to="." method="_object_to_statement"]
+[connection signal="pressed" from="Testimony/backButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Testimony/nextButton" to="." method="_on_next_button_pressed"]

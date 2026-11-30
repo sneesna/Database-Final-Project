@@ -1,22 +1,23 @@
+label question
 you: (Right, the logs! Why might these logs still make Mr. Attaquer suspicious?)
-- When code and data are mixed without proper checks on the server side, user-submitted code can manipulate one database query into a completely different query.
+- {Sql_Injection.Suspect.a1}
 	you: (Yes, that’s right! Without the proper checks, a user can enter data that changes the query it’s in!)
 	you: (The attacker could have entered their own query, and commented out the real query at the end!)
 	set {Global.questionsAns} += 1.0
-- Any strange words the user inputs can hurt the database.
+- {Sql_Injection.Suspect.a2}
 	you: (Oof! No, that’s not it… But I think I was on the right track!)
 	set {health} -= 1.0
 	set {Global.questionsAns} += 1.0
 	if {health} == 0.0:
 		[end_timeline]
-	jump 
-- The database executes whatever the user inputs as its own database query, and this can hurt the database.
+	jump question
+- {Sql_Injection.Suspect.a3}
 	you: (Oof! No, that’s not it… But I think I was on the right track!)
 	set {health} -= 1.0
 	set {Global.questionsAns} += 1.0
 	if {health} == 0.0:
 		[end_timeline]
-	jump 
+	jump question
 you: OBJECTION!
 you: What’s with the strange titles? According to the witness, you used many terms that the witness uses when working with Mr. Database himself!
 suspect1: ..!

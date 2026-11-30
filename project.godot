@@ -26,6 +26,7 @@ Music="*uid://b5rsf011uw8js"
 Sfx="*uid://cyhrujvgwwofd"
 Dialogic="*uid://ds2q0uclmolvu"
 EvidenceInventory="*res://Scripts/Inventory/evidence_inventory.gd"
+CourtBackdrop="*res://Scripts/court_backdrop.gd"
 
 [dialogic]
 

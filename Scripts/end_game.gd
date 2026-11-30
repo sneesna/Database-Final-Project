@@ -1,4 +1,6 @@
-extends Node2D
+extends Control
+
+const Stage := preload("res://Scripts/court_stage.gd")
 
 @onready var dialogue = $Control/DialogueBox
 
@@ -7,6 +9,7 @@ func _ready() -> void:
 	Music.play_track("victory")
 	if Global.gameMode == Global.DENIAL_OF_SERVICE:
 		preload("res://Scripts/DenialOfService/case_portraits.gd").apply_to(dialogue)
+	Stage.attach(self, dialogue, Stage.Shot.COURT, Global.defendant_name)
 	win_script()
 
 
@@ -18,16 +21,18 @@ func win_script() -> void:
 	$RichTextLabel.hide()
 	var defendant := Global.defendant_name
 	if Global.gameMode == 1:
-		await dialogue.start_dialogue(defendant, [
+		if not await dialogue.start_dialogue(defendant, [
 			"Grrk! You… pesky Prosecutor!",
 			"FINE! I did it!",
 			"I killed Mr. Database!! It was ME!"
-		])
-	await dialogue.start_dialogue("Judge", [
+		]):
+			return
+	if not await dialogue.start_dialogue("Judge", [
 		"… Well, that settles it! %s really is…" % defendant,
 		"GUILTY!",
 		"Order! Order in the court!"
-	])
+	]):
+		return
 
 	var closing := ["(Wow, it really is over. I can’t believe I won my first ever case!)"]
 	if Global.gameMode == 1:
@@ -39,7 +44,8 @@ func win_script() -> void:
 		"(Maybe I’ll learn more if I try again…)",
 		"(But for now, I’m ready to wrap up this case!)"
 	])
-	await dialogue.start_dialogue("You", closing)
+	if not await dialogue.start_dialogue("You", closing):
+		return
 	
 	get_tree().change_scene_to_file("res://Scenes/Main_Menu.tscn")
 	

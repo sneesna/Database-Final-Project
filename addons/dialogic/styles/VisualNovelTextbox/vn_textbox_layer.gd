@@ -153,14 +153,24 @@ func _apply_box_settings() -> void:
 	if ResourceLoader.exists(box_panel):
 		dialog_text_panel.add_theme_stylebox_override(&'panel', load(box_panel) as StyleBox)
 
-	#if box_color_use_global:
-	#	dialog_text_panel.self_modulate = get_global_setting(&'bg_color', box_color_custom)
-	#else:
-	#	dialog_text_panel.self_modulate = box_color_custom
+	if box_color_use_global:
+		dialog_text_panel.self_modulate = get_global_setting(&'bg_color', box_color_custom)
+	else:
+		dialog_text_panel.self_modulate = box_color_custom
 
+	var viewport := get_viewport()
+	if not viewport.size_changed.is_connected(_size_textbox):
+		viewport.size_changed.connect(_size_textbox)
+	_size_textbox()
+
+
+func _size_textbox() -> void:
+	# Leave space for the lawyers at the sides when the window is narrower.
+	var width := get_viewport().get_visible_rect().size.x
+	var panel_size := Vector2(minf(box_size.x, width * 0.46), box_size.y)
 	var sizer: Control = %Sizer
-	sizer.size = box_size
-	sizer.position = box_size * Vector2(-0.5, -1)+Vector2(0, -box_margin_bottom)
+	sizer.size = panel_size
+	sizer.position = panel_size * Vector2(-0.5, -1) + Vector2(0, -box_margin_bottom)
 
 
 ## Applies box animations settings to the scene.

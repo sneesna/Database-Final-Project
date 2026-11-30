@@ -1,23 +1,24 @@
 you: (He’s lying! There is evidence, and it lies in this record we got at the time of death!)
 you: (Wait a minute…)
+label question
 you: (Testing the names of tables, inputting important keywords as data to databases, and deleting records? Doesn’t this sound like…?)
-- SQL Injection
+- {Sql_Injection.Suspect.a2}
 	you: (That’s right! The attacker must have used SQL Injection to murder the database!)
 	set {Global.questionsAns} += 1.0
-- Denial of Service attack
+- {Sql_Injection.Suspect.a1}
 	you: (Oof! No, that’s not it… But I think I was on the right track!)
 	set {health} -= 1.0
 	set {Global.questionsAns} += 1.0
 	if {health} == 0.0:
 		[end_timeline]
-	jump 
-- Access Control abuse
+	jump question
+- {Sql_Injection.Suspect.a3}
 	you: (Oof! No, that’s not it… But I think I was on the right track!)
 	set {health} -= 1.0
 	set {Global.questionsAns} += 1.0
 	if {health} == 0.0:
 		[end_timeline]
-	jump 
+	jump question
 you: OBJECTION!
 you: Actually, user input CAN affect a database. And you would know, wouldn’t you, Mr. Attaquer?
 suspect1: What?! What do you mean?

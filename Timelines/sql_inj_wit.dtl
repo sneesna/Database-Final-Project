@@ -30,18 +30,18 @@ label question2
 you: {Sql_Injection.Witness.q2}
 - {Sql_Injection.Witness.a21}
 	you: (Oof! While this is definitely true and serious, it couldn’t have murdered Mr. Database on its own!)
-	jump question2
 	set {health} -= 1.0
 	set {Global.questionsAns} += 1.0
 	if {health} == 0.0:
 		[end_timeline]
+	jump question2
 - {Sql_Injection.Witness.a22}
 	you: (Oof! Though this could be the case, the damage seems to be more serious…)
-	jump question2
 	set {health} -= 1.0
 	set {Global.questionsAns} += 1.0
 	if {health} == 0.0:
 		[end_timeline]
+	jump question2
 - {Sql_Injection.Witness.a23}
 	you: (Yes, this must be it! It’s possible that the strange log mass-deleted records in many tables permanently, damaging the integrity of Mr. Database and resulting in his death.)\
 	(And the culprit…)

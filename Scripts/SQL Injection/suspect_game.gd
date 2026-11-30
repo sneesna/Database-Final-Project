@@ -1,8 +1,14 @@
 extends Node2D
 
+const Stage := preload("res://Scripts/court_stage.gd")
+const CHALLENGES := {
+	1: {"exhibit": 5, "question": 3},
+	2: {"exhibit": 6, "question": 4},
+	5: {"exhibit": 7, "question": 5},
+}
+
 var questions_db
 
-var eval_length = 6
 var cur_slide = 0
 var correct = 0
 
@@ -25,131 +31,91 @@ func _ready() -> void:
 	Music.play_track("confrontation")
 	questions_db = SQLite.new()
 	questions_db.path = "res://Databases/questions.db"
-	
+	questions_db.read_only = true
+	Stage.attach(self, null, Stage.Shot.SUSPECT, "Attaquer")
+	_fit_testimony()
+	get_viewport().size_changed.connect(_fit_testimony)
 	Dialogic.start("sql_inj_sus")
-	
 	await Dialogic.timeline_ended
-	
-	# CROSS EVAL !! Show them
 	updateText()
-	$dialogueBackground.visible = true
-	$dialogueText.visible = true
-	$backButton.visible = true
-	$nextButton.visible = true
-	
-	# Flicking through them: Done
-	# Be able to object! (SPACE)
+	$Testimony.show()
+
+
+func _fit_testimony() -> void:
+	var screen := get_viewport_rect().size
+	var layout := Vector2(1920, 1080)
+	var zoom := minf(screen.x / layout.x, screen.y / layout.y)
+	$Testimony.scale = Vector2.ONE * zoom
+	$Testimony.position = (screen - layout * zoom) * 0.5
+
 
 func _on_back_button_pressed() -> void:
-	if answering == true:
-		return
-	
-	# Check if you are on the first text
-	if cur_slide == 0:
-		pass
-		# You cannot go back if you are on the first text
-	else:
-		# Go back a text and update the email information to reflect the previous text
-		cur_slide = cur_slide - 1
+	if not answering and cur_slide > 0:
+		cur_slide -= 1
 		updateText()
+
 
 func _on_next_button_pressed() -> void:
-	if answering == true:
-		return
-	
-	# Check if you are on the last text
-	if cur_slide == eval_length-1:
-		pass
-		# Cannot go back on the last text
-	else:
-		# Go forward a text and update the email information to reflect the next text
-		cur_slide = cur_slide + 1
+	if not answering and cur_slide < text.size() - 1:
+		cur_slide += 1
 		updateText()
 
-func updateText():
-	$dialogueText.text = text[cur_slide]
 
-# If you pressed space, OBJECTION!
-func _input(event):
-	if answering == true:
+func updateText() -> void:
+	$Testimony/dialogueText.text = text[cur_slide]
+	$Testimony/backButton.disabled = cur_slide == 0
+	$Testimony/nextButton.disabled = cur_slide == text.size() - 1
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.keycode == KEY_SPACE and event.pressed and not event.echo and $Testimony.visible:
+		get_viewport().set_input_as_handled()
+		_object_to_statement()
+
+
+func _object_to_statement() -> void:
+	if answering or not $Testimony.visible:
 		return
-	
-	if event is InputEventKey and event.pressed:
-		if event.keycode == KEY_SPACE:
-			# Check: is it 0, 1 or 2?
-			if ans[cur_slide] == 0:
-				# Nothing suspicious
-				Dialogic.start("sql_inj_sus_txt")
-			if ans[cur_slide] == 1:
-				ans[cur_slide] = 2
-				answering = true
-				var right_evidence = false
-				# Select evidence
-				
-				while right_evidence == false:
-					var exhibit := await EvidenceInventory.prompt_for_evidence()
-					if (cur_slide == 1 && exhibit == 5):
-						right_evidence = true
-					else:
-						if (cur_slide == 2 && exhibit == 6):
-							right_evidence = true
-						else:
-							if (cur_slide == 5 && exhibit == 7):
-								right_evidence = true
-							else:
-								# You're wrong
-								Dialogic.start("sql_inj_sus_evi")
-								await Dialogic.timeline_ended
-								Global.health = Dialogic.VAR.health
-								if Global.health <= 0:
-									get_tree().change_scene_to_file("res://Scenes/end_lose.tscn")
-				
-				# CAN'T BE DONE YET skip for now
-				# Answer question
-				answerQuestion()
-				# OBJECTION!
-				if cur_id == 3:
-					Dialogic.start("sql_inj_sus_q3")
-				if cur_id == 4:
-					Dialogic.start("sql_inj_sus_q4")
-				if cur_id == 5:
-					Dialogic.start("sql_inj_sus_q5")
-			if ans[cur_slide] == 2:
-				# Already answered
-				Dialogic.start("sql_inj_sus_already")
-	await Dialogic.timeline_ended
-	answering = false
+	answering = true
+	$Testimony.hide()
+	if ans[cur_slide] == 1:
+		var exhibit := await EvidenceInventory.prompt_for_evidence()
+		if not is_inside_tree():
+			return
+		if exhibit != -1:
+			var challenge: Dictionary = CHALLENGES[cur_slide]
+			if exhibit == challenge.exhibit:
+				cur_id = challenge.question
+				_load_question()
+				Dialogic.start("res://Timelines/sql_inj_sus_q%d.dtl" % cur_id)
+				await Dialogic.timeline_ended
+				if Dialogic.VAR.health > 0:
+					ans[cur_slide] = 2
+					correct += 1
+			else:
+				Dialogic.start("sql_inj_sus_evi")
+				await Dialogic.timeline_ended
+	else:
+		Dialogic.start("sql_inj_sus_already" if ans[cur_slide] == 2 else "sql_inj_sus_txt")
+		await Dialogic.timeline_ended
 
-func answerQuestion() -> void:
-	if cur_slide == 1:
-		cur_id = 3
-	if cur_slide == 2:
-		cur_id = 4
-	if cur_slide == 5:
-		cur_id = 5
-	
-	questions_db.open_db()
-	
-	# Open db and set the variables
-	# Do query for question 1
-	var this_q = "SELECT Question, Ans1, Ans2, Ans3, CorrAns FROM injection WHERE ID = " + str(cur_id) + ";"
-	questions_db.query(this_q)
-	
-	var quer = questions_db.query_result
-	
-	Dialogic.VAR.Sql_Injection.Suspect.q = quer[0]["Question"]
-	Dialogic.VAR.Sql_Injection.Suspect.a1 = quer[0]["Ans1"]
-	Dialogic.VAR.Sql_Injection.Suspect.a2 = quer[0]["Ans2"]
-	Dialogic.VAR.Sql_Injection.Suspect.a3 = quer[0]["Ans3"]
-	Dialogic.VAR.Sql_Injection.Suspect.corr = quer[0]["CorrAns"]
-	
-	# Do dialogic question
 	Global.health = Dialogic.VAR.health
 	if Global.health <= 0:
 		get_tree().change_scene_to_file("res://Scenes/end_lose.tscn")
-	
-	correct = correct + 1
-	
-	# Do you have all 3?
-	if correct == 3:
+	elif correct == 3:
 		get_tree().change_scene_to_file("res://Scenes/end_game.tscn")
+	else:
+		answering = false
+		$Testimony.show()
+
+
+func _load_question() -> void:
+	questions_db.open_db()
+	questions_db.query_with_bindings("SELECT Question, Ans1, Ans2, Ans3, CorrAns FROM injection WHERE ID = ?", [cur_id])
+	var row: Dictionary = questions_db.query_result[0]
+	Dialogic.VAR.Sql_Injection.Suspect.q = row.Question
+	Dialogic.VAR.Sql_Injection.Suspect.a1 = row.Ans1
+	Dialogic.VAR.Sql_Injection.Suspect.a2 = row.Ans2
+	Dialogic.VAR.Sql_Injection.Suspect.a3 = row.Ans3
+	Dialogic.VAR.Sql_Injection.Suspect.corr = row.CorrAns
+	questions_db.close_db()

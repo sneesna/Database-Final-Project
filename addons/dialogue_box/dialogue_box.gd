@@ -40,6 +40,8 @@ const FONT_SIZE_VARIANTS = ["normal_font_size", "bold_font_size", "italics_font_
 ## Optional default pictures, keyed by the name on the dialogue box.
 @export var speaker_portraits: Dictionary[String, Texture2D] = {}
 @export var portrait_framing: PortraitFraming
+## Turn off when the scene already draws the speaker on stage.
+@export var show_speaker_portrait := true
 @export var auto_start = true
 # Set this to 0 to show all the text at once.
 @export_range(0.0, 200.0, 1.0) var characters_per_second = 25.0
@@ -203,7 +205,7 @@ func _reset_portrait() -> void:
 
 func _set_portrait(texture: Texture2D) -> void:
 	_portrait.texture = texture
-	_portrait.visible = texture != null
+	_portrait.visible = show_speaker_portrait and texture != null
 
 
 func _bounds_for(texture: Texture2D) -> Rect2:
@@ -263,6 +265,9 @@ func _update_layout() -> void:
 	_updating_layout = true
 	var ui_scale := clampf(minf(size.x / 1280.0, size.y / 720.0), 0.60, 1.20)
 	var side := roundi(clampf(size.x * 0.05, 12, 112))
+	if not show_speaker_portrait:
+		# Center the paper between actors who are already on the stage.
+		side = maxi(side, roundi(minf(size.x * 0.22, (size.x - 600.0) * 0.5)))
 	var bottom := roundi(clampf(size.y * 0.04, 8, 44))
 	_layout_margins.add_theme_constant_override("margin_left", side)
 	_layout_margins.add_theme_constant_override("margin_right", side)
@@ -284,7 +289,7 @@ func _update_layout() -> void:
 	var name_padding := _name_box.get_theme_stylebox("panel").get_minimum_size().x
 	var badge_width := minf(size.x - 2 * side, maxf(144 * ui_scale, ceilf(name_width) + name_padding + 4))
 	_name_box.custom_minimum_size.x = badge_width
-	_ui.get_node("%NameInset").custom_minimum_size.x = maxi(0, roundi(portrait_center - side - badge_width * 0.5))
+	_ui.get_node("%NameInset").custom_minimum_size.x = maxi(0, roundi(portrait_center - side - badge_width * 0.5)) if show_speaker_portrait else 0
 
 	var panel_top := size.y - bottom - panel_height
 	_portrait_clip.size = Vector2(size.x, panel_top)

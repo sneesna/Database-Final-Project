@@ -24,6 +24,16 @@ func _frame_sprite() -> void:
 	if not is_node_ready():
 		return
 	var sprite: Sprite2D = $Portrait
+	if not sprite.texture or is_zero_approx(portrait_root.scale.y):
+		return
+	var view := get_viewport().get_visible_rect().size
+	var slot_scale := portrait_root.scale.y
+	if sprite.texture.resource_path.begins_with("res://Assets/sprites/Small/"):
+		# The court cast's offsets in Dialogic were placed on the 1920 x 1080 painting.
+		# Dialogic scales the art on resize, but its character offsets stay in pixels.
+		var offset_adjustment := portrait_root.position * (view.y / 1080.0 - 1.0)
+		sprite.position = sprite.get_rect().size * Vector2(-0.5, -1) + offset_adjustment / slot_scale
+		return
 	if not FRAMING.eyes.has(sprite.texture):
 		return
 	var holder := get_parent()
@@ -31,12 +41,8 @@ func _frame_sprite() -> void:
 	if stage == null:
 		return
 
-	var view := get_viewport().get_visible_rect().size
 	# Dialogic scales the whole portrait to its stage slot. Frame the image
 	# inside it so the actor still follows the slot and its entrance animation.
-	var slot_scale := portrait_root.scale.y
-	if is_zero_approx(slot_scale):
-		return
 	var zoom: float = FRAMING.scale_for(view) / slot_scale
 	var eyes: Vector2 = FRAMING.eyes[sprite.texture]
 	if sprite.flip_h:
