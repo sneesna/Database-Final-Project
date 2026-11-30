@@ -5,7 +5,10 @@ extends Node2D
 func _ready() -> void:
 	#pass
 	
-	Dialogic.start("middle")
+	if Global.gameMode == Global.DENIAL_OF_SERVICE:
+		Dialogic.start("res://Timelines/DenialOfService/dos_middle.dtl")
+	else:
+		Dialogic.start("middle")
 	
 	await Dialogic.timeline_ended
 	get_tree().change_scene_to_file(Global.case_scene_path("suspect_game"))

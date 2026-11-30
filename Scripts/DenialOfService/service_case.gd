@@ -64,7 +64,7 @@ func _witness() -> void:
 			return
 		if stage.has("question") and not await _question(stage.question):
 			return
-	get_tree().change_scene_to_file(Global.case_scene_path("suspect_game"))
+	get_tree().change_scene_to_file("res://Scenes/middle_game.tscn")
 
 
 func _suspect() -> void:
@@ -79,7 +79,7 @@ func _suspect() -> void:
 		var heading := "Quest  ·  Testimony %d / %d" % [statement + 1, Lines.TESTIMONY.size()]
 		if statement in resolved:
 			heading += "  ·  Resolved"
-		var action: int = await question_box.ask(heading, Lines.TESTIMONY[statement], ["Previous statement", "Object", "Next statement"], Portraits.WITNESS)
+		var action: int = await question_box.ask(heading, Lines.TESTIMONY[statement], ["Previous statement", "Object", "Next statement"], Portraits.SUSPECT)
 		match action:
 			-1: return
 			1: statement = posmod(statement - 1, Lines.TESTIMONY.size())

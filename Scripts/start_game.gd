@@ -43,9 +43,10 @@ func _ready() -> void:
 	# should contain briefing and autopsy as dummies
 	
 	Global.gameMode = randi_range(1, 3)
-	# Only SQL uses the Attaquer intro.
-	
-	Dialogic.start("start")
+	if Global.gameMode == Global.DENIAL_OF_SERVICE:
+		Dialogic.start("res://Timelines/DenialOfService/dos_start.dtl")
+	else:
+		Dialogic.start("start")
 	await Dialogic.timeline_ended
 	
 	if Global.gameMode == 1:
