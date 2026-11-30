@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://bso4bqb8xs0e4"]
 
 [ext_resource type="Script" uid="uid://b63xr4xsu0u6x" path="res://Scripts/quiz_screen.gd" id="1_fhpnn"]
-[ext_resource type="Texture2D" uid="uid://fgwypm0apfar" path="res://Assets/Placeholder/button_hover.png" id="2_6n41e"]
-[ext_resource type="Texture2D" uid="uid://c00padoe8dt28" path="res://Assets/Placeholder/icon.svg" id="3_2g1b5"]
+[ext_resource type="Texture2D" uid="uid://cdsdry1w4tige" path="res://Assets/quiz_mode/nextButton_1.png" id="2_wepts"]
+[ext_resource type="Texture2D" uid="uid://mg53yersann0" path="res://Assets/quiz_mode/backButton_1.png" id="3_bwkgf"]
+[ext_resource type="Texture2D" uid="uid://bm67x13b06lpf" path="res://Assets/quiz_mode/opt_unselect.png" id="4_5mdii"]
+[ext_resource type="Texture2D" uid="uid://4lb2i2y5ufxb" path="res://Assets/quiz_mode/opt_selected.png" id="5_pcgv1"]
+[ext_resource type="Texture2D" uid="uid://b6k7qw7gg6uj3" path="res://Assets/quiz_mode/missingQTextBox.png" id="6_fifn0"]
 [ext_resource type="AudioStream" uid="uid://cjvm38d7utiro" path="res://Assets/audio/select-sfx.mp3" id="18_7uabc"]
 
 [node name="Control" type="Control" unique_id=1808749728]
@@ -23,7 +26,7 @@ offset_left = 1598.0
 offset_top = 419.0
 offset_right = 1898.0
 offset_bottom = 619.0
-texture_normal = ExtResource("2_6n41e")
+texture_normal = ExtResource("2_wepts")
 
 [node name="prevQ" type="TextureButton" parent="." unique_id=1220619886]
 layout_mode = 0
@@ -31,7 +34,7 @@ offset_left = 27.0
 offset_top = 398.0
 offset_right = 327.0
 offset_bottom = 598.0
-texture_normal = ExtResource("2_6n41e")
+texture_normal = ExtResource("3_bwkgf")
 
 [node name="questionItself" type="RichTextLabel" parent="." unique_id=1490887971]
 layout_mode = 0
@@ -66,7 +69,8 @@ size_flags_vertical = 3
 [node name="optionA" type="TextureButton" parent="aChoicebox/HBoxContainer" unique_id=971914898]
 layout_mode = 2
 size_flags_vertical = 3
-texture_normal = ExtResource("3_2g1b5")
+texture_normal = ExtResource("4_5mdii")
+texture_pressed = ExtResource("5_pcgv1")
 
 [node name="answer1" type="RichTextLabel" parent="aChoicebox/HBoxContainer" unique_id=1630337582]
 layout_mode = 2
@@ -80,7 +84,8 @@ size_flags_vertical = 3
 [node name="optionB" type="TextureButton" parent="aChoicebox/HBoxContainer2" unique_id=1316697089]
 layout_mode = 2
 size_flags_vertical = 3
-texture_normal = ExtResource("3_2g1b5")
+texture_normal = ExtResource("4_5mdii")
+texture_pressed = ExtResource("5_pcgv1")
 
 [node name="answer2" type="RichTextLabel" parent="aChoicebox/HBoxContainer2" unique_id=1758569832]
 layout_mode = 2
@@ -94,7 +99,8 @@ size_flags_vertical = 3
 [node name="optionC" type="TextureButton" parent="aChoicebox/HBoxContainer3" unique_id=914854573]
 layout_mode = 2
 size_flags_vertical = 3
-texture_normal = ExtResource("3_2g1b5")
+texture_normal = ExtResource("4_5mdii")
+texture_pressed = ExtResource("5_pcgv1")
 
 [node name="answer3" type="RichTextLabel" parent="aChoicebox/HBoxContainer3" unique_id=1519551992]
 layout_mode = 2
@@ -108,7 +114,8 @@ size_flags_vertical = 3
 [node name="optionD" type="TextureButton" parent="aChoicebox/HBoxContainer4" unique_id=788092219]
 layout_mode = 2
 size_flags_vertical = 3
-texture_normal = ExtResource("3_2g1b5")
+texture_normal = ExtResource("4_5mdii")
+texture_pressed = ExtResource("5_pcgv1")
 
 [node name="answer4" type="RichTextLabel" parent="aChoicebox/HBoxContainer4" unique_id=1087213952]
 layout_mode = 2
@@ -142,6 +149,7 @@ offset_left = 376.0
 offset_top = -252.0
 offset_right = 496.0
 offset_bottom = -132.0
+texture_normal = ExtResource("6_fifn0")
 
 [node name="opBKG" type="Sprite2D" parent="." unique_id=862456472]
 position = Vector2(-462, 592)

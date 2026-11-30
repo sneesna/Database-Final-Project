@@ -6,7 +6,7 @@ var account_db
 var options1 = false
 
 #Variables
-var totalQuestion = 20
+var totalQuestion = 5
 var correctCount = 0
 var questionNum = 0
 
@@ -14,7 +14,7 @@ var questionNum = 0
 var questionSet = [] 
 
 #0 = no answer selected
-var answerSet = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+var answerSet = [0, 0, 0, 0, 0]
 var rng = RandomNumberGenerator.new()
 
 #asset loading for answers
@@ -23,49 +23,36 @@ var rng = RandomNumberGenerator.new()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	# Set volume
-	$opBKG/optionsMenu/overallVolume.value = Global.masterVolume
-	$opBKG/optionsMenu/musicVolume.value = Global.musicVolume
-	$opBKG/optionsMenu/sfxVolume.value = Global.sfxVolume
-	
-	var sfxVol = 1*(Global.masterVolume/100)*(Global.sfxVolume/100)
-	$opBKG/clickSFX.set_volume_linear(sfxVol)
-	$opBKG/backSFX.set_volume_linear(sfxVol)
 	
 	# Open questionsData for question data
 	database = SQLite.new()
-	database.path = "res://questionsData.db"
+	database.path = "res://Databases/questions.db"
 	database.open_db()
-	questionSet.resize(20) # 20 questions
+	questionSet.resize(5) # 5 questions
 
 	# Fill array questionSet with questions
-	for i in range(0, 20):
-		var temp_val = rng.randi_range(0, 39) 
-		
-		while questionSet.has(temp_val):
-			temp_val = rng.randi_range(0, 39)
-		questionSet[i] = temp_val
+	for i in range(0, 5):
+		questionSet[i] = i
 	
-	var qID = questionSet[questionNum]
+	var ID = questionSet[questionNum]
 	
 	#retrieve information for first question
-	var questionData = database.select_rows("questions", "qID = qID", ["*"])
-	var quesBody : String = questionData[qID]["qBody"]
-	var quesChoice1 : String = questionData[qID]["qChoice1"]
-	var quesChoice2 : String = questionData[qID]["qChoice2"]
-	var quesChoice3 : String = questionData[qID]["qChoice3"]
-	var quesChoice4 : String = questionData[qID]["qChoice4"]
+	var questionData = database.select_rows("injection", "ID = ID", ["*"])
+	var quesBody : String = questionData[ID]["Question"]
+	var quesChoice1 : String = questionData[ID]["Ans1"]
+	var quesChoice2 : String = questionData[ID]["Ans2"]
+	var quesChoice3 : String = questionData[ID]["Ans3"]
 	
 	#update labels
 	$questionItself.text = quesBody
 	$aChoicebox/HBoxContainer/answer1.text = quesChoice1
 	$aChoicebox/HBoxContainer2/answer2.text = quesChoice2
 	$aChoicebox/HBoxContainer3/answer3.text = quesChoice3
-	$aChoicebox/HBoxContainer4/answer4.text = quesChoice4
+
 	
 	# Reflect current question number
 	var tempnum = questionNum + 1
-	$questionCount.text = "Question " + str(tempnum) + "/20"
+	$questionCount.text = "Question " + str(tempnum) + "/5"
 
 func _process(delta: float) -> void:
 	pass
@@ -306,11 +293,11 @@ func _on_menu_button_pressed() -> void:
 # Large Text Toggle
 func _on_large_text_toggled(toggled_on: bool) -> void:
 	$opBKG/clickSFX.play()
-	var settings_theme = preload("res://settings_theme.tres")
-	var quiz_theme = preload("res://quiz_theme.tres")
-	var score_values_theme = preload("res://scoreboard_rank_theme.tres")
-	var results_label_theme = preload("res://results_label_theme.tres")
-	var results_text_theme = preload("res://results_text_theme.tres")
+	var settings_theme = preload("res://Themes/settings_theme.tres")
+	var quiz_theme = preload("res://Themes/quiz_theme.tres")
+	var score_values_theme = preload("res://Themes/scoreboard_rank_theme.tres")
+	var results_label_theme = preload("res://Themes/results_label_theme.tres")
+	var results_text_theme = preload("res://Themes/results_text_theme.tres")
 	
 	if(toggled_on == true):
 		settings_theme.set_font_size("font_size", "Label", 34)
