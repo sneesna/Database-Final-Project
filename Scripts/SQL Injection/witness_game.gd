@@ -36,6 +36,8 @@ func _ready() -> void:
 	# done
 	await Dialogic.timeline_ended
 	
+	#EvidenceInventory.award(2)
+	
 	Global.health = Dialogic.VAR.health
 	if Global.health <= 0:
 		get_tree().change_scene_to_file("res://Scenes/end_lose.tscn")
