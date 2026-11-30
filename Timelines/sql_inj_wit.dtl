@@ -1,5 +1,6 @@
-join witness1 right
-join you left
+[background arg="res://Assets/stand_bg.png" fade="0.0"]
+join witness1 pos=x0.75y0.75
+join you pos=x0.40y0.75
 you: Witness, please state your full name and profession to the court.
 witness1: Hi, I am Siss Adam. I am – er, was – the System Admin for Database Corp.
 you: Witness Adam, please describe to us what you saw.

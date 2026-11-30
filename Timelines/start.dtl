@@ -1,4 +1,5 @@
-join judge center
+[background arg="res://Assets/courtroom_bg.png" fade="0.0"]
+join judge 
 judge: Ahem.
 judge: Today's court is now in session for the trial of Attaquer.
 join you rightmost

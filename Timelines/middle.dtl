@@ -1,8 +1,11 @@
-We are now in middle
+[background arg="res://Assets/courtroom_bg.png" fade="0.0"]
+join judge center
 judge: Thank you, Witness. You may leave the stand.
+join you rightmost
 you: (This is a clear-cut case!)
 you: As you can clearly see, the only person who could have murdered Mr. Database is Mr. Attaquer!
 you: He is clearly guilty, Your Honor!
+join pheonix_wrong leftmost
 pheonix_wrong: This is not true! My witness has an account of his night, showing that he is not guilty!
 pheonix_wrong: Allow me to bring my client to the stand.
 judge: I will allow it. Mr. Attaquer, please come to the stand.

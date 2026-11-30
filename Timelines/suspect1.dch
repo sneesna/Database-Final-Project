@@ -10,12 +10,22 @@
 "style": "",
 "suffix": ""
 },
-&"default_portrait": "",
+&"default_portrait": "sus_def",
 &"description": "",
 &"display_name": "Dayton Attaquer",
 &"mirror": false,
 &"nicknames": [""],
 &"offset": Vector2(0, 0),
-&"portraits": {},
+&"portraits": {
+"sus_def": {
+"export_overrides": {
+"image": "\"res://Assets/sprites/suspect.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 0.5,
+"scene": ""
+}
+},
 &"scale": 1.0
 }
