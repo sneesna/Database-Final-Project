@@ -82,7 +82,16 @@ func _input(event):
 			if ans[cur_slide] == 1:
 				ans[cur_slide] = 2
 				answering = true
+				var right_evidence = false
 				# Select evidence
+				
+				while right_evidence == false:
+					var exhibit := await EvidenceInventory.prompt_for_evidence()
+					if (cur_slide == 1 && exhibit == 5):
+						pass
+					if (cur_slide == 2 && exhibit == )
+					if (cur_slide == 5 &&)
+				
 				# CAN'T BE DONE YET skip for now
 				# Answer question
 				answerQuestion()

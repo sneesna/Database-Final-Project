@@ -40,9 +40,13 @@ func _ready() -> void:
 	
 	# Initialize inventory
 	EvidenceInventory.begin_case()
-	# should contain briefing and autopsy as dummies
 	
 	Global.gameMode = randi_range(1, 3)
+	# temp
+	Global.gameMode = 2
+	
+	print("Game mode: ", Global.gameMode)
+	
 	if Global.gameMode == Global.DENIAL_OF_SERVICE:
 		Dialogic.start("res://Timelines/DenialOfService/dos_start.dtl")
 	else:
@@ -50,6 +54,8 @@ func _ready() -> void:
 	await Dialogic.timeline_ended
 	
 	if Global.gameMode == 1:
+		EvidenceInventory.award(8)
+		EvidenceInventory.award(7)
 		get_tree().change_scene_to_file("res://Scenes/SQL Injection/witness_game.tscn")
 	if Global.gameMode == 2:
 		get_tree().change_scene_to_file("res://Scenes/Denial of Service/witness_game.tscn")
