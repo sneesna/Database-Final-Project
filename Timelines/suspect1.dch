@@ -19,7 +19,7 @@
 &"portraits": {
 "sus_def": {
 "export_overrides": {
-"image": "\"res://Assets/sprites/suspect.png\""
+"image": "\"res://Assets/sprites/Small/suspect.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

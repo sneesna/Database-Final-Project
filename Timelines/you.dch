@@ -19,16 +19,16 @@
 &"portraits": {
 "Group/player_def": {
 "export_overrides": {
-"image": "\"res://Assets/sprites/player_def.png\""
+"image": "\"res://Assets/sprites/Small/player_def.png\""
 },
 "mirror": false,
-"offset": Vector2(-50, -70),
+"offset": Vector2(-40, -70),
 "scale": 0.4,
 "scene": ""
 },
 "Group/player_hurt": {
 "export_overrides": {
-"image": "\"res://Assets/sprites/player_hurt.png\""
+"image": "\"res://Assets/sprites/Small/player_hurt.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -37,7 +37,7 @@
 },
 "Group/player_objection": {
 "export_overrides": {
-"image": "\"res://Assets/sprites/player_object.png\""
+"image": "\"res://Assets/sprites/Small/player_object.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -46,7 +46,7 @@
 },
 "Group/player_think": {
 "export_overrides": {
-"image": "\"res://Assets/sprites/player_think.png\""
+"image": "\"res://Assets/sprites/Small/player_think.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

@@ -19,7 +19,7 @@
 &"portraits": {
 "judge_def": {
 "export_overrides": {
-"image": "\"res://Assets/sprites/judge.png\""
+"image": "\"res://Assets/sprites/Small/judge.png\""
 },
 "ignore_char_scale": false,
 "mirror": false,

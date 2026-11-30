@@ -1,7 +1,7 @@
 [background arg="res://Assets/stand_flipped_bg.png" fade="0.0"]
-join pheonix_wrong right
+join pheonix_wrong pos=x0.75y0.75
 pheonix_wrong: Please state your full name and profession to the court.
-join suspect1 left
+join suspect1 pos=x0.25y0.75
 suspect1: I’m Dayton Attaquer. I don’t know why that witness insists on suspecting me! I didn’t even log in!
 you: Oh?
 pheonix_wrong: Mr. Attaquer, please give a full account of what you were doing the night Mr. Database was murdered.

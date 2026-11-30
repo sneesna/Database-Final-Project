@@ -43,7 +43,7 @@ func _ready() -> void:
 	
 	Global.gameMode = randi_range(1, 3)
 	# temp
-	Global.gameMode = 1
+	Global.gameMode = 2
 	
 	print("Game mode: ", Global.gameMode)
 	

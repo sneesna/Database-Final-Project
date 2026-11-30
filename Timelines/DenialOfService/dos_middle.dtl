@@ -1,5 +1,5 @@
-join pheonix_wrong center
+[background arg="res://Assets/courtroom_bg.png" fade="0.0"]
+join pheonix_wrong leftmost
 pheonix_wrong: Allow me to bring my client to the stand.
-leave pheonix_wrong
 join judge center
 judge: I will allow it. Mr. {Global.defendant_name.rsplit(" ", true, 1)[-1]}, please come to the stand.

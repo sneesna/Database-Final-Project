@@ -19,7 +19,7 @@
 &"portraits": {
 "defense_def": {
 "export_overrides": {
-"image": "\"res://Assets/sprites/defense_def.png\""
+"image": "\"res://Assets/sprites/Small/defense_def.png\""
 },
 "mirror": false,
 "offset": Vector2(25, -70),

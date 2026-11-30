@@ -19,7 +19,7 @@
 &"portraits": {
 "witness_def": {
 "export_overrides": {
-"image": "\"res://Assets/sprites/witness.png\""
+"image": "\"res://Assets/sprites/Small/witness.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
