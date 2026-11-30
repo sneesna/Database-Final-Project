@@ -88,9 +88,20 @@ func _input(event):
 				while right_evidence == false:
 					var exhibit := await EvidenceInventory.prompt_for_evidence()
 					if (cur_slide == 1 && exhibit == 5):
-						pass
-					#if (cur_slide == 2 && exhibit == )
-					#if (cur_slide == 5 &&)
+						right_evidence = true
+					else:
+						if (cur_slide == 2 && exhibit == 6):
+							right_evidence = true
+						else:
+							if (cur_slide == 5 && exhibit == 7):
+								right_evidence = true
+							else:
+								# You're wrong
+								Dialogic.start("sql_inj_sus_evi")
+								await Dialogic.timeline_ended
+								Global.health = Dialogic.VAR.health
+								if Global.health <= 0:
+									get_tree().change_scene_to_file("res://Scenes/end_lose.tscn")
 				
 				# CAN'T BE DONE YET skip for now
 				# Answer question
@@ -132,7 +143,7 @@ func answerQuestion() -> void:
 	Dialogic.VAR.Sql_Injection.Suspect.corr = quer[0]["CorrAns"]
 	
 	# Do dialogic question
-	
+	Global.health = Dialogic.VAR.health
 	if Global.health <= 0:
 		get_tree().change_scene_to_file("res://Scenes/end_lose.tscn")
 	
