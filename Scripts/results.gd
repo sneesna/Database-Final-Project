@@ -9,7 +9,7 @@ func _ready() -> void:
 	# Set up score
 	var score : float
 	if Global.questionsAns > 0:
-		score = 5/Global.questionsAns
+		score = ((5 / Global.questionsAns) + Global.quizscore) / 2
 	else:
 		score = 0
 	
@@ -33,3 +33,7 @@ func _process(delta: float) -> void:
 
 func score_set(score: float):
 	$scoreLabel.text = "%:.2f%%" % score
+
+
+func _on_back_button_pressed() -> void:
+	pass # Replace with function body.

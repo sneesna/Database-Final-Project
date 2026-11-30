@@ -1,7 +1,14 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://crfrl3543g431"]
 
-[ext_resource type="Texture2D" path="res://addons/dialogue_box/assets/dialogue_background.png" id="1_background"]
-[ext_resource type="AudioStream" path="res://addons/dialogue_box/blip.wav" id="2_blip"]
+[ext_resource type="Texture2D" uid="uid://k5bwpyom8dg7" path="res://addons/dialogue_box/assets/dialogue_background.png" id="1_background"]
+[ext_resource type="AudioStream" uid="uid://cql2uwfdbkog3" path="res://addons/dialogue_box/blip.wav" id="2_blip"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_name"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+texture = ExtResource("1_background")
 
 [sub_resource type="StyleBoxTexture" id="StyleBox_frame"]
 content_margin_left = 0.0
@@ -9,13 +16,6 @@ content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
 texture = ExtResource("1_background")
-
-[sub_resource type="StyleBoxTexture" id="StyleBox_name"]
-texture = ExtResource("1_background")
-content_margin_left = 12.0
-content_margin_top = 4.0
-content_margin_right = 12.0
-content_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBox_button"]
 content_margin_left = 8.0
@@ -27,8 +27,8 @@ content_margin_right = 8.0
 bg_color = Color(0.65, 0.43, 0.09, 0.15)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
-corner_radius_bottom_left = 6
 corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_focus"]
 bg_color = Color(0, 0, 0, 0)
@@ -39,10 +39,11 @@ border_width_bottom = 3
 border_color = Color(0.3, 0.21, 0.09, 1)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
-corner_radius_bottom_left = 6
 corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
-[node name="UI" type="Control"]
+[node name="UI" type="Control" unique_id=66662406]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -50,12 +51,13 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="PortraitClip" type="Control" parent="."]
+[node name="PortraitClip" type="Control" parent="." unique_id=661185642]
 unique_name_in_owner = true
 clip_contents = true
+anchors_preset = 0
 mouse_filter = 2
 
-[node name="Portrait" type="TextureRect" parent="PortraitClip"]
+[node name="Portrait" type="TextureRect" parent="PortraitClip" unique_id=970348622]
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
@@ -63,7 +65,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="LayoutMargins" type="MarginContainer" parent="."]
+[node name="LayoutMargins" type="MarginContainer" parent="." unique_id=1119817954]
 unique_name_in_owner = true
 z_index = 1
 layout_mode = 1
@@ -78,30 +80,30 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="Layout" type="VBoxContainer" parent="LayoutMargins"]
+[node name="Layout" type="VBoxContainer" parent="LayoutMargins" unique_id=739722501]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = -2
 
-[node name="Spacer" type="Control" parent="LayoutMargins/Layout"]
+[node name="Spacer" type="Control" parent="LayoutMargins/Layout" unique_id=1917554403]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="Header" type="HBoxContainer" parent="LayoutMargins/Layout"]
+[node name="Header" type="HBoxContainer" parent="LayoutMargins/Layout" unique_id=1531021292]
 unique_name_in_owner = true
 z_index = 1
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="NameInset" type="Control" parent="LayoutMargins/Layout/Header"]
+[node name="NameInset" type="Control" parent="LayoutMargins/Layout/Header" unique_id=1563489896]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="NameBox" type="PanelContainer" parent="LayoutMargins/Layout/Header"]
+[node name="NameBox" type="PanelContainer" parent="LayoutMargins/Layout/Header" unique_id=934510725]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
@@ -109,78 +111,74 @@ size_flags_vertical = 8
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBox_name")
 
-[node name="NameLabel" type="Label" parent="LayoutMargins/Layout/Header/NameBox"]
+[node name="NameLabel" type="Label" parent="LayoutMargins/Layout/Header/NameBox" unique_id=1179953886]
 unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.24, 0.17, 0.08, 1)
 theme_override_font_sizes/font_size = 23
 text = "Character"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Panel" type="PanelContainer" parent="LayoutMargins/Layout"]
+[node name="Panel" type="PanelContainer" parent="LayoutMargins/Layout" unique_id=1504494125]
 unique_name_in_owner = true
 texture_filter = 1
 custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
-mouse_filter = 0
 theme_override_styles/panel = SubResource("StyleBox_frame")
 
-[node name="Content" type="MarginContainer" parent="LayoutMargins/Layout/Panel"]
+[node name="Content" type="MarginContainer" parent="LayoutMargins/Layout/Panel" unique_id=427494535]
 unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 1
 theme_override_constants/margin_left = 40
 theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="TextAndActions" type="HBoxContainer" parent="LayoutMargins/Layout/Panel/Content"]
+[node name="TextAndActions" type="HBoxContainer" parent="LayoutMargins/Layout/Panel/Content" unique_id=384493361]
 layout_mode = 2
-mouse_filter = 1
 theme_override_constants/separation = 12
 
-[node name="TextViewport" type="Control" parent="LayoutMargins/Layout/Panel/Content/TextAndActions"]
+[node name="TextViewport" type="Control" parent="LayoutMargins/Layout/Panel/Content/TextAndActions" unique_id=1597969352]
 unique_name_in_owner = true
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
-clip_contents = true
 mouse_filter = 1
 
-[node name="DialogueText" type="RichTextLabel" parent="LayoutMargins/Layout/Panel/Content/TextAndActions/TextViewport"]
+[node name="DialogueText" type="RichTextLabel" parent="LayoutMargins/Layout/Panel/Content/TextAndActions/TextViewport" unique_id=1688288903]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = 10
 anchor_right = 1.0
 mouse_filter = 1
-theme_override_colors/default_color = Color(0.24, 0.17, 0.08, 1)
+theme_override_colors/default_color = Color(0.23921569, 0.16862746, 0.078431375, 1)
 theme_override_font_sizes/normal_font_size = 28
 bbcode_enabled = true
 text = "Hello! Welcome to the game."
-autowrap_mode = 3
 fit_content = true
 scroll_active = false
 visible_characters_behavior = 1
 
-[node name="NextButton" type="Button" parent="LayoutMargins/Layout/Panel/Content/TextAndActions"]
+[node name="NextButton" type="Button" parent="LayoutMargins/Layout/Panel/Content/TextAndActions" unique_id=2024506755]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.24, 0.17, 0.08, 1)
-theme_override_colors/font_hover_color = Color(0.24, 0.17, 0.08, 1)
-theme_override_colors/font_pressed_color = Color(0.24, 0.17, 0.08, 1)
 theme_override_colors/font_focus_color = Color(0.24, 0.17, 0.08, 1)
+theme_override_colors/font_pressed_color = Color(0.24, 0.17, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.24, 0.17, 0.08, 1)
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBox_button")
-theme_override_styles/hover = SubResource("StyleBox_hover")
 theme_override_styles/pressed = SubResource("StyleBox_hover")
+theme_override_styles/hover = SubResource("StyleBox_hover")
 theme_override_styles/focus = SubResource("StyleBox_focus")
 text = "›"
 
-[node name="TypeTimer" type="Timer" parent="."]
+[node name="TypeTimer" type="Timer" parent="." unique_id=265578153]
 wait_time = 0.04
 
-[node name="BlipSFX" type="AudioStreamPlayer" parent="."]
+[node name="BlipSFX" type="AudioStreamPlayer" parent="." unique_id=597156176]
 stream = ExtResource("2_blip")

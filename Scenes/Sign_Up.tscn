@@ -2,8 +2,15 @@
 
 [ext_resource type="Script" uid="uid://qcu8urswxvpa" path="res://Scripts/sign_up.gd" id="1_bcg1k"]
 [ext_resource type="Texture2D" uid="uid://davcj2bflccuv" path="res://Assets/Placeholder/black-bg.png" id="2_52kqg"]
-[ext_resource type="Texture2D" uid="uid://b2wmuselgd4j3" path="res://Assets/Placeholder/button.png" id="3_7ad8r"]
-[ext_resource type="Texture2D" uid="uid://fgwypm0apfar" path="res://Assets/Placeholder/button_hover.png" id="4_wxs78"]
+[ext_resource type="Texture2D" uid="uid://cneviiulphj1g" path="res://Assets/input_box.png" id="3_wxs78"]
+[ext_resource type="Texture2D" uid="uid://bn8xyagp0gdah" path="res://Assets/submit_button.png" id="4_nu3o3"]
+[ext_resource type="Texture2D" uid="uid://cc4pkn7jmrsg3" path="res://Assets/submit_button_hov.png" id="5_dhn27"]
+[ext_resource type="Texture2D" uid="uid://dfq17iphafwfs" path="res://Assets/arrow.png" id="6_pvvup"]
+[ext_resource type="Texture2D" uid="uid://dpg0cn0p7q7cx" path="res://Assets/arrow_hov.png" id="7_t6ej8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wxs78"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nu3o3"]
 
 [node name="Control" type="Control" unique_id=1568385316]
 layout_mode = 3
@@ -28,39 +35,53 @@ offset_bottom = 213.0
 theme_override_font_sizes/font_size = 32
 text = "Sign Up Page"
 
+[node name="user_bg" type="Sprite2D" parent="." unique_id=455127736]
+position = Vector2(949, 420)
+texture = ExtResource("3_wxs78")
+
+[node name="pass_bg" type="Sprite2D" parent="." unique_id=2077834416]
+position = Vector2(949, 648)
+texture = ExtResource("3_wxs78")
+
 [node name="user_input" type="LineEdit" parent="." unique_id=1948416441]
 layout_mode = 0
-offset_left = 526.0
-offset_top = 320.0
-offset_right = 1344.0
-offset_bottom = 423.0
+offset_left = 470.0
+offset_top = 371.0
+offset_right = 1434.0
+offset_bottom = 474.0
+theme_override_colors/font_color = Color(0.23921569, 0.16862746, 0.078431375, 1)
+theme_override_colors/font_placeholder_color = Color(0.41960785, 0.2901961, 0.101960786, 1)
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_wxs78")
 placeholder_text = "Username"
 
 [node name="pass_input" type="LineEdit" parent="." unique_id=409336662]
 layout_mode = 0
-offset_left = 527.0
-offset_top = 467.0
-offset_right = 1345.0
-offset_bottom = 570.0
+offset_left = 473.0
+offset_top = 598.0
+offset_right = 1431.0
+offset_bottom = 701.0
+theme_override_colors/font_color = Color(0.23921569, 0.16862746, 0.078431375, 1)
+theme_override_colors/font_placeholder_color = Color(0.41931963, 0.2892322, 0.10035116, 1)
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_nu3o3")
 placeholder_text = "Password"
 
 [node name="submit_button" type="TextureButton" parent="." unique_id=1063187056]
 layout_mode = 0
-offset_left = 779.0
-offset_top = 682.0
-offset_right = 1099.0
-offset_bottom = 862.0
-texture_normal = ExtResource("3_7ad8r")
-texture_hover = ExtResource("4_wxs78")
+offset_left = 640.0
+offset_top = 848.0
+offset_right = 1238.0
+offset_bottom = 991.0
+texture_normal = ExtResource("4_nu3o3")
+texture_hover = ExtResource("5_dhn27")
 
 [node name="error_label" type="Label" parent="." unique_id=1886390455]
 layout_mode = 0
 offset_left = 637.0
-offset_top = 612.0
+offset_top = 788.0
 offset_right = 1246.0
-offset_bottom = 657.0
+offset_bottom = 833.0
 theme_override_colors/font_color = Color(0.70625865, 0.15111628, 0.13162798, 1)
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
@@ -69,20 +90,11 @@ horizontal_alignment = 1
 layout_mode = 0
 offset_left = 27.0
 offset_top = 19.0
-offset_right = 347.0
-offset_bottom = 199.0
+offset_right = 159.0
+offset_bottom = 151.0
 scale = Vector2(0.75, 0.75)
-texture_normal = ExtResource("3_7ad8r")
-texture_hover = ExtResource("4_wxs78")
-
-[node name="back_label" type="Label" parent="." unique_id=450329664]
-layout_mode = 0
-offset_left = 276.0
-offset_top = 41.0
-offset_right = 561.0
-offset_bottom = 108.0
-theme_override_font_sizes/font_size = 48
-text = "back"
+texture_normal = ExtResource("6_pvvup")
+texture_hover = ExtResource("7_t6ej8")
 
 [connection signal="pressed" from="submit_button" to="." method="_on_submit_button_pressed"]
 [connection signal="pressed" from="back_button" to="." method="_on_back_button_pressed"]

@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://drhqw0qqv7u0u" path="res://Scripts/suspect_game.gd" id="1_pydmd"]
 [ext_resource type="Texture2D" uid="uid://bkx10hvkhvpmh" path="res://Assets/dialogue_background.png" id="3_x6kia"]
-[ext_resource type="Texture2D" uid="uid://b2wmuselgd4j3" path="res://Assets/Placeholder/button.png" id="4_k7y7o"]
+[ext_resource type="Texture2D" uid="uid://dfq17iphafwfs" path="res://Assets/arrow.png" id="4_k7y7o"]
+[ext_resource type="Texture2D" uid="uid://dpg0cn0p7q7cx" path="res://Assets/arrow_hov.png" id="5_snjp6"]
 [ext_resource type="PackedScene" path="res://Scenes/Inventory/court_record.tscn" id="record"]
 
 [sub_resource type="Theme" id="Theme_mvmpw"]
@@ -13,36 +14,35 @@ script = ExtResource("1_pydmd")
 [node name="CourtRecord" parent="." unique_id=1420931549 instance=ExtResource("record")]
 
 [node name="dialogueBackground" type="Sprite2D" parent="." unique_id=78144380]
-visible = false
 position = Vector2(968, 892)
 texture = ExtResource("3_x6kia")
 
 [node name="dialogueText" type="RichTextLabel" parent="." unique_id=634002357]
-visible = false
 offset_left = 482.0
 offset_top = 786.0
 offset_right = 1456.0
 offset_bottom = 995.0
 theme = SubResource("Theme_mvmpw")
 theme_override_colors/default_color = Color(0.23921569, 0.16862746, 0.078431375, 1)
-theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/normal_font_size = 28
 text = "TEXT"
 
 [node name="backButton" type="TextureButton" parent="." unique_id=1878463763]
-visible = false
-offset_left = 68.0
-offset_top = 800.0
-offset_right = 388.0
-offset_bottom = 980.0
+offset_left = 259.0
+offset_top = 830.0
+offset_right = 391.0
+offset_bottom = 962.0
 texture_normal = ExtResource("4_k7y7o")
+texture_hover = ExtResource("5_snjp6")
 
 [node name="nextButton" type="TextureButton" parent="." unique_id=1312515926]
-visible = false
-offset_left = 1545.0
-offset_top = 806.0
-offset_right = 1865.0
-offset_bottom = 986.0
+offset_left = 1547.0
+offset_top = 827.0
+offset_right = 1679.0
+offset_bottom = 959.0
 texture_normal = ExtResource("4_k7y7o")
+texture_hover = ExtResource("5_snjp6")
+flip_h = true
 
 [connection signal="pressed" from="backButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="nextButton" to="." method="_on_next_button_pressed"]

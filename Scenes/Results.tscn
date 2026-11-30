@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://s4vfakt34l44" path="res://Scripts/results.gd" id="1_mma32"]
 [ext_resource type="Texture2D" uid="uid://davcj2bflccuv" path="res://Assets/Placeholder/black-bg.png" id="2_7frha"]
+[ext_resource type="Texture2D" uid="uid://dfq17iphafwfs" path="res://Assets/arrow.png" id="3_onfqu"]
+[ext_resource type="Texture2D" uid="uid://dpg0cn0p7q7cx" path="res://Assets/arrow_hov.png" id="4_r24y4"]
 
 [node name="Control" type="Control" unique_id=225327823]
 layout_mode = 3
@@ -25,3 +27,14 @@ offset_right = 1045.0
 offset_bottom = 153.0
 theme_override_font_sizes/font_size = 64
 text = "SCORE"
+
+[node name="backButton" type="TextureButton" parent="." unique_id=1234941045]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 32.0
+offset_right = 172.0
+offset_bottom = 164.0
+texture_normal = ExtResource("3_onfqu")
+texture_hover = ExtResource("4_r24y4")
+
+[connection signal="pressed" from="backButton" to="." method="_on_back_button_pressed"]
