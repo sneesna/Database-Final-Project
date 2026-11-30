@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://b5rsf011uw8js"]
 
-[ext_resource type="AudioStream" uid="uid://bt2yihf57q0om" path="res://Assets/audio/Monster High Fright Song ver. RafScrap ft. Gezeus Quiryst & Mortius.mp3" id="1_fbmny"]
+[ext_resource type="AudioStream" uid="uid://da4e6a83n4x2y" path="res://Assets/audio/Intro.mp3" id="1_fbmny"]
+[ext_resource type="Script" uid="uid://fllxs01b70b8" path="res://Scripts/music_manager.gd" id="2_music"]
 
 [node name="Music" type="AudioStreamPlayer" unique_id=1226110331]
 stream = ExtResource("1_fbmny")
 autoplay = true
 bus = &"Music"
+script = ExtResource("2_music")

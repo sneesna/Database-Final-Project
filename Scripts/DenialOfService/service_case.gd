@@ -28,6 +28,7 @@ var resolved: Array[int] = []
 
 
 func _ready() -> void:
+	Music.play_track("confrontation" if suspect_phase else "gameplay")
 	Global.gameMode = Global.DENIAL_OF_SERVICE
 	theme = question_box.theme
 	Portraits.apply_to(dialogue)

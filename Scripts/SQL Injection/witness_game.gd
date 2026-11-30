@@ -4,6 +4,7 @@ var questions_db
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Music.play_track("gameplay")
 	questions_db = SQLite.new()
 	questions_db.path = "res://Databases/questions.db"
 	

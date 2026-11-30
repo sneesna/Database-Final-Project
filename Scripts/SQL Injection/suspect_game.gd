@@ -22,6 +22,7 @@ var text = [
 var ans = [0, 1, 1, 0, 0, 1]
 
 func _ready() -> void:
+	Music.play_track("confrontation")
 	questions_db = SQLite.new()
 	questions_db.path = "res://Databases/questions.db"
 	

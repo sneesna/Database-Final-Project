@@ -5,6 +5,7 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Music.play_track("loss")
 	if Global.gameMode == Global.DENIAL_OF_SERVICE:
 		preload("res://Scripts/DenialOfService/case_portraits.gd").apply_to(dialogue)
 	$RichTextLabel.hide()
@@ -12,6 +13,7 @@ func _ready() -> void:
 	#pass # Replace with function body.
 	await lose_script()
 	await fade_out()
+
 
 func fade_in() -> void:
 	black_fade.modulate.a = 1.0

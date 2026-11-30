@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://bd6nficjji70c"]
+
+[ext_resource type="Script" uid="uid://dckr6uyri3xy6" path="res://Scripts/AccessControl/service_case.gd" id="1_oybum"]
+[ext_resource type="PackedScene" path="res://addons/dialogue_box/dialogue_box.tscn" id="2_y57od"]
+[ext_resource type="PackedScene" path="res://addons/dialogue_box/question_box.tscn" id="3_ve030"]
+[ext_resource type="AudioStream" uid="uid://c8uc8lev635d3" path="res://Assets/audio/hit.wav" id="4_r8103"]
+[ext_resource type="PackedScene" path="res://Scenes/Inventory/court_record.tscn" id="5_rs3km"]
+[ext_resource type="AudioStream" uid="uid://cjvm38d7utiro" path="res://Assets/audio/select-sfx.mp3" id="6_tp776"]
+[ext_resource type="AudioStream" uid="uid://bl330wpg6s3br" path="res://Assets/audio/Gavel.wav" id="7_d3xme"]
+
+[sub_resource type="StyleBoxFlat" id="Answer"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.98, 0.94, 0.84, 1)
+border_width_bottom = 2
+border_color = Color(0.72, 0.57, 0.3, 1)
+
+[sub_resource type="StyleBoxFlat" id="AnswerFocus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15, 0.33, 0.43, 1)
+
+[sub_resource type="StyleBoxFlat" id="AnswerHover"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(1, 0.87, 0.56, 1)
+border_width_bottom = 2
+border_color = Color(0.55, 0.36, 0.12, 1)
+
+[sub_resource type="Theme" id="Theme_fgu37"]
+resource_local_to_scene = true
+CaseAnswer/base_type = &"Button"
+CaseAnswer/colors/font_color = Color(0.24, 0.17, 0.08, 1)
+CaseAnswer/colors/font_disabled_color = Color(0.45, 0.43, 0.39, 1)
+CaseAnswer/colors/font_focus_color = Color(0.24, 0.17, 0.08, 1)
+CaseAnswer/colors/font_hover_color = Color(0.19, 0.12, 0.05, 1)
+CaseAnswer/colors/font_hover_pressed_color = Color(0.19, 0.12, 0.05, 1)
+CaseAnswer/colors/font_pressed_color = Color(0.19, 0.12, 0.05, 1)
+CaseAnswer/styles/disabled = SubResource("Answer")
+CaseAnswer/styles/focus = SubResource("AnswerFocus")
+CaseAnswer/styles/hover = SubResource("AnswerHover")
+CaseAnswer/styles/normal = SubResource("Answer")
+CaseAnswer/styles/pressed = SubResource("AnswerHover")
+
+[node name="AccessCase" type="Control" unique_id=1475581350]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oybum")
+suspect_phase = null
+thinking_pose = null
+hurt_pose = null
+objection_pose = null
+defense_objection_pose = null
+
+[node name="DialogueBox" parent="." unique_id=144546861 instance=ExtResource("2_y57od")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 1
+grow_vertical = 1
+auto_start = false
+bbcode_enabled = false
+
+[node name="QuestionBox" parent="." unique_id=2090951011 instance=ExtResource("3_ve030")]
+anchors_preset = 0
+theme = SubResource("Theme_fgu37")
+
+[node name="Health" type="Label" parent="." unique_id=1891931311]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -175.0
+offset_top = 12.0
+offset_right = -18.0
+horizontal_alignment = 2
+
+[node name="Hit" type="AudioStreamPlayer" parent="." unique_id=365979744]
+stream = ExtResource("4_r8103")
+bus = &"SFX"
+
+[node name="CourtRecord" parent="." unique_id=378442109 instance=ExtResource("5_rs3km")]
+
+[node name="EvidenceSound" type="AudioStreamPlayer" parent="." unique_id=594741151]
+stream = ExtResource("6_tp776")
+bus = &"SFX"
+
+[node name="CorrectSound" type="AudioStreamPlayer" parent="." unique_id=59739361]
+stream = ExtResource("6_tp776")
+bus = &"SFX"
+
+[node name="ObjectionSound" type="AudioStreamPlayer" parent="." unique_id=1203004411]
+stream = ExtResource("7_d3xme")
+bus = &"SFX"
