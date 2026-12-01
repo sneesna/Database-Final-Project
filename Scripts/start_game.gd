@@ -43,6 +43,7 @@ func _ready() -> void:
 	EvidenceInventory.begin_case()
 	
 	Global.gameMode = randi_range(1, 3)
+	
 	if Global.gameMode == Global.DENIAL_OF_SERVICE:
 		Dialogic.start("res://Timelines/DenialOfService/dos_start.dtl")
 	else:
@@ -53,6 +54,3 @@ func _ready() -> void:
 		EvidenceInventory.award(8)
 		EvidenceInventory.award(7)
 	get_tree().change_scene_to_file(Global.case_scene_path("witness_game"))
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

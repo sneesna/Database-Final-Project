@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://bg51p5u6r2yei"]
 
 [ext_resource type="Script" uid="uid://s4vfakt34l44" path="res://Scripts/results.gd" id="1_mma32"]
-[ext_resource type="PackedScene" path="res://Scenes/menu_courtroom.tscn" id="court"]
 [ext_resource type="PackedScene" path="res://Scenes/menu_back_button.tscn" id="back"]
-
-[ext_resource type="Theme" path="res://Themes/menu_buttons.tres" id="menu"]
+[ext_resource type="PackedScene" path="res://Scenes/menu_courtroom.tscn" id="court"]
+[ext_resource type="Theme" uid="uid://b57euupxhy4u3" path="res://Themes/menu_buttons.tres" id="menu"]
 
 [node name="Control" type="Control" unique_id=225327823]
 layout_mode = 3
@@ -16,9 +15,10 @@ grow_vertical = 2
 theme = ExtResource("menu")
 script = ExtResource("1_mma32")
 
-[node name="Background" parent="." instance=ExtResource("court")]
+[node name="Background" parent="." unique_id=615119044 instance=ExtResource("court")]
 
-[node name="MenuPanel" type="ColorRect" parent="."]
+[node name="MenuPanel" type="ColorRect" parent="." unique_id=10986737]
+layout_mode = 0
 offset_left = 438.0
 offset_top = 150.0
 offset_right = 1482.0
@@ -26,7 +26,8 @@ offset_bottom = 950.0
 mouse_filter = 2
 color = Color(0.14, 0.075, 0.055, 0.95)
 
-[node name="Summary" type="VBoxContainer" parent="."]
+[node name="Summary" type="VBoxContainer" parent="." unique_id=1526131621]
+layout_mode = 0
 offset_left = 510.0
 offset_top = 200.0
 offset_right = 1410.0
@@ -34,58 +35,59 @@ offset_bottom = 900.0
 theme_override_constants/separation = 22
 alignment = 1
 
-[node name="Title" type="Label" parent="Summary"]
+[node name="Title" type="Label" parent="Summary" unique_id=1424883953]
 layout_mode = 2
 theme_override_font_sizes/font_size = 44
 horizontal_alignment = 1
 
-[node name="Score" type="Label" parent="Summary"]
+[node name="Score" type="Label" parent="Summary" unique_id=1486887104]
 layout_mode = 2
 theme_override_font_sizes/font_size = 76
 horizontal_alignment = 1
 
-[node name="Status" type="Label" parent="Summary"]
+[node name="Status" type="Label" parent="Summary" unique_id=10928082]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
 
-[node name="Retry" type="Button" parent="Summary"]
+[node name="Retry" type="Button" parent="Summary" unique_id=1877630519]
 custom_minimum_size = Vector2(540, 76)
+layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
-layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Retry save"
 
-[node name="Practice" type="Button" parent="Summary"]
+[node name="Practice" type="Button" parent="Summary" unique_id=1834292064]
 custom_minimum_size = Vector2(540, 76)
+layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
-layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Practice this case"
 
-[node name="Leaderboard" type="Button" parent="Summary"]
+[node name="Leaderboard" type="Button" parent="Summary" unique_id=529115161]
 custom_minimum_size = Vector2(540, 76)
+layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
-layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Leaderboard"
 
-[node name="Menu" type="Button" parent="Summary"]
+[node name="Menu" type="Button" parent="Summary" unique_id=479431249]
 custom_minimum_size = Vector2(540, 76)
+layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
-layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Main menu"
 
 [node name="backButton" parent="." unique_id=1234941045 instance=ExtResource("back")]
+layout_mode = 0
 tooltip_text = "Back to main menu"
 
-[connection signal="pressed" from="backButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="Summary/Retry" to="." method="_on_retry_pressed"]
 [connection signal="pressed" from="Summary/Practice" to="." method="_on_practice_pressed"]
 [connection signal="pressed" from="Summary/Leaderboard" to="." method="_on_leaderboard_pressed"]
 [connection signal="pressed" from="Summary/Menu" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="backButton" to="." method="_on_back_button_pressed"]
