@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bso4bqb8xs0e4"]
 
 [ext_resource type="Script" uid="uid://b63xr4xsu0u6x" path="res://Scripts/quiz_screen.gd" id="1_fhpnn"]
+[ext_resource type="Texture2D" uid="uid://c52b1dh4wa5nw" path="res://Assets/courtroom_bg.png" id="2_7w8ll"]
 [ext_resource type="Texture2D" uid="uid://cdkhkun6meay8" path="res://Assets/quiz_mode/quiz_bg.png" id="2_tu8uk"]
 [ext_resource type="Texture2D" uid="uid://dfq17iphafwfs" path="res://Assets/arrow.png" id="3_vqg6e"]
 [ext_resource type="Texture2D" uid="uid://cbtakv44cbkft" path="res://Assets/quiz_mode/checkbox.png" id="4_7w8ll"]
@@ -25,6 +26,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fhpnn")
+
+[node name="bkg2" type="Sprite2D" parent="." unique_id=1036240354]
+position = Vector2(950, 552)
+texture = ExtResource("2_7w8ll")
 
 [node name="bkg" type="Sprite2D" parent="." unique_id=2123064636]
 position = Vector2(950, 552)
