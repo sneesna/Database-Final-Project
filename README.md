@@ -1,9 +1,27 @@
-# Database Final Project
+# DatabAce Attorney
 
-Open `project.godot` in Godot. Starting a game from the main menu rolls a case. To test just the scene you're working on, open it and press **F6**.
+## Project Instructions
+1. Download the Game_Final folder
+2. Run the __.exe file
+3. Have fun!
 
-## Working on a case?
+## Game Description
+This application, in the form of an educational game, is to educate and test players on database vulnerabilities/attack methods and protection mechanisms. 
+- Game
+  - Player plays through a visual novel like story of taking a criminal to court, evidence is presented and verified in the form of questions for the player to answer and how it connects to the case.
+  - There are 3 different attack methods you can get, SQL Injection, Access Control, and Denial of Service.
+### Other Game Features
+- Log-In
+  - At every start up, users are prompted to log-in or create an account.
+  - Users also have the option to use guest mode. **(Warning guest mode does not save data)**
+- Leaderboard
+  - Displays the top 10 registered users scores for both Game and Quiz
+- Settings
+  - Users have the ability to customize these settings:
+    - Volume
+    - Font Size
+    - Dyslexia Font
 
-- For dialogue, multiple-choice questions, and evidence, start with the [scene examples](addons/dialogue_box/README.md). They include a GDScript call and a [Dialogic timeline example](addons/dialogue_box/README.md#if-youre-writing-a-dialogic-timeline).
-- To change a case's folder, defendant, or SQLite table, edit its row in [global.gd](Scripts/global.gd).
-- For a case that uses all three pieces together, see the [DoS case script](Scripts/DenialOfService/service_case.gd).
+## Potential Future Additions
+- more database attack methods/more story
+- more visual assets
