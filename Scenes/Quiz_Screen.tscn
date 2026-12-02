@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bso4bqb8xs0e4"]
 
 [ext_resource type="Script" uid="uid://b63xr4xsu0u6x" path="res://Scripts/quiz_screen.gd" id="1_fhpnn"]
-[ext_resource type="Texture2D" uid="uid://dimkngd1oewcc" path="res://Assets/quiz_mode/background.png" id="2_qhxhg"]
-[ext_resource type="Texture2D" uid="uid://chaiojmrmse6e" path="res://Assets/quiz_mode/nextButton_1.png" id="2_wepts"]
-[ext_resource type="Texture2D" uid="uid://b2ixtt7b3kjp6" path="res://Assets/quiz_mode/backButton_1.png" id="3_bwkgf"]
-[ext_resource type="Texture2D" uid="uid://dd6jm1jpwtkcv" path="res://Assets/quiz_mode/opt_unselect.png" id="4_5mdii"]
-[ext_resource type="Texture2D" uid="uid://tjq6hlsspnc5" path="res://Assets/quiz_mode/opt_selected.png" id="5_pcgv1"]
+[ext_resource type="Texture2D" uid="uid://cdkhkun6meay8" path="res://Assets/quiz_mode/quiz_bg.png" id="2_tu8uk"]
+[ext_resource type="Texture2D" uid="uid://dfq17iphafwfs" path="res://Assets/arrow.png" id="3_vqg6e"]
+[ext_resource type="Texture2D" uid="uid://cbtakv44cbkft" path="res://Assets/quiz_mode/checkbox.png" id="4_7w8ll"]
+[ext_resource type="Texture2D" uid="uid://dpg0cn0p7q7cx" path="res://Assets/arrow_hov.png" id="4_vqg6e"]
+[ext_resource type="Texture2D" uid="uid://bw8dcjw5p165v" path="res://Assets/quiz_mode/checkbox_selected.png" id="5_muana"]
 [ext_resource type="Texture2D" uid="uid://dt773sld4iy1j" path="res://Assets/quiz_mode/missingQTextBox.png" id="6_fifn0"]
 [ext_resource type="Texture2D" uid="uid://bequnqhomp0kg" path="res://Assets/options_popup/closeMenu.png" id="8_tu8uk"]
 [ext_resource type="Texture2D" uid="uid://chb486v38fgob" path="res://Assets/options_popup/optionsPage.png" id="9_vqg6e"]
@@ -14,10 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://xv14fgk8fiht" path="res://Assets/cancel_button.png" id="12_b2x2k"]
 [ext_resource type="Texture2D" uid="uid://dug0ej233ixnb" path="res://Assets/cancel_button_hov.png" id="13_67hp4"]
 [ext_resource type="AudioStream" uid="uid://cjvm38d7utiro" path="res://Assets/audio/select-sfx.mp3" id="18_7uabc"]
-
-[ext_resource type="Texture2D" path="res://Assets/quiz_mode/menuButton.png" id="menu"]
-
-[ext_resource type="Texture2D" path="res://Assets/options_popup/quitGame.png" id="quit"]
+[ext_resource type="Texture2D" uid="uid://dc3wjlinag4lj" path="res://Assets/quiz_mode/menuButton.png" id="menu"]
+[ext_resource type="Texture2D" uid="uid://inqmfdg8ona6" path="res://Assets/options_popup/quitGame.png" id="quit"]
 
 [node name="Control" type="Control" unique_id=1808749728]
 layout_mode = 3
@@ -29,25 +27,28 @@ grow_vertical = 2
 script = ExtResource("1_fhpnn")
 
 [node name="bkg" type="Sprite2D" parent="." unique_id=2123064636]
-position = Vector2(965, 552)
-texture = ExtResource("2_qhxhg")
+position = Vector2(950, 552)
+texture = ExtResource("2_tu8uk")
 
 [node name="nextQ" type="TextureButton" parent="." unique_id=213149958]
 layout_mode = 0
-offset_left = 1598.0
-offset_top = 419.0
-offset_right = 1898.0
-offset_bottom = 619.0
-texture_normal = ExtResource("2_wepts")
+offset_left = 1581.0
+offset_top = 420.0
+offset_right = 1713.0
+offset_bottom = 553.0
+texture_normal = ExtResource("3_vqg6e")
+texture_hover = ExtResource("4_vqg6e")
+flip_h = true
 
 [node name="prevQ" type="TextureButton" parent="." unique_id=1220619886]
-tooltip_text = "Previous question"
 layout_mode = 0
-offset_left = 27.0
-offset_top = 398.0
-offset_right = 327.0
-offset_bottom = 598.0
-texture_normal = ExtResource("3_bwkgf")
+offset_left = 228.0
+offset_top = 428.0
+offset_right = 360.0
+offset_bottom = 560.0
+tooltip_text = "Previous question"
+texture_normal = ExtResource("3_vqg6e")
+texture_hover = ExtResource("4_vqg6e")
 
 [node name="questionItself" type="RichTextLabel" parent="." unique_id=1490887971]
 layout_mode = 0
@@ -82,8 +83,8 @@ size_flags_vertical = 3
 [node name="optionA" type="TextureButton" parent="aChoicebox/HBoxContainer" unique_id=971914898]
 layout_mode = 2
 size_flags_vertical = 3
-texture_normal = ExtResource("4_5mdii")
-texture_pressed = ExtResource("5_pcgv1")
+texture_normal = ExtResource("4_7w8ll")
+texture_pressed = ExtResource("5_muana")
 
 [node name="answer1" type="RichTextLabel" parent="aChoicebox/HBoxContainer" unique_id=1630337582]
 layout_mode = 2
@@ -97,8 +98,8 @@ size_flags_vertical = 3
 [node name="optionB" type="TextureButton" parent="aChoicebox/HBoxContainer2" unique_id=1316697089]
 layout_mode = 2
 size_flags_vertical = 3
-texture_normal = ExtResource("4_5mdii")
-texture_pressed = ExtResource("5_pcgv1")
+texture_normal = ExtResource("4_7w8ll")
+texture_pressed = ExtResource("5_muana")
 
 [node name="answer2" type="RichTextLabel" parent="aChoicebox/HBoxContainer2" unique_id=1758569832]
 layout_mode = 2
@@ -112,8 +113,8 @@ size_flags_vertical = 3
 [node name="optionC" type="TextureButton" parent="aChoicebox/HBoxContainer3" unique_id=914854573]
 layout_mode = 2
 size_flags_vertical = 3
-texture_normal = ExtResource("4_5mdii")
-texture_pressed = ExtResource("5_pcgv1")
+texture_normal = ExtResource("4_7w8ll")
+texture_pressed = ExtResource("5_muana")
 
 [node name="answer3" type="RichTextLabel" parent="aChoicebox/HBoxContainer3" unique_id=1519551992]
 layout_mode = 2
@@ -144,11 +145,11 @@ theme_override_font_sizes/normal_font_size = 26
 horizontal_alignment = 1
 
 [node name="TextureButton" type="TextureButton" parent="missingQBox" unique_id=1286428512]
-tooltip_text = "Return to quiz"
 offset_left = 376.0
 offset_top = -252.0
 offset_right = 496.0
 offset_bottom = -132.0
+tooltip_text = "Return to quiz"
 texture_normal = ExtResource("8_tu8uk")
 
 [node name="opBKG" type="Sprite2D" parent="." unique_id=862456472]
@@ -207,16 +208,16 @@ theme_override_font_sizes/font_size = 24
 text = "Large font"
 
 [node name="saveOpt" type="TextureButton" parent="opBKG/optionsMenu" unique_id=1052566121]
-tooltip_text = "Save settings"
 layout_mode = 2
 size_flags_horizontal = 4
+tooltip_text = "Save settings"
 texture_normal = ExtResource("10_7w8ll")
 texture_hover = ExtResource("11_muana")
 
 [node name="cancelOpt" type="TextureButton" parent="opBKG/optionsMenu" unique_id=549935767]
-tooltip_text = "Cancel changes"
 layout_mode = 2
 size_flags_horizontal = 4
+tooltip_text = "Cancel changes"
 texture_normal = ExtResource("12_b2x2k")
 texture_hover = ExtResource("13_67hp4")
 
@@ -224,18 +225,18 @@ texture_hover = ExtResource("13_67hp4")
 layout_mode = 2
 
 [node name="quitGame" type="TextureButton" parent="opBKG/optionsMenu" unique_id=744879425]
-tooltip_text = "Leave quiz"
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+tooltip_text = "Leave quiz"
 texture_normal = ExtResource("quit")
 
 [node name="exitMenu" type="TextureButton" parent="opBKG" unique_id=1879920435]
-tooltip_text = "Close settings"
 offset_left = 264.0
 offset_top = -417.0
 offset_right = 384.0
 offset_bottom = -297.0
+tooltip_text = "Close settings"
 texture_normal = ExtResource("8_tu8uk")
 
 [node name="backSFX" type="AudioStreamPlayer" parent="opBKG" unique_id=377526479]
@@ -245,19 +246,19 @@ stream = ExtResource("18_7uabc")
 pitch_scale = 2.0
 
 [node name="menuButton" type="TextureButton" parent="." unique_id=645011562]
-tooltip_text = "Quiz settings"
 layout_mode = 0
-offset_left = 39.0
+offset_left = -170.0
 offset_top = 36.0
-offset_right = 144.0
+offset_right = -65.0
 offset_bottom = 143.0
+tooltip_text = "Quiz settings"
 texture_normal = ExtResource("menu")
 
 [connection signal="pressed" from="nextQ" to="." method="_on_next_q_pressed"]
 [connection signal="pressed" from="prevQ" to="." method="_on_prev_q_pressed"]
-[connection signal="pressed" from="aChoicebox/HBoxContainer/optionA" to="." method="_select" binds=[1]]
-[connection signal="pressed" from="aChoicebox/HBoxContainer2/optionB" to="." method="_select" binds=[2]]
-[connection signal="pressed" from="aChoicebox/HBoxContainer3/optionC" to="." method="_select" binds=[3]]
+[connection signal="pressed" from="aChoicebox/HBoxContainer/optionA" to="." method="_select" binds= [1]]
+[connection signal="pressed" from="aChoicebox/HBoxContainer2/optionB" to="." method="_select" binds= [2]]
+[connection signal="pressed" from="aChoicebox/HBoxContainer3/optionC" to="." method="_select" binds= [3]]
 [connection signal="pressed" from="missingQBox/TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="pressed" from="opBKG/optionsMenu/saveOpt" to="." method="_on_save_opt_pressed"]
 [connection signal="pressed" from="opBKG/optionsMenu/cancelOpt" to="opBKG" method="hide"]

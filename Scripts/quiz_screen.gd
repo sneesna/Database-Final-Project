@@ -1,12 +1,12 @@
 extends "res://Scripts/authored_layout.gd"
 
 const CaseQuestions := preload("res://Scripts/case_questions.gd")
-const SELECTED := preload("res://Assets/quiz_mode/opt_selected.png")
-const UNSELECTED := preload("res://Assets/quiz_mode/opt_unselect.png")
-const NEXT := preload("res://Assets/quiz_mode/nextButton_1.png")
-const NEXT_HOVER := preload("res://Assets/quiz_mode/nextButton_2.png")
-const SUBMIT := preload("res://Assets/quiz_mode/submitButton_1.png")
-const SUBMIT_HOVER := preload("res://Assets/quiz_mode/submitButton_2.png")
+const SELECTED := preload("res://Assets/quiz_mode/checkbox_selected.png")
+const UNSELECTED := preload("res://Assets/quiz_mode/checkbox.png")
+const NEXT := preload("res://Assets/arrow.png")
+const NEXT_HOVER := preload("res://Assets/arrow_hov.png")
+const SUBMIT := preload("res://Assets/quiz_mode/small_submit.png")
+const SUBMIT_HOVER := preload("res://Assets/quiz_mode/small_submit_hov.png")
 
 var questions: Array[Dictionary] = []
 var answers: Array[int] = []
@@ -59,6 +59,10 @@ func _show_question() -> void:
 	$nextQ.tooltip_text = "Submit answers" if last else "Next question"
 	$nextQ.texture_normal = SUBMIT if last else NEXT
 	$nextQ.texture_hover = SUBMIT_HOVER if last else NEXT_HOVER
+	$nextQ.flip_h = false if last else true
+	var position = Vector2(1498, 421)
+	var org_pos = Vector2(1581, 420)
+	$nextQ.global_position = position if last else org_pos
 
 func _select(number: int) -> void:
 	if not $missingQBox.visible and not $opBKG.visible:
