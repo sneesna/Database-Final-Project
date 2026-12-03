@@ -25,6 +25,13 @@ static func load_for_case(mode: int) -> Dictionary[int, Dictionary]:
 	return questions
 
 
+static func show_load_error(scene: Node, case_name: String) -> void:
+	var prompt = preload("res://addons/dialogue_box/question_box.tscn").instantiate()
+	scene.add_child(prompt)
+	if await prompt.ask(case_name, "The case questions could not be loaded.", ["Main menu"]) == 1:
+		scene.get_tree().change_scene_to_file("res://Scenes/Main_Menu.tscn")
+
+
 ## CorrAns counts from 1. Leave Ans3 blank for a two-choice question.
 static func answer_options(row: Dictionary) -> Array[String]:
 	var choices: Array[String] = []

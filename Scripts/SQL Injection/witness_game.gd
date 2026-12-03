@@ -1,36 +1,28 @@
 extends Node2D
 
-var questions_db
+const CaseQuestions := preload("res://Scripts/case_questions.gd")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Music.play_track("gameplay")
-	questions_db = SQLite.new()
-	questions_db.path = "res://Databases/questions.db"
+	var questions := CaseQuestions.load_for_case(1)
+	if not questions.has_all([1, 2]):
+		await CaseQuestions.show_load_error(self, "SQL Injection")
+		return
 	
-	questions_db.open_db()
-	
-	# Do query for question 1
-	var this_q = "SELECT Question, Ans1, Ans2, Ans3, CorrAns FROM injection WHERE ID = 1 OR ID = 2;"
-	questions_db.query(this_q)
-	
-	print("Query: ", questions_db.query_result)
-	
-	var quer1 = questions_db.query_result[0]
+	var quer1 := questions[1]
 	Dialogic.VAR.Sql_Injection.Witness.q1 = quer1["Question"]
 	Dialogic.VAR.Sql_Injection.Witness.a11 = quer1["Ans1"]
 	Dialogic.VAR.Sql_Injection.Witness.a12 = quer1["Ans2"]
 	Dialogic.VAR.Sql_Injection.Witness.a13 = quer1["Ans3"]
 	Dialogic.VAR.Sql_Injection.Witness.corr1 = quer1["CorrAns"]
 	
-	var quer2 = questions_db.query_result[1]
+	var quer2 := questions[2]
 	Dialogic.VAR.Sql_Injection.Witness.q2 = quer2["Question"]
 	Dialogic.VAR.Sql_Injection.Witness.a21 = quer2["Ans1"]
 	Dialogic.VAR.Sql_Injection.Witness.a22 = quer2["Ans2"]
 	Dialogic.VAR.Sql_Injection.Witness.a23 = quer2["Ans3"]
 	Dialogic.VAR.Sql_Injection.Witness.corr2 = quer2["CorrAns"]
-	
-	questions_db.close_db()
 	
 	Dialogic.start("sql_inj_wit")
 	

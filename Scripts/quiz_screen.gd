@@ -12,6 +12,7 @@ var questions: Array[Dictionary] = []
 var answers: Array[int] = []
 var current := 0
 var submitted := false
+@onready var next_position: Vector2 = $nextQ.position
 
 func _ready() -> void:
 	super()
@@ -59,10 +60,9 @@ func _show_question() -> void:
 	$nextQ.tooltip_text = "Submit answers" if last else "Next question"
 	$nextQ.texture_normal = SUBMIT if last else NEXT
 	$nextQ.texture_hover = SUBMIT_HOVER if last else NEXT_HOVER
-	$nextQ.flip_h = false if last else true
-	var position = Vector2(1498, 421)
-	var org_pos = Vector2(1581, 420)
-	$nextQ.global_position = position if last else org_pos
+	$nextQ.flip_h = not last
+	$nextQ.reset_size()
+	$nextQ.position = Vector2(1498, 421) if last else next_position
 
 func _select(number: int) -> void:
 	if not $missingQBox.visible and not $opBKG.visible:

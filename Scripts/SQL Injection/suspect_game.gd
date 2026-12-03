@@ -1,13 +1,14 @@
 extends Node2D
 
 const Stage := preload("res://Scripts/court_stage.gd")
+const CaseQuestions := preload("res://Scripts/case_questions.gd")
 const CHALLENGES := {
 	1: {"exhibit": 5, "question": 3},
 	2: {"exhibit": 6, "question": 4},
 	5: {"exhibit": 7, "question": 5},
 }
 
-var questions_db
+var questions: Dictionary[int, Dictionary] = {}
 
 var cur_slide = 0
 var correct = 0
@@ -29,9 +30,10 @@ var ans = [0, 1, 1, 0, 0, 1]
 
 func _ready() -> void:
 	Music.play_track("confrontation")
-	questions_db = SQLite.new()
-	questions_db.path = "res://Databases/questions.db"
-	questions_db.read_only = true
+	questions = CaseQuestions.load_for_case(1)
+	if not questions.has_all([3, 4, 5]):
+		await CaseQuestions.show_load_error(self, "SQL Injection")
+		return
 	Stage.attach(self, null, Stage.Shot.SUSPECT, "Attaquer")
 	_fit_testimony()
 	get_viewport().size_changed.connect(_fit_testimony)
@@ -110,12 +112,9 @@ func _object_to_statement() -> void:
 
 
 func _load_question() -> void:
-	questions_db.open_db()
-	questions_db.query_with_bindings("SELECT Question, Ans1, Ans2, Ans3, CorrAns FROM injection WHERE ID = ?", [cur_id])
-	var row: Dictionary = questions_db.query_result[0]
+	var row := questions[cur_id]
 	Dialogic.VAR.Sql_Injection.Suspect.q = row.Question
 	Dialogic.VAR.Sql_Injection.Suspect.a1 = row.Ans1
 	Dialogic.VAR.Sql_Injection.Suspect.a2 = row.Ans2
 	Dialogic.VAR.Sql_Injection.Suspect.a3 = row.Ans3
 	Dialogic.VAR.Sql_Injection.Suspect.corr = row.CorrAns
-	questions_db.close_db()

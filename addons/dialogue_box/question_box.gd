@@ -12,6 +12,8 @@ var _previous_focus: Control
 
 
 func _ready() -> void:
+	# Inherited trial scenes need these anchors restored in the exported game.
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	resized.connect(_fit)
 	visibility_changed.connect(_on_visibility_changed)
 	_fit()
