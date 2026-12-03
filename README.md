@@ -1,8 +1,8 @@
 # DatabAce Attorney
 
-## Project Instructions
+## Main Project Instructions
 1. Download the Game_Final folder
-2. Run the __.exe file
+2. Run the DatabAce_Attorney.exe file
 3. Have fun!
 
 ## Game Description
@@ -21,6 +21,14 @@ This application, in the form of an educational game, is to educate and test pla
     - Volume
     - Font Size
     - Dyslexia Font
+
+## Known Bugs
+- Story "Access Control" gets stuck on the first question in compiled version of game, but runs fine in Godot
+   
+To be able to play the "Access Control":
+- Download Godot and this repo
+- Open up this project in Godot
+- Click play in the top corner
 
 ## Potential Future Additions
 - more database attack methods/more story
