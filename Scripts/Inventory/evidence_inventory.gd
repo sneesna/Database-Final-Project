@@ -3,9 +3,8 @@ extends Node
 signal changed
 
 const ITEM_FOLDER := "res://Resources/Inventory/"
-const DEFAULT_ITEM: EvidenceItem = preload("res://Resources/Inventory/default_item.tres")
 
-var _items: Array[EvidenceItem] = [DEFAULT_ITEM]
+var _items: Array[EvidenceItem] = []
 var _catalog: Dictionary[int, EvidenceItem] = {}
 var _open_record: Node
 
@@ -35,7 +34,7 @@ func _ready() -> void:
 func begin_case() -> void:
 	presented_id = -1
 	presented_slot = -1
-	_items = [DEFAULT_ITEM]
+	_items.clear()
 	changed.emit()
 
 

@@ -12,7 +12,7 @@ func _ready() -> void:
 	$VBox/your_high.hide()
 	account_db = Global.open_accounts()
 	if account_db == null:
-		$VBox/title_label.text = "Leaderboard unavailable"
+		_show_unavailable()
 		return
 
 	# Show the user's recent and highest scores if they are logged in
@@ -70,7 +70,9 @@ func fill_user() -> void:
 
 func fill_scores() -> void:
 	var this_q = "SELECT Username, Score FROM scores JOIN users ON scores.UserID = users.UserID ORDER BY Score DESC, ScoreID ASC LIMIT 10;"
-	account_db.query(this_q)
+	if not account_db.query(this_q):
+		_show_unavailable()
+		return
 	var scores: Array = account_db.query_result
 	$VBox/Empty.visible = scores.is_empty()
 	for index in range(10):
@@ -79,6 +81,11 @@ func fill_scores() -> void:
 		if row.visible:
 			row.get_node("user").text = scores[index]["Username"]
 			row.get_node("score").text = str(scores[index]["Score"])
+
+func _show_unavailable() -> void:
+	for row in $VBox.get_children():
+		row.visible = row == $VBox/title_label
+	$VBox/title_label.text = "Leaderboard unavailable"
 
 func _on_back_button_pressed() -> void:
 	Sfx.play()
