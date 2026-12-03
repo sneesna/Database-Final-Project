@@ -1,9 +1,10 @@
 # DatabAce Attorney
 
 ## Main Project Instructions
-1. Download the Game_Final folder
-2. Run the DatabAce_Attorney.exe file
-3. Have fun!
+1. Download the Game_Final.zip folder
+2. Unzip folder
+3. Run the DatabAce_Attorney.exe file
+4. Have fun!
 
 ## Game Description
 This application, in the form of an educational game, is to educate and test players on database vulnerabilities/attack methods and protection mechanisms. 
