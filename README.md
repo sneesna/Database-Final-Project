@@ -1,5 +1,8 @@
 # DatabAce Attorney
 
+## System Requirements
+- Windows 10/11
+
 ## Main Project Instructions
 1. Download the Game_Final.zip folder
 2. Unzip folder
