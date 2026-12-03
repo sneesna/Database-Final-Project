@@ -8,7 +8,7 @@ static func load_for_case(mode: int) -> Dictionary[int, Dictionary]:
 		return questions
 
 	var db := SQLite.new()
-	db.path = "res://Databases/questions.db"
+	db.path = "res://questions.db"
 	db.read_only = true
 	if not db.open_db():
 		return questions

@@ -56,7 +56,7 @@ var score_pending := false
 
 
 func open_accounts() -> SQLite:
-	const PROJECT_DB := "res://Databases/accounts.db"
+	const PROJECT_DB := "res://accounts.db"
 	# Use the project database in Godot. Exported games need a writable copy.
 	var path := PROJECT_DB if OS.has_feature("editor") else "user://accounts.db"
 	if path != PROJECT_DB and not FileAccess.file_exists(path):
@@ -95,7 +95,7 @@ func save_pending_score() -> void:
 		score_pending = not db.query_with_bindings("INSERT INTO scores (UserID, Score) VALUES (?, ?)", [userID, score])
 		db.close_db()
 
-const sfxSound = preload("res://Assets/audio/Old ROBLOX Splat Tripping Sound.mp3")
+const sfxSound = preload("res://Assets/audio/select-sfx.mp3")
 
 
 func case_scene_path(scene_name: String) -> String:

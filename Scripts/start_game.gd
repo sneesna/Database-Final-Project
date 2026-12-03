@@ -44,10 +44,15 @@ func _ready() -> void:
 	
 	Global.gameMode = randi_range(1, 3)
 	
-	if Global.gameMode == Global.DENIAL_OF_SERVICE:
-		Dialogic.start("res://Timelines/DenialOfService/dos_start.dtl")
-	else:
+	if Global.gameMode == 1:
 		Dialogic.start("start")
+	if Global.gameMode == 2:
+		Dialogic.start("res://Timelines/DenialOfService/dos_start.dtl")
+	if Global.gameMode == 3:
+		Dialogic.start("start")
+		
+		
+	
 	await Dialogic.timeline_ended
 	
 	if Global.gameMode == 1:
